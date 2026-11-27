@@ -3,10 +3,11 @@ import { ArrowRight } from "lucide-react";
 
 const ANCHORS = [
   { href: "#challenge", label: "Challenge" },
-  { href: "#opportunity", label: "Opportunity" },
   { href: "#solution", label: "Solution" },
   { href: "#how-it-works", label: "How it works" },
-  { href: "#platform", label: "Platform" },
+  { href: "#packs", label: "Two packs" },
+  { href: "#trust", label: "Trust" },
+  { href: "#features", label: "Features" },
   { href: "#go-to-market", label: "Who it's for" },
 ];
 

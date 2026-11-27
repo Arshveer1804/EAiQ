@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { Packs, Guardrails, Features } from "./EaiqPacks";
 
 /* ───────────────────────── shared pieces ───────────────────────── */
 
@@ -658,7 +659,7 @@ function Platform() {
   return (
     <section id="platform" className="scroll-mt-16 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="05">What powers the platform</Kicker>
+        <Kicker n="08">What powers the platform</Kicker>
         <Heading>Google powers the tech stack, turning EAiQ into operational intelligence.</Heading>
 
         <div className="mt-14 space-y-3">
@@ -724,7 +725,7 @@ function GoToMarket() {
   return (
     <section id="go-to-market" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="06">Go-to-market strategy</Kicker>
+        <Kicker n="09">Go-to-market strategy</Kicker>
         <Heading>Tailored value for data center operators and enterprise customers.</Heading>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
@@ -830,6 +831,9 @@ export function EaiqLanding() {
       <Opportunity />
       <Solution />
       <HowItWorks />
+      <Packs />
+      <Guardrails />
+      <Features />
       <Platform />
       <GoToMarket />
       <Closing />
