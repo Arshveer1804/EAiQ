@@ -59,7 +59,7 @@ export function Packs() {
         <Kicker n="05">Two worlds, one brain</Kicker>
         <Heading>One orchestrator. One knowledge graph. Two suites for two kinds of estate.</Heading>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">
-          The facility and the IT estate run on the same brain. Only the agents, engines and client
+          The facility and the IT estate run on the same brain — only the agents, engines and client
           adapters differ, so a single front door serves both.
         </p>
 
@@ -115,7 +115,7 @@ export function Packs() {
         </div>
 
         <Takeaway>
-          Six layers, two suites, one front door. One orchestrator, one Spanner Graph and one set of
+          Six layers, two suites, one front door — one orchestrator, one Spanner Graph and one set of
           controls serve both.
         </Takeaway>
       </div>

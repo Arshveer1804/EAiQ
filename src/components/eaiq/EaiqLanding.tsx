@@ -162,8 +162,8 @@ function Hero() {
             The AI orchestration layer for managing <span className="text-eaiq-cyan">IT assets.</span>
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
-            One knowledge-graph-grounded, auditable view of every asset, risk and change.
-            Empowering decisions from the assets to the boardroom.
+            One knowledge-graph-grounded, auditable view of every asset, risk and change —
+            empowering decisions from the assets to the boardroom.
           </p>
           <AskHero />
         </div>
@@ -185,7 +185,7 @@ function QuickStart() {
     <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-6">
         <Kicker>New here? EAiQ in 60 seconds</Kicker>
-        <Heading>Your tools each see a slice. EAiQ sees the whole picture.</Heading>
+        <Heading>Your tools each see a slice — EAiQ sees the chain that connects them.</Heading>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {steps.map((s, i) => (
             <Reveal key={s.t} delay={i * 0.08}>
@@ -200,7 +200,7 @@ function QuickStart() {
             </Reveal>
           ))}
         </div>
-        <Takeaway>That is how it answers questions no single tool can: not by being another dashboard, but by connecting the ones you have.</Takeaway>
+        <Takeaway>EAiQ doesn&apos;t add another dashboard — it connects the ones you have, and answers the questions no single tool can.</Takeaway>
       </div>
     </section>
   );
@@ -784,7 +784,7 @@ function Watch() {
         <Heading dark>Pick any part of the facility. See everything it would take down with it.</Heading>
         <p className="mt-5 max-w-3xl text-lg text-slate-300">
           This is the knowledge graph at work. Because every asset, dependency and customer is
-          connected once, “what is affected?” becomes a query, not a war room.
+          connected once, “what is affected?” becomes a query — not a war room.
         </p>
         <div className="mt-10">
           <GraphDemo />
@@ -808,7 +808,7 @@ function Closing() {
           From every asset signal to the boardroom decision.
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-300">
-          Meet the agents that make EAiQ work, grounded in one knowledge graph and auditable end to end.
+          Meet the agents behind EAiQ — grounded in one knowledge graph, auditable end to end, and never acting without a person&apos;s approval.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
