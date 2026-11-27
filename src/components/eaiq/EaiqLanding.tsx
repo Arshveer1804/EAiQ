@@ -1,13 +1,22 @@
 import Link from "next/link";
 import {
+  Activity,
   ArrowRight,
-  BarChart3,
   BrainCircuit,
   Check,
+  ClipboardCheck,
   Cloud,
-  Droplets,
   Fan,
+  FlaskConical,
+  Lock,
+  Radar,
+  ScrollText,
   Server,
+  ShieldAlert,
+  ShieldCheck,
+  Ticket,
+  TrafficCone,
+  UserCheck,
   Users,
   Zap,
   type LucideIcon,
@@ -60,74 +69,112 @@ function Takeaway({ children, dark }: { children: React.ReactNode; dark?: boolea
 
 /* ───────────────────────── 1 · hero ───────────────────────── */
 
+/* Mirrors the deck's "agentic layer" slide: systems of record feed the AI
+ * brain, which returns governed decisions. The strip underneath names the
+ * business rules every answer passes. */
 const LEFT_NODES: { icon: LucideIcon; label: string; y: number }[] = [
-  { icon: Zap, label: "Power", y: 20 },
-  { icon: Fan, label: "Cooling", y: 50 },
-  { icon: Droplets, label: "Water", y: 80 },
+  { icon: Server, label: "DCIM", y: 14 },
+  { icon: Fan, label: "BMS / EMS", y: 38 },
+  { icon: Ticket, label: "ITSM / CMDB", y: 62 },
+  { icon: Activity, label: "Telemetry", y: 86 },
 ];
 const RIGHT_NODES: { icon: LucideIcon; label: string; y: number }[] = [
-  { icon: Cloud, label: "Cloud", y: 12 },
-  { icon: Server, label: "Infrastructure", y: 37 },
-  { icon: BarChart3, label: "Insight", y: 62 },
-  { icon: Users, label: "People", y: 87 },
+  { icon: ShieldAlert, label: "Risk", y: 10 },
+  { icon: Radar, label: "Blast radius", y: 30 },
+  { icon: FlaskConical, label: "What-if", y: 50 },
+  { icon: TrafficCone, label: "Go / No-go", y: 70 },
+  { icon: ClipboardCheck, label: "Change plan", y: 90 },
+];
+const RULES: { icon: LucideIcon; label: string }[] = [
+  { icon: Lock, label: "Read-only by default" },
+  { icon: ShieldCheck, label: "Every figure engine-checked" },
+  { icon: UserCheck, label: "A person approves" },
+  { icon: ScrollText, label: "Audit trail on every decision" },
 ];
 
 function HeroGraph() {
   const cx = 50;
   const cy = 50;
   return (
-    <div className="relative mx-auto aspect-[6/5] w-full max-w-xl">
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full"
-        aria-hidden="true"
-      >
-        <defs>
-          <radialGradient id="eaiq-core" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#22c7ff" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#22c7ff" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx={cx} cy={cy} r="26" fill="url(#eaiq-core)" className="eaiq-pulse" />
+    <div className="mx-auto w-full max-w-xl">
+      <div className="mb-2 flex justify-between text-[0.6rem] font-bold uppercase tracking-[0.18em] text-eaiq-cyan/80">
+        <span>Systems of record</span>
+        <span>Decisions</span>
+      </div>
+      <div className="relative aspect-[6/5] w-full">
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="absolute inset-0 h-full w-full"
+          aria-hidden="true"
+        >
+          <defs>
+            <radialGradient id="eaiq-core" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#22c7ff" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#22c7ff" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx={cx} cy={cy} r="26" fill="url(#eaiq-core)" className="eaiq-pulse" />
+          {LEFT_NODES.map((n) => (
+            <path
+              key={n.label}
+              d={`M 14 ${n.y} C 32 ${n.y}, 32 ${cy}, ${cx - 9} ${cy}`}
+              fill="none"
+              stroke="#22c7ff"
+              strokeWidth="1.2"
+              vectorEffect="non-scaling-stroke"
+              className="eaiq-flow"
+            />
+          ))}
+          {RIGHT_NODES.map((n) => (
+            <path
+              key={n.label}
+              d={`M ${cx + 9} ${cy} C 68 ${cy}, 68 ${n.y}, 86 ${n.y}`}
+              fill="none"
+              stroke="#22c7ff"
+              strokeWidth="1.2"
+              vectorEffect="non-scaling-stroke"
+              className="eaiq-flow"
+            />
+          ))}
+          <circle cx={cx} cy={cy} r="10" fill="#0a1a4a" stroke="#22c7ff" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+        </svg>
+
+        <div
+          className="absolute flex h-[18%] w-[18%] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-eaiq-cyan"
+          style={{ left: "50%", top: "50%" }}
+        >
+          <BrainCircuit className="h-full w-full p-[22%]" strokeWidth={1.4} />
+        </div>
+        <div className="absolute -translate-x-1/2 text-center" style={{ left: "50%", top: "63%" }}>
+          <p className="text-xs font-black tracking-wide text-white">EAiQ · AI Brain</p>
+          <p className="whitespace-nowrap text-[0.6rem] text-slate-400">Knowledge graph + domain ontology</p>
+        </div>
+
         {LEFT_NODES.map((n) => (
-          <path
-            key={n.label}
-            d={`M 14 ${n.y} C 32 ${n.y}, 32 ${cy}, ${cx - 9} ${cy}`}
-            fill="none"
-            stroke="#22c7ff"
-            strokeWidth="1.2"
-            vectorEffect="non-scaling-stroke"
-            className="eaiq-flow"
-          />
+          <NodeTile key={n.label} node={n} x={8} />
         ))}
         {RIGHT_NODES.map((n) => (
-          <path
-            key={n.label}
-            d={`M 86 ${n.y} C 68 ${n.y}, 68 ${cy}, ${cx + 9} ${cy}`}
-            fill="none"
-            stroke="#22c7ff"
-            strokeWidth="1.2"
-            vectorEffect="non-scaling-stroke"
-            className="eaiq-flow"
-          />
+          <NodeTile key={n.label} node={n} x={92} />
         ))}
-        <circle cx={cx} cy={cy} r="10" fill="#0a1a4a" stroke="#22c7ff" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-      </svg>
-
-      <div
-        className="absolute flex h-[18%] w-[18%] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-eaiq-cyan"
-        style={{ left: "50%", top: "50%" }}
-      >
-        <BrainCircuit className="h-full w-full p-[22%]" strokeWidth={1.4} />
       </div>
 
-      {LEFT_NODES.map((n) => (
-        <NodeTile key={n.label} node={n} x={8} />
-      ))}
-      {RIGHT_NODES.map((n) => (
-        <NodeTile key={n.label} node={n} x={92} />
-      ))}
+      <div className="mt-6 rounded-xl border border-eaiq-cyan/25 bg-eaiq-deep/60 p-3 backdrop-blur">
+        <p className="mb-2 text-center text-[0.6rem] font-bold uppercase tracking-[0.18em] text-eaiq-cyan/80">
+          Business rules on every answer
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          {RULES.map((r) => (
+            <span
+              key={r.label}
+              className="flex items-center gap-2 rounded-lg bg-white/5 px-2.5 py-1.5 text-[0.7rem] font-semibold text-slate-200"
+            >
+              <r.icon className="h-3.5 w-3.5 flex-shrink-0 text-eaiq-cyan" strokeWidth={1.8} />
+              {r.label}
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -139,10 +186,10 @@ function NodeTile({ node, x }: { node: { icon: LucideIcon; label: string; y: num
       className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1"
       style={{ left: `${x}%`, top: `${node.y}%` }}
     >
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-eaiq-cyan/40 bg-eaiq-deep/80 text-eaiq-cyan shadow-[0_0_24px_rgba(34,199,255,0.25)] sm:h-14 sm:w-14">
-        <Icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.6} />
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-eaiq-cyan/40 bg-eaiq-deep/80 text-eaiq-cyan shadow-[0_0_24px_rgba(34,199,255,0.25)] sm:h-12 sm:w-12">
+        <Icon className="h-5 w-5" strokeWidth={1.6} />
       </div>
-      <span className="text-[0.62rem] font-semibold uppercase tracking-wider text-slate-400">
+      <span className="whitespace-nowrap text-[0.58rem] font-semibold uppercase tracking-wider text-slate-400">
         {node.label}
       </span>
     </div>
