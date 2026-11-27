@@ -1,0 +1,92 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+export function Kicker({ n, children, dark }: { n?: string; children: React.ReactNode; dark?: boolean }) {
+  return (
+    <p className={`mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] ${dark ? "text-eaiq-cyan" : "text-eaiq-bright"}`}>
+      {n && <span className="text-base font-black tracking-normal opacity-60">{n}</span>}
+      {children}
+    </p>
+  );
+}
+
+export function Heading({ children, dark }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <h2 className={`max-w-4xl text-3xl font-black leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl ${dark ? "text-white" : "text-eaiq-deep"}`}>
+      {children}
+    </h2>
+  );
+}
+
+export function Takeaway({ children, dark }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <p className={`mt-12 border-l-4 py-1 pl-5 text-lg font-medium leading-relaxed ${dark ? "border-eaiq-cyan text-slate-200" : "border-eaiq-bright text-slate-700"}`}>
+      {children}
+    </p>
+  );
+}
+
+export function Crumbs({ items }: { items: { label: string; href?: string }[] }) {
+  return (
+    <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-300">
+      {items.map((c, i) => (
+        <span key={c.label} className="flex items-center gap-2">
+          {c.href ? (
+            <Link href={c.href} className="hover:text-white hover:underline">
+              {c.label}
+            </Link>
+          ) : (
+            <span className="font-semibold text-white">{c.label}</span>
+          )}
+          {i < items.length - 1 && <span className="opacity-40">/</span>}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+export function PageHero({
+  crumbs,
+  kicker,
+  title,
+  lead,
+  children,
+  aside,
+}: {
+  crumbs?: { label: string; href?: string }[];
+  kicker?: string;
+  title: React.ReactNode;
+  lead?: React.ReactNode;
+  children?: React.ReactNode;
+  aside?: React.ReactNode;
+}) {
+  return (
+    <section className="eaiq-grid relative overflow-hidden bg-gradient-to-br from-eaiq-navy via-eaiq-deep to-eaiq-kpmg text-white">
+      <div className="pointer-events-none absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-eaiq-bright/30 blur-[120px]" />
+      <div className={`relative mx-auto max-w-7xl px-6 py-16 lg:py-24 ${aside ? "grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]" : ""}`}>
+        <div>
+          {crumbs && <Crumbs items={crumbs} />}
+          {kicker && <Kicker dark>{kicker}</Kicker>}
+          <h1 className="max-w-4xl text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
+          {lead && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{lead}</p>}
+          {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+        </div>
+        {aside}
+      </div>
+    </section>
+  );
+}
+
+export function CtaLink({ href, children, variant = "light" }: { href: string; children: React.ReactNode; variant?: "light" | "ghost" | "solid" }) {
+  const cls = {
+    light: "bg-white text-eaiq-kpmg hover:bg-eaiq-ice shadow-lg",
+    ghost: "border border-white/30 text-white hover:bg-white/10",
+    solid: "bg-eaiq-bright text-white hover:bg-eaiq-blue shadow-lg",
+  }[variant];
+  return (
+    <Link href={href} className={`inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-bold transition-colors ${cls}`}>
+      {children}
+      {variant !== "ghost" && <ArrowRight className="h-4 w-4" />}
+    </Link>
+  );
+}

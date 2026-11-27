@@ -23,7 +23,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const user = await getSessionUser();
-  const canUseAssistant = user?.role !== "restricted";
+  const canUseAssistant = !!user && user.role !== "restricted";
 
   return (
     <html lang="en" className={inter.variable}>

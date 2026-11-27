@@ -7,8 +7,8 @@ interface AgentCard {
   id: string;
   title: string;
   description: string;
-  accuracy: number;
-  live: boolean;
+  href: string;
+  pack: string;
 }
 
 interface Message {
@@ -19,7 +19,7 @@ interface Message {
 
 const WELCOME: Message = {
   role: "assistant",
-  content: "Hello! What business challenge can I help you solve today?",
+  content: "Hello! Ask me about EAiQ: the agents, the knowledge graph, or how a workflow runs.",
 };
 
 export default function ChatBot() {
@@ -124,8 +124,8 @@ export default function ChatBot() {
               />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-white font-semibold text-sm leading-tight">K Nexus - AI Assistant</p>
-              <p className="text-blue-200 text-xs">Powered by KPMG</p>
+              <p className="text-white font-semibold text-sm leading-tight">EAiQ Assistant</p>
+              <p className="text-blue-200 text-xs">KPMG EAiQ</p>
             </div>
             <button
               onClick={() => setOpen(false)}
@@ -179,12 +179,12 @@ export default function ChatBot() {
                   {msg.agents && msg.agents.length > 0 && (
                     <div className="space-y-1.5 pt-1">
                       <p className="text-xs text-slate-400 font-medium px-1">
-                        Here are some agents that should give you a head start
+                        These EAiQ agents are a good fit
                       </p>
                       {msg.agents.map((agent) => (
                         <a
                           key={agent.id}
-                          href={`/agents/${agent.id}`}
+                          href={agent.href}
                           className="block rounded-xl p-3 transition-all group"
                           style={{
                             background: "rgba(255,255,255,0.05)",
@@ -205,14 +205,8 @@ export default function ChatBot() {
                                 <span className="text-white text-xs font-semibold group-hover:text-blue-300 transition-colors truncate">
                                   {agent.title}
                                 </span>
-                                <span
-                                  className={`shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
-                                    agent.live
-                                      ? "bg-emerald-500/20 text-emerald-400"
-                                      : "bg-slate-500/20 text-slate-400"
-                                  }`}
-                                >
-                                  {agent.live ? "LIVE" : "SOON"}
+                                <span className="shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300">
+                                  {agent.pack.replace(" pack", "").toUpperCase()}
                                 </span>
                               </div>
                               <p className="text-slate-400 text-[11px] leading-relaxed line-clamp-2">
@@ -221,7 +215,6 @@ export default function ChatBot() {
                             </div>
                             <div className="shrink-0 flex flex-col items-end gap-1.5">
                               <ExternalLink size={12} className="text-slate-500 group-hover:text-blue-400 transition-colors mt-0.5" />
-                              <span className="text-[10px] text-slate-500 font-medium">{agent.accuracy}%</span>
                             </div>
                           </div>
                         </a>
@@ -270,7 +263,7 @@ export default function ChatBot() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask about our AI agents..."
+                placeholder="Ask about EAiQ agents..."
                 rows={1}
                 className="flex-1 bg-transparent text-white text-sm placeholder-slate-500 resize-none outline-none leading-relaxed"
                 style={{ maxHeight: "80px", overflowY: "auto" }}
@@ -312,14 +305,14 @@ export default function ChatBot() {
         />
         <button
           onClick={() => setOpen((o) => !o)}
-          aria-label="Open K Nexus AI Assistant"
+          aria-label="Open EAiQ Assistant"
           className="relative w-14 h-14 rounded-full bg-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
           style={{ boxShadow: "0 0 0 3px #1d4ed8, 0 8px 28px rgba(29,78,216,0.55)" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/d/db/KPMG_blue_logo.svg"
-            alt="KPMG AI Assistant"
+            alt="KPMG EAiQ Assistant"
             width={34}
             height={34}
             style={{ objectFit: "contain" }}

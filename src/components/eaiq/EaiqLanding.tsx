@@ -173,10 +173,10 @@ function Hero() {
               <ArrowRight className="h-4 w-4" />
             </a>
             <Link
-              href="/marketplace"
+              href="/platform"
               className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
             >
-              Explore the agents
+              The intelligence layer
             </Link>
           </div>
         </div>
@@ -780,14 +780,21 @@ function Closing() {
           From every asset signal to the boardroom decision.
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-300">
-          See the agents that make EAiQ work, grounded in one knowledge graph and auditable end to end.
+          Meet the agents that make EAiQ work, grounded in one knowledge graph and auditable end to end.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
-            href="/marketplace"
+            href="/data-center"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-bold text-eaiq-kpmg shadow-lg transition-colors hover:bg-eaiq-ice"
           >
-            Explore the agents
+            Data center pack
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/enterprise"
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-bold text-eaiq-kpmg shadow-lg transition-colors hover:bg-eaiq-ice"
+          >
+            Enterprise pack
             <ArrowRight className="h-4 w-4" />
           </Link>
           <a
@@ -812,7 +819,13 @@ export function EaiqFooter() {
             EA<span className="text-eaiq-cyan">i</span>Q
           </span>
         </div>
-        <p className="max-w-2xl text-center sm:text-right">
+        <nav className="flex flex-wrap items-center justify-center gap-5 text-sm font-semibold">
+          <Link href="/platform" className="hover:text-white">The platform</Link>
+          <Link href="/data-center" className="hover:text-white">Data center</Link>
+          <Link href="/enterprise" className="hover:text-white">Enterprise</Link>
+          <Link href="/marketplace" className="hover:text-white">K Nexus marketplace</Link>
+        </nav>
+        <p className="max-w-md text-center sm:text-right">
           © 2026 KPMG Assurance and Consulting Services LLP, an Indian limited liability partnership
           and a member firm of the KPMG global organization of independent member firms affiliated
           with KPMG International Limited. All rights reserved.

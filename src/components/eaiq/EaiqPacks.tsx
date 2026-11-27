@@ -1,5 +1,8 @@
 import { ArrowRight, Cog, Lock, ScrollText, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
+import Link from "next/link";
 import { Reveal } from "./Reveal";
+import { CtaLink } from "./ui";
+import { agentPath, agentsByPack, type EaiqAgent } from "@/data/eaiq";
 import { FeatureShowcase } from "./FeatureShowcase";
 
 function Kicker({ n, children, dark }: { n: string; children: React.ReactNode; dark?: boolean }) {
@@ -25,26 +28,7 @@ function Takeaway({ children, dark }: { children: React.ReactNode; dark?: boolea
   );
 }
 
-type Agent = { id: string; name: string; does: string; engine: string; note?: string };
-
-const DC_AGENTS: Agent[] = [
-  { id: "D1", name: "Correlation and incident", does: "Decides if alarms are one incident, and if the top cause is certain enough.", engine: "Correlation engine" },
-  { id: "D2", name: "Capacity and twin", does: "Turns a request into kW, density and racks; asks for what is missing.", engine: "Capacity engine" },
-  { id: "D3", name: "Risk", does: "Chooses which assets to scan each hour; holds back when data is too thin.", engine: "Risk engine · BigQuery ML" },
-  { id: "D4", name: "Change and switchover", does: "Finds what a change touches, whom to consult and when to stop at NO-GO.", engine: "Switchover engine" },
-];
-const ENT_AGENTS: Agent[] = [
-  { id: "E1", name: "Portfolio and architecture", does: "Gives each application a 7R path and compares its stack with TOGAF.", engine: "7R and TOGAF engines" },
-  { id: "E2", name: "Code and dependency", does: "Builds the verified map of components, calls and data flows from code.", engine: "Dependency engine", note: "To confirm" },
-  { id: "E3", name: "Pipeline support", does: "Gates releases from commit to production and ties incidents to the change.", engine: "Gate and metrics engines" },
-  { id: "E4", name: "Estate scan and optimization", does: "Scores landscape, applications, pipelines and cloud; ranks what to fix first.", engine: "Scan engine · 12 measures" },
-];
-const SHARED_AGENTS: Agent[] = [
-  { id: "S1", name: "Knowledge", does: "Picks the best source, and says so when no match is good enough.", engine: "Gemini Embedding · pgvector" },
-  { id: "S2", name: "Graph curator", does: "Finds where an unmapped tag or new document belongs. It only proposes; a person approves every link.", engine: "Document AI · link checks" },
-];
-
-function AgentCard({ a, tone }: { a: Agent; tone: "dc" | "ent" | "shared" }) {
+function AgentCard({ a, tone }: { a: EaiqAgent; tone: "dc" | "ent" | "shared" }) {
   const styles = {
     dc: "border-eaiq-bright/40 bg-eaiq-ice",
     ent: "border-emerald-400/50 bg-emerald-50",
@@ -52,9 +36,9 @@ function AgentCard({ a, tone }: { a: Agent; tone: "dc" | "ent" | "shared" }) {
   }[tone];
   const chip = { dc: "bg-eaiq-bright", ent: "bg-emerald-600", shared: "bg-slate-600" }[tone];
   return (
-    <div className={`rounded-xl border p-4 ${styles}`}>
+    <Link href={agentPath(a)} className={`block rounded-xl border p-4 transition-shadow hover:shadow-lg ${styles}`}>
       <div className="flex items-center gap-2">
-        <span className={`rounded px-1.5 py-0.5 text-[0.65rem] font-black text-white ${chip}`}>{a.id}</span>
+        <span className={`rounded px-1.5 py-0.5 text-[0.65rem] font-black text-white ${chip}`}>{a.code}</span>
         <p className="font-extrabold leading-tight text-eaiq-deep">{a.name}</p>
         {a.note && (
           <span className="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[0.6rem] font-bold uppercase text-amber-800">{a.note}</span>
@@ -62,9 +46,9 @@ function AgentCard({ a, tone }: { a: Agent; tone: "dc" | "ent" | "shared" }) {
       </div>
       <p className="mt-2 text-sm leading-snug text-slate-600">{a.does}</p>
       <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-eaiq-blue">
-        <Cog className="h-3.5 w-3.5" /> {a.engine}
+        <Cog className="h-3.5 w-3.5 flex-shrink-0" /> <span className="line-clamp-1">{a.engine}</span>
       </p>
-    </div>
+    </Link>
   );
 }
 
@@ -93,21 +77,21 @@ export function Packs() {
             <div className="h-full rounded-2xl border-2 border-eaiq-bright/40 p-5">
               <p className="mb-1 text-sm font-black uppercase tracking-wider text-eaiq-bright">Data center pack</p>
               <p className="mb-4 text-sm text-slate-500">The facility · for operators</p>
-              <div className="space-y-3">{DC_AGENTS.map((a) => <AgentCard key={a.id} a={a} tone="dc" />)}</div>
+              <div className="space-y-3">{agentsByPack("dc").map((a) => <AgentCard key={a.code} a={a} tone="dc" />)}</div>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
             <div className="h-full rounded-2xl border-2 border-slate-300 p-5">
               <p className="mb-1 text-sm font-black uppercase tracking-wider text-slate-600">Shared by both</p>
               <p className="mb-4 text-sm text-slate-500">Built once, used everywhere</p>
-              <div className="space-y-3">{SHARED_AGENTS.map((a) => <AgentCard key={a.id} a={a} tone="shared" />)}</div>
+              <div className="space-y-3">{agentsByPack("shared").map((a) => <AgentCard key={a.code} a={a} tone="shared" />)}</div>
             </div>
           </Reveal>
           <Reveal delay={0.16}>
             <div className="h-full rounded-2xl border-2 border-emerald-500/40 p-5">
               <p className="mb-1 text-sm font-black uppercase tracking-wider text-emerald-700">Enterprise pack</p>
               <p className="mb-4 text-sm text-slate-500">The estate · for IT leaders</p>
-              <div className="space-y-3">{ENT_AGENTS.map((a) => <AgentCard key={a.id} a={a} tone="ent" />)}</div>
+              <div className="space-y-3">{agentsByPack("ent").map((a) => <AgentCard key={a.code} a={a} tone="ent" />)}</div>
             </div>
           </Reveal>
         </div>
@@ -124,6 +108,11 @@ export function Packs() {
             </div>
           </div>
         </Reveal>
+
+        <div className="mt-10 flex flex-wrap gap-3">
+          <CtaLink href="/data-center" variant="solid">Explore the data center pack</CtaLink>
+          <CtaLink href="/enterprise" variant="solid">Explore the enterprise pack</CtaLink>
+        </div>
 
         <Takeaway>
           Six layers, two packs, one front door. One orchestrator, one Spanner Graph and one set of
@@ -185,6 +174,10 @@ export function Guardrails() {
             </div>
           </div>
         </Reveal>
+
+        <div className="mt-10">
+          <CtaLink href="/platform">See the intelligence layer</CtaLink>
+        </div>
 
         <Takeaway dark>
           EAiQ reads your systems read-only and changes nothing itself. The decision, and the
