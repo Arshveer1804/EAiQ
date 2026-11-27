@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KPMG EAiQ
 
-## Getting Started
+The AI orchestration layer for managing IT assets: one knowledge-graph-grounded, auditable view of every asset, risk and change.
 
-First, run the development server:
+Next.js 15 · React 19 · Tailwind. Pages:
+
+| Path | What it is |
+|---|---|
+| `/` | Welcome story |
+| `/platform` | The intelligence layer, knowledge-graph demo, Gemini stack, shared agents |
+| `/data-center`, `/enterprise` | The two packs, four agents each |
+| `/{data-center,enterprise,platform}/[agent]` | Agent workflow pages |
+| `/{...}/[agent]/demo` | Interactive demos (synthetic data) |
+| `/features`, `/features/[slug]` | The 24 features |
+| `/marketplace` | EAiQ Agent Library (the wider agent catalogue) |
+
+Agent content lives in `src/data/eaiq.ts` and `src/data/eaiqFeatures.ts`.
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill it in, see below
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Configuration and sign-in
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+There are no built-in accounts. Sign-in fails closed (HTTP 503) until `AUTH_USERS` is set.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+|---|---|
+| `SESSION_SECRET` | Signs session cookies. **Required in production**, 32+ random characters: `openssl rand -base64 48` |
+| `AUTH_USERS` | JSON array of `{ email, name, role, passwordHash }`. `role` is `admin` or `restricted` |
+| `ANTHROPIC_API_KEY` | Claude API (chat, search, assessments, portfolio, enterprise-architecture) |
+| `SSO_SHARED_SECRET` | Signs the SSO hand-off to other agent apps |
 
-## Learn More
+Create a password hash (12+ characters) and paste it into `AUTH_USERS`:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+node scripts/hash-password.mjs
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Hashes use `:` separators on purpose: Next.js expands `$` inside `.env` files and would corrupt a `$`-style hash.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### How sessions are protected
 
-## Deploy on Vercel
+- The session cookie is an HMAC-SHA256 signed token with an 8 hour expiry; it cannot be forged or edited without `SESSION_SECRET`. It is `HttpOnly`, `SameSite=Lax` and `Secure` in production.
+- Passwords are stored only as salted scrypt hashes and compared in constant time; unknown emails cost the same as wrong passwords.
+- Login is throttled per account and IP. Claude-calling routes are rate limited per user.
+- Every `/api` route requires a valid session (401 otherwise). Restricted accounts are blocked from `/forge`, `/api/chat` and `/api/assessments/*`.
+- The post-login `redirect` parameter only accepts same-site paths.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The rate limiter is in memory and per server instance. For a hard limit across several serverless instances, back `src/lib/rateLimit.ts` with a shared store (Redis / Vercel KV).

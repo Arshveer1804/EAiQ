@@ -22,6 +22,21 @@ const nextConfig = {
    * `permanent: true` emits a 308, which preserves the request method — unlike
    * a 301. Specific rules come before the wildcards that follow them.
    */
+  // Baseline hardening headers for every response.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
+
   async redirects() {
     return [
       { source: "/test", destination: "/assessments/procure-to-pay-automation", permanent: true },

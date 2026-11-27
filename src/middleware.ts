@@ -1,7 +1,22 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { COOKIE_NAME } from "@/lib/auth";
+import { COOKIE_NAME, verifySession } from "@/lib/session";
+import { hit } from "@/lib/rateLimit";
 
 const PUBLIC_PATHS = ["/login", "/api/auth/login", "/favicon.ico"];
+
+// Routes that call the Claude API and cost money.
+const CLAUDE_PATHS = [
+  "/api/chat",
+  "/api/search",
+  "/api/assessments/",
+  "/api/portfolio-rationalization/",
+  "/api/enterprise-architecture",
+  "/agents/kpmg-dice/api/ai",
+];
+
+// Restricted accounts cannot reach Agent Forge or these endpoints. The
+// assessment narrative degrades to a deterministic template on a 403.
+const RESTRICTED_BLOCKED_API = ["/api/chat", "/api/assessments/"];
 
 function isPublic(pathname: string) {
   return (
@@ -11,47 +26,44 @@ function isPublic(pathname: string) {
   );
 }
 
-export function middleware(req: NextRequest) {
+const startsWithAny = (pathname: string, list: string[]) => list.some((p) => pathname.startsWith(p));
+
+export async function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
+  if (isPublic(pathname)) return NextResponse.next();
 
-  if (isPublic(pathname)) {
-    return NextResponse.next();
-  }
+  // The signature and expiry are verified here, so a hand-made cookie is rejected.
+  const user = await verifySession(req.cookies.get(COOKIE_NAME)?.value);
 
-  const token = req.cookies.get(COOKIE_NAME)?.value;
-  if (!token) {
-    const loginUrl = new URL("/login", req.url);
-    loginUrl.searchParams.set("redirect", pathname + search);
-    return NextResponse.redirect(loginUrl);
-  }
-
-  try {
-    // Use atob (Edge-runtime safe) rather than Buffer to decode the session cookie.
-    const decoded = typeof atob === "function" ? atob(token) : null;
-    if (!decoded) throw new Error("invalid token");
-    const user = JSON.parse(decoded);
-    if (!user || !user.email) throw new Error("no user");
-
-    // Restricted accounts cannot reach Agent Forge or the endpoints that call
-    // the Claude API and burn credits. The assessment narrative degrades to a
-    // deterministic template on a 403, so the scorecard stays complete.
-    if (user.role === "restricted") {
-      if (
-        pathname.startsWith("/api/chat") ||
-        pathname.startsWith("/api/assessments/")
-      ) {
-        return NextResponse.json({ error: "Not available for this account" }, { status: 403 });
-      }
-      if (pathname.startsWith("/forge")) {
-        const deniedUrl = new URL("/marketplace", req.url);
-        deniedUrl.searchParams.set("denied", "forge");
-        return NextResponse.redirect(deniedUrl);
-      }
+  if (!user) {
+    if (pathname.startsWith("/api/") || pathname.includes("/api/")) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: { "Cache-Control": "no-store" } });
     }
-  } catch {
     const loginUrl = new URL("/login", req.url);
     loginUrl.searchParams.set("redirect", pathname + search);
     return NextResponse.redirect(loginUrl);
+  }
+
+  if (user.role === "restricted") {
+    if (startsWithAny(pathname, RESTRICTED_BLOCKED_API)) {
+      return NextResponse.json({ error: "Not available for this account" }, { status: 403 });
+    }
+    if (pathname.startsWith("/forge")) {
+      const deniedUrl = new URL("/marketplace", req.url);
+      deniedUrl.searchParams.set("denied", "forge");
+      return NextResponse.redirect(deniedUrl);
+    }
+  }
+
+  // Per-user cap on anything that spends Claude credits.
+  if (startsWithAny(pathname, CLAUDE_PATHS)) {
+    const r = hit(`ai:${user.email.toLowerCase()}`, 30, 60_000);
+    if (!r.ok) {
+      return NextResponse.json(
+        { error: "Too many requests. Please slow down." },
+        { status: 429, headers: { "Retry-After": String(r.retryAfter) } },
+      );
+    }
   }
 
   return NextResponse.next();

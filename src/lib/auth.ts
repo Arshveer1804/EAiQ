@@ -1,35 +1,12 @@
-export const COOKIE_NAME = "knx_session";
+import { COOKIE_NAME, verifySession, type Role, type SessionUser } from "@/lib/session";
 
-export type Role = "admin" | "restricted";
+export { COOKIE_NAME };
+export type { Role, SessionUser };
 
-export interface SessionUser {
-  email: string;
-  name: string;
-  role: Role;
-}
-
-export function encodeUser(user: unknown) {
-  try {
-    return Buffer.from(JSON.stringify(user)).toString("base64");
-  } catch {
-    return "";
-  }
-}
-
-export function decodeUser(token?: string): SessionUser | null {
-  if (!token) return null;
-  try {
-    const json = Buffer.from(token, "base64").toString("utf8");
-    return JSON.parse(json);
-  } catch {
-    return null;
-  }
-}
-
-// Server-component helper (Node runtime only — do not import this from middleware.ts,
-// which runs on the Edge runtime and decodes the cookie manually instead).
+// Server-component helper (Node runtime). Verifies the signature and expiry,
+// so a hand-made cookie yields null rather than a user.
 export async function getSessionUser(): Promise<SessionUser | null> {
   const { cookies } = await import("next/headers");
   const token = (await cookies()).get(COOKIE_NAME)?.value;
-  return decodeUser(token);
+  return verifySession(token);
 }

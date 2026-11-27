@@ -2,6 +2,7 @@
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Loader2, ShieldCheck } from "lucide-react";
+import { safeRedirect } from "@/lib/safeRedirect";
 
 function LoginForm() {
   const searchParams = useSearchParams();
@@ -22,8 +23,7 @@ function LoginForm() {
       });
 
       if (res.ok) {
-        const redirect = searchParams.get("redirect") || "/";
-        window.location.href = redirect;
+        window.location.href = safeRedirect(searchParams.get("redirect"));
         return;
       }
       const data = await res.json().catch(() => null);

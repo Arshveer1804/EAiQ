@@ -1,26 +1,47 @@
 import { NextResponse } from "next/server";
-import { COOKIE_NAME, encodeUser, type Role } from "@/lib/auth";
+import { authIsConfigured, authenticate } from "@/lib/users";
+import { sessionCookie, signSession } from "@/lib/session";
+import { clear, hit } from "@/lib/rateLimit";
 
-// Simple credential check for the demo — no external auth provider.
-const ACCOUNTS: Record<string, { password: string; name: string; role: Role }> = {
-  "superuser@knexus.ai": { password: "KPMG@1234", name: "Superuser", role: "admin" },
-  "puru@knexus.ai": { password: "KPMG1234", name: "Puru", role: "admin" },
-  "platformuser@knexus.ai": { password: "knexus123", name: "Platform User", role: "restricted" },
-};
+export const runtime = "nodejs";
+
+const WINDOW = 15 * 60 * 1000;
+const json = (body: unknown, status: number, headers?: Record<string, string>) =>
+  NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
 export async function POST(req: Request) {
-  const body = await req.json();
-  const { email, password } = body ?? {};
-
-  const account = ACCOUNTS[email];
-  if (!account || account.password !== password) {
-    return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
+  if (!authIsConfigured()) {
+    console.error("Sign-in attempted but AUTH_USERS is not configured");
+    return json({ error: "Sign-in is not configured" }, 503);
   }
 
-  const user = { email, name: account.name, role: account.role };
-  const token = encodeUser(user);
+  let email = "";
+  let password = "";
+  try {
+    const body = await req.json();
+    if (typeof body?.email === "string") email = body.email.trim();
+    if (typeof body?.password === "string") password = body.password;
+  } catch {
+    return json({ error: "Invalid request" }, 400);
+  }
+  if (!email || !password || email.length > 254 || password.length > 200) {
+    return json({ error: "Invalid credentials" }, 401);
+  }
 
-  const res = NextResponse.json({ ok: true, user });
-  res.cookies.set({ name: COOKIE_NAME, value: token, httpOnly: true, path: "/", maxAge: 60 * 60 * 24 * 7 });
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  const perAccount = `login:${ip}:${email.toLowerCase()}`;
+  const a = hit(perAccount, 8, WINDOW);
+  const b = hit(`login-ip:${ip}`, 40, WINDOW);
+  if (!a.ok || !b.ok) {
+    const retry = String(Math.max(a.retryAfter, b.retryAfter));
+    return json({ error: "Too many attempts. Try again later." }, 429, { "Retry-After": retry });
+  }
+
+  const user = authenticate(email, password);
+  if (!user) return json({ error: "Invalid credentials" }, 401);
+
+  clear(perAccount);
+  const res = json({ ok: true, user }, 200);
+  res.cookies.set(sessionCookie(await signSession(user)));
   return res;
 }
