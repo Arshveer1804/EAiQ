@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { BOT_NAME } from "@/data/eaiq";
 import { X, Send, Loader2, ExternalLink } from "lucide-react";
 
 interface AgentCard {
@@ -19,7 +20,7 @@ interface Message {
 
 const WELCOME: Message = {
   role: "assistant",
-  content: "Hello! Ask me about EAiQ: the agents, the knowledge graph, or how a workflow runs.",
+  content: `I am ${BOT_NAME}, the EAiQ assistant. Ask me about the agents, the knowledge graph, or how a decision gets made.`,
 };
 
 export default function ChatBot() {
@@ -124,8 +125,8 @@ export default function ChatBot() {
               />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-white font-semibold text-sm leading-tight">EAiQ Assistant</p>
-              <p className="text-blue-200 text-xs">KPMG EAiQ</p>
+              <p className="text-white font-semibold text-sm leading-tight">{BOT_NAME}</p>
+              <p className="text-blue-200 text-xs">KPMG EAiQ · Gemini Intelligence</p>
             </div>
             <button
               onClick={() => setOpen(false)}
@@ -263,7 +264,7 @@ export default function ChatBot() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask about EAiQ agents..."
+                placeholder={`Ask ${BOT_NAME}, e.g. What depends on UPS-1?`}
                 rows={1}
                 className="flex-1 bg-transparent text-white text-sm placeholder-slate-500 resize-none outline-none leading-relaxed"
                 style={{ maxHeight: "80px", overflowY: "auto" }}
@@ -305,14 +306,14 @@ export default function ChatBot() {
         />
         <button
           onClick={() => setOpen((o) => !o)}
-          aria-label="Open EAiQ Assistant"
+          aria-label={`Open ${BOT_NAME}, the EAiQ assistant`}
           className="relative w-14 h-14 rounded-full bg-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
           style={{ boxShadow: "0 0 0 3px #1d4ed8, 0 8px 28px rgba(29,78,216,0.55)" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/kpmg-logo.png"
-            alt="KPMG EAiQ Assistant"
+            alt={`${BOT_NAME}, the KPMG EAiQ assistant`}
             width={34}
             height={34}
             style={{ objectFit: "contain" }}

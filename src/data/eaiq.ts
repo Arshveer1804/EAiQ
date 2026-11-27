@@ -38,6 +38,9 @@ export interface EaiqAgent {
   live?: LiveLink[];
 }
 
+/** The assistant's name. Placeholder until the final name is picked; change it here only. */
+export const BOT_NAME = "Axon";
+
 export const PACKS: Record<
   Pack,
   { label: string; base: string; audience: string; accent: string; chip: string }

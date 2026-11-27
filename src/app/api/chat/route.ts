@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextRequest, NextResponse } from "next/server";
-import { AGENTS, PACKS, agentPath, findAgentByCode } from "@/data/eaiq";
+import { AGENTS, BOT_NAME, PACKS, agentPath, findAgentByCode } from "@/data/eaiq";
 
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
@@ -11,7 +11,7 @@ const CATALOGUE = AGENTS.map(
     `### ${a.code} ${a.name} (${PACKS[a.pack].label})\nID: ${a.code}\nHeadline: ${a.headline}\nDoes: ${a.does}\nEngine: ${a.engine}\nA person decides: ${a.person}`,
 ).join("\n\n");
 
-const SYSTEM_PROMPT = `You are the KPMG EAiQ Assistant — a guide to EAiQ, the AI orchestration layer for managing IT assets.
+const SYSTEM_PROMPT = `You are ${BOT_NAME}, the KPMG EAiQ assistant — a guide to EAiQ, the AI orchestration layer for managing IT assets.
 
 ## About EAiQ
 EAiQ gives one knowledge-graph-grounded, auditable view of every asset, risk and change, from the assets to the boardroom. It reads existing systems of record read-only (DCIM, BMS/EMS, ITSM, CMDB, repos, CI/CD, cloud billing). One orchestrator is the only door for people and other agents. Deterministic engines on Cloud Run compute every figure, Gemini writes around engine fact IDs, stray numbers are rejected, and a person approves every action before anything leaves EAiQ. EAiQ itself changes nothing.
