@@ -23,6 +23,17 @@ interface SessionClaims extends SessionUser {
   exp: number;
 }
 
+/**
+ * TEMPORARY open access. While OPEN_ACCESS is anything other than "false", no
+ * sign-in is required: visitors are treated as this guest. Set OPEN_ACCESS=false
+ * (and SESSION_SECRET) in the environment to require sign-in again.
+ */
+export const GUEST_USER: SessionUser = { email: "guest@eaiq.local", name: "Guest", role: "admin" };
+
+export function isOpenAccess(): boolean {
+  return process.env.OPEN_ACCESS !== "false";
+}
+
 // Deterministic so the Edge middleware and Node routes agree in local dev.
 // Never used in production: there SESSION_SECRET is mandatory.
 const DEV_SECRET = "eaiq-dev-only-secret-do-not-use-in-production-0000";

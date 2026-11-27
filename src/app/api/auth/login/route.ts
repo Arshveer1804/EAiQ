@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { authIsConfigured, authenticate } from "@/lib/users";
-import { sessionCookie, signSession } from "@/lib/session";
+import { GUEST_USER, isOpenAccess, sessionCookie, signSession } from "@/lib/session";
 import { clear, hit } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
@@ -10,6 +10,9 @@ const json = (body: unknown, status: number, headers?: Record<string, string>) =
   NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
 export async function POST(req: Request) {
+  // Temporary open access: no password needed, and no session cookie either.
+  if (isOpenAccess()) return json({ ok: true, user: GUEST_USER }, 200);
+
   if (!authIsConfigured()) {
     console.error("Sign-in attempted but AUTH_USERS is not configured");
     return json({ error: "Sign-in is not configured" }, 503);

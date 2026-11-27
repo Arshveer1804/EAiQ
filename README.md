@@ -26,6 +26,8 @@ npm run dev
 
 ## Configuration and sign-in
 
+> **Temporary open access.** For now **no sign-in is required**: visitors are treated as a guest admin, and `/login` simply continues to the site. To require sign-in again, set `OPEN_ACCESS=false` (and `SESSION_SECRET`, below). While the site is open, anyone with the URL can use it, including routes that call the Claude API (capped at 30 requests a minute across all guests, per server instance). The guest is never given an SSO token for other agent apps.
+
 Until `AUTH_USERS` is set, the three original demo accounts (`superuser@`, `puru@`, `platformuser@knexus.ai`) keep working with their existing passwords. They are stored as hashes in `src/lib/users.ts`, **temporarily**, and those passwords were published in this repository's history. Set `AUTH_USERS` to replace them, then delete `LEGACY_USERS`. If `AUTH_USERS` is set but invalid, sign-in fails closed (HTTP 503).
 
 | Variable | Purpose |

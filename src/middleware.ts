@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { COOKIE_NAME, verifySession } from "@/lib/session";
+import { COOKIE_NAME, GUEST_USER, isOpenAccess, verifySession } from "@/lib/session";
+import { safeRedirect } from "@/lib/safeRedirect";
 import { hit } from "@/lib/rateLimit";
 
 const PUBLIC_PATHS = ["/login", "/api/auth/login", "/favicon.ico"];
@@ -30,10 +31,18 @@ const startsWithAny = (pathname: string, list: string[]) => list.some((p) => pat
 
 export async function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
+  const open = isOpenAccess();
+
+  // Temporary open access: nobody needs to sign in, so /login just continues on.
+  if (open && pathname === "/login") {
+    return NextResponse.redirect(new URL(safeRedirect(req.nextUrl.searchParams.get("redirect")), req.url));
+  }
+
   if (isPublic(pathname)) return NextResponse.next();
 
   // The signature and expiry are verified here, so a hand-made cookie is rejected.
-  const user = await verifySession(req.cookies.get(COOKIE_NAME)?.value);
+  const session = await verifySession(req.cookies.get(COOKIE_NAME)?.value);
+  const user = session ?? (open ? GUEST_USER : null);
 
   if (!user) {
     if (pathname.startsWith("/api/") || pathname.includes("/api/")) {
