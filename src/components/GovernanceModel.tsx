@@ -49,7 +49,7 @@ export default function GovernanceModel() {
             </span>
           </h2>
           <p className="mx-auto max-w-2xl text-slate-500">
-            Every layer of the K-NEXUS stack is built around the principle that AI agents must be
+            Every layer of the EAiQ stack is built around the principle that AI agents must be
             controllable, auditable, and safe to deploy in regulated enterprises.
           </p>
         </div>

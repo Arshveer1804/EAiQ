@@ -37,7 +37,7 @@ const stackLayers: StackLayer[] = [
     name: "Experience Layer",
     tagline: "Agent Marketplace & Conversational UI",
     description:
-      "The user-facing surface of K-NEXUS.AI — a unified marketplace where business users discover, launch, and converse with specialised agents through a streaming chat interface.",
+      "The user-facing surface of EAiQ — a unified marketplace where business users discover, launch, and converse with specialised agents through a streaming chat interface.",
     icon: Sparkles,
     components: [
       { name: "Agent Marketplace", desc: "Discover & launch domain agents", icon: Bot },
@@ -154,7 +154,7 @@ export default function AIStackPage() {
             </span>
           </h1>
           <p className="mx-auto max-w-2xl text-base text-slate-500 md:text-lg">
-            A layered architecture that powers every agent in the K-NEXUS marketplace — from the
+            A layered architecture that powers every agent in the EAiQ Agent Library — from the
             conversational surface down to the secure data foundation.
           </p>
         </div>
@@ -231,7 +231,7 @@ export default function AIStackPage() {
             <div className="mb-6 flex justify-center">
               <div className="inline-flex items-center gap-2 rounded-full border border-brand-blue/30 bg-brand-blue/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-blue">
                 <Layers className="h-3.5 w-3.5" />
-                K-NEXUS.AI Stack
+                EAiQ Stack
               </div>
             </div>
 

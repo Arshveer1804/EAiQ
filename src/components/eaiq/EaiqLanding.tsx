@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { Packs, Guardrails, Features } from "./EaiqPacks";
+import { agentPath, agentsByPack } from "@/data/eaiq";
 
 /* ───────────────────────── shared pieces ───────────────────────── */
 
@@ -809,23 +810,54 @@ function Closing() {
   );
 }
 
-export function EaiqFooter() {
+function FooterCol({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
-    <footer className="bg-eaiq-navy py-10 text-slate-400">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 text-xs sm:flex-row">
-        <div className="flex items-center gap-3">
-          <span className="rounded bg-white px-1.5 py-0.5 text-[0.7rem] font-black text-eaiq-kpmg">KPMG</span>
-          <span className="text-base font-extrabold text-white">
-            EA<span className="text-eaiq-cyan">i</span>Q
-          </span>
+    <div>
+      <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-slate-300">{title}</p>
+      <ul className="space-y-2 text-sm">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="hover:text-white">{l.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function EaiqFooter() {
+  const dc = agentsByPack("dc").map((a) => ({ href: agentPath(a), label: `${a.code} ${a.name}` }));
+  const ent = agentsByPack("ent").map((a) => ({ href: agentPath(a), label: `${a.code} ${a.name}` }));
+  return (
+    <footer className="bg-eaiq-navy py-14 text-slate-400">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="rounded bg-white px-1.5 py-0.5 text-[0.7rem] font-black text-eaiq-kpmg">KPMG</span>
+              <span className="text-xl font-extrabold text-white">
+                EA<span className="text-eaiq-cyan">i</span>Q
+              </span>
+            </div>
+            <p className="mt-4 max-w-xs text-sm">The AI orchestration layer for managing IT assets. Connected, intelligent, resilient.</p>
+          </div>
+          <FooterCol title="Platform" links={[
+            { href: "/platform", label: "The intelligence layer" },
+            { href: "/platform/knowledge", label: "S1 Knowledge" },
+            { href: "/platform/graph-curator", label: "S2 Graph curator" },
+            { href: "/features", label: "All features" },
+            { href: "/marketplace", label: "EAiQ Agent Library" },
+          ]} />
+          <FooterCol title="Data center pack" links={[{ href: "/data-center", label: "Overview" }, ...dc]} />
+          <FooterCol title="Enterprise pack" links={[{ href: "/enterprise", label: "Overview" }, ...ent]} />
+          <FooterCol title="Try it" links={[
+            { href: "/data-center/change-switchover/demo", label: "Switchover planner" },
+            { href: "/data-center/capacity-twin/demo", label: "Capacity fit check" },
+            { href: "/enterprise/portfolio-architecture/demo", label: "7R portfolio" },
+            { href: "/enterprise/code-dependency/demo", label: "Impact sets" },
+          ]} />
         </div>
-        <nav className="flex flex-wrap items-center justify-center gap-5 text-sm font-semibold">
-          <Link href="/platform" className="hover:text-white">The platform</Link>
-          <Link href="/data-center" className="hover:text-white">Data center</Link>
-          <Link href="/enterprise" className="hover:text-white">Enterprise</Link>
-          <Link href="/marketplace" className="hover:text-white">K Nexus marketplace</Link>
-        </nav>
-        <p className="max-w-md text-center sm:text-right">
+        <p className="mt-12 border-t border-white/10 pt-6 text-xs">
           © 2026 KPMG Assurance and Consulting Services LLP, an Indian limited liability partnership
           and a member firm of the KPMG global organization of independent member firms affiliated
           with KPMG International Limited. All rights reserved.

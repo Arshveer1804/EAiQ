@@ -7,7 +7,7 @@ export function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           <Link href="/" className="flex items-center">
             <span className="text-base font-extrabold text-white tracking-tight">
-              K-Nexus<span className="text-brand-blue">.AI</span>
+              EA<span className="text-brand-blue">i</span>Q <span className="font-semibold text-slate-400">Agent Library</span>
             </span>
           </Link>
 
@@ -20,7 +20,7 @@ export function Footer() {
           </nav>
 
           <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} K-Nexus.AI. All rights reserved.
+            © {new Date().getFullYear()} KPMG EAiQ. All rights reserved.
           </p>
         </div>
       </div>

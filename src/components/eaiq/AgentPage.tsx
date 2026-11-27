@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Cog, ExternalLink, UserCheck, Users, Check } fro
 import { Reveal } from "./Reveal";
 import { CtaLink, Heading, Kicker, PageHero } from "./ui";
 import { AGENTS, PACKS, agentPath, agentsByPack, type EaiqAgent } from "@/data/eaiq";
+import { FEATURES } from "@/data/eaiqFeatures";
 
 export function AgentPage({ agent }: { agent: EaiqAgent }) {
   const pack = PACKS[agent.pack];
@@ -23,6 +24,7 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
         title={agent.headline}
         lead={agent.does}
       >
+        <CtaLink href={`${agentPath(agent)}/demo`}>Try the interactive demo</CtaLink>
         <span className={`rounded-full px-4 py-1.5 text-sm font-black text-white ${pack.chip}`}>{agent.code}</span>
         <span className="rounded-full border border-white/25 px-4 py-1.5 text-sm font-semibold">{agent.name}</span>
         {agent.note && (
@@ -120,12 +122,15 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
           <div className="rounded-2xl border border-slate-200 p-8">
             <Kicker>Features it powers</Kicker>
             <ul className="mt-2 space-y-3">
-              {agent.features.map((f) => (
-                <li key={f} className="flex items-start gap-2.5 text-lg font-bold text-eaiq-deep">
-                  <Check className="mt-1 h-5 w-5 flex-shrink-0 text-eaiq-bright" />
-                  {f}
-                </li>
-              ))}
+              {agent.features.map((f) => {
+                const feat = FEATURES.find((x) => x.name.toLowerCase() === f.toLowerCase());
+                return (
+                  <li key={f} className="flex items-start gap-2.5 text-lg font-bold text-eaiq-deep">
+                    <Check className="mt-1 h-5 w-5 flex-shrink-0 text-eaiq-bright" />
+                    {feat ? <Link href={`/features/${feat.slug}`} className="hover:text-eaiq-bright hover:underline">{f}</Link> : f}
+                  </li>
+                );
+              })}
             </ul>
             <p className="mt-6 border-t border-slate-100 pt-4 text-sm text-slate-600">
               <b className="text-slate-800">Proven when:</b> {agent.proof}
@@ -134,10 +139,17 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
 
           <div className="rounded-2xl bg-eaiq-ice p-8">
             <Kicker>See it in action</Kicker>
+            <Link
+              href={`${agentPath(agent)}/demo`}
+              className="mb-4 flex items-center justify-between rounded-xl bg-eaiq-bright px-5 py-4 font-bold text-white transition-colors hover:bg-eaiq-blue"
+            >
+              Try the {agent.code} interactive demo
+              <ArrowRight className="h-4 w-4" />
+            </Link>
             {agent.live?.length ? (
               <>
                 <p className="text-slate-700">
-                  These live consoles from the same suite show this kind of workflow working today.
+                  Or open a related live console from the same suite.
                 </p>
                 <div className="mt-4 space-y-3">
                   {agent.live.map((l) => (
@@ -154,7 +166,7 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
               </>
             ) : (
               <p className="text-slate-700">
-                A live walkthrough of this agent is on the roadmap. Until then, see the platform behind it.
+                The interactive demo above runs this agent’s workflow on synthetic data.
               </p>
             )}
             <div className="mt-6">

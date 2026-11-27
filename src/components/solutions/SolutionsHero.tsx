@@ -14,7 +14,7 @@ export function SolutionsHero() {
               From strategy to execution, across every layer of the technology stack.
             </p>
             <p className="text-base text-slate-600 leading-relaxed max-w-xl">
-              Knexus solutions bring structured transformation programs — not just point tools — to
+              EAiQ solutions bring structured transformation programs — not just point tools — to
               telecom, media, and technology enterprises. Five pillars span the full stack, from
               business model reinvention to the governance that keeps large programs accountable.
             </p>

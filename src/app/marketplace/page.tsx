@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/landing/HeroSection";
@@ -8,7 +9,12 @@ import { IntegrationsSection } from "@/components/landing/IntegrationsSection";
 import { CtaSection } from "@/components/landing/CtaSection";
 import { getSessionUser } from "@/lib/auth";
 
-export default async function HomePage({
+export const metadata: Metadata = {
+  title: "EAiQ Agent Library — KPMG agents for enterprise and TMT",
+  description: "Browse KPMG's library of ontology-driven AI agents. EAiQ is the orchestration layer that connects them.",
+};
+
+export default async function MarketplacePage({
   searchParams,
 }: {
   searchParams?: Promise<{ denied?: string }>;

@@ -17,7 +17,7 @@ import type { AssessmentDefinition } from "@/lib/assessments/types";
 import { cn } from "@/lib/utils";
 
 export const metadata = {
-  title: "Assessments — K-Nexus.AI",
+  title: "Assessments — EAiQ Agent Library",
   description:
     "Capability maturity assessments for TMT: score where you stand, and see which agents close the gap.",
 };

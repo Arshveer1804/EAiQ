@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
       messages: [
         {
           role: "user",
-          content: `You are an AI assistant for K-Nexus.AI, an enterprise AI agent marketplace.
+          content: `You are an AI assistant for the EAiQ Agent Library, KPMG's catalogue of enterprise AI agents.
 A user searched for: "${query}"
 Matching agents: ${agentList || "none"}.
 Write a 2-sentence overview (max 40 words) that briefly explains what the matching agents can help with for this query. Be direct and specific. Do not start with "I" or "These agents".`,

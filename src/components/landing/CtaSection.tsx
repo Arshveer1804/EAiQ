@@ -23,7 +23,7 @@ export function CtaSection() {
                 Accelerate time-to-value from AI
               </h3>
               <p className="text-sm text-slate-500 leading-relaxed">
-                Find out how K-Nexus.AI can help bridge the gap between strategy and shipped outcomes.
+                Find out how the EAiQ Agent Library can help bridge the gap between strategy and shipped outcomes.
               </p>
             </div>
           </div>

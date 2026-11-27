@@ -22,8 +22,10 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
         <Link href="/" className="flex flex-shrink-0 items-center">
+          <span className="mr-2 rounded bg-brand-blue px-1.5 py-0.5 text-[0.65rem] font-black tracking-tight text-white">KPMG</span>
           <span className="text-xl font-extrabold tracking-tight text-slate-900">
-            K-Nexus<span className="text-brand-blue">.AI</span>
+            EA<span className="text-brand-blue">i</span>Q
+            <span className="ml-1.5 text-sm font-semibold text-slate-500">Agent Library</span>
           </span>
         </Link>
 

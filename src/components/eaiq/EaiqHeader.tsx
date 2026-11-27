@@ -5,6 +5,8 @@ const LINKS = [
   { href: "/platform", label: "The platform" },
   { href: "/data-center", label: "Data center" },
   { href: "/enterprise", label: "Enterprise" },
+  { href: "/features", label: "Features" },
+  { href: "/marketplace", label: "Agent Library" },
 ];
 
 export function EaiqHeader() {
@@ -18,7 +20,7 @@ export function EaiqHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-7 md:flex">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="text-sm font-semibold text-slate-300 transition-colors hover:text-white">
               {l.label}

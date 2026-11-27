@@ -14,7 +14,7 @@ export function HeroSection() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-blue opacity-60 motion-reduce:hidden" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-blue" />
           </span>
-          Ontology-driven agent marketplace
+          EAiQ Agent Library · ontology-driven
         </div>
 
         <h1
