@@ -27,7 +27,12 @@ function LoginForm() {
         return;
       }
       const data = await res.json().catch(() => null);
-      setError(data?.error || "Login failed");
+      setError(
+        data?.error ||
+          (res.status >= 500
+            ? "Sign-in is temporarily unavailable. Please contact your administrator."
+            : "Login failed"),
+      );
     } catch {
       setError("Could not reach the server. Please try again.");
     } finally {

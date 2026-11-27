@@ -40,8 +40,18 @@ export async function POST(req: Request) {
   const user = authenticate(email, password);
   if (!user) return json({ error: "Invalid credentials" }, 401);
 
+  let token: string;
+  try {
+    token = await signSession(user);
+  } catch (e) {
+    // Most likely SESSION_SECRET is missing in production. Say so in the server
+    // log (Vercel > Logs) but keep the response generic.
+    console.error("Could not create a session:", (e as Error).message);
+    return json({ error: "Sign-in is temporarily unavailable. Please contact your administrator." }, 503);
+  }
+
   clear(perAccount);
   const res = json({ ok: true, user }, 200);
-  res.cookies.set(sessionCookie(await signSession(user)));
+  res.cookies.set(sessionCookie(token));
   return res;
 }
