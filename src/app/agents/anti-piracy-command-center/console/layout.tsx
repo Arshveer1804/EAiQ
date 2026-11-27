@@ -93,7 +93,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
           className="h-14 flex items-center px-3 border-b border-white/[0.08] hover:bg-white/5 transition-colors flex-shrink-0"
         >
           <div className="w-8 h-8 shrink-0 rounded bg-white flex items-center justify-center">
-            <img src={KPMG_LOGO} alt="" className="h-4 w-auto object-contain" />
+            <img src={KPMG_LOGO} alt="" className="h-3 w-[30px] object-cover" />
           </div>
           {hover && (
             <span className="ml-2 text-[11px] font-semibold tracking-tight leading-tight text-white/80">

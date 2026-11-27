@@ -860,10 +860,12 @@ export function EaiqFooter() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="rounded bg-white px-1.5 py-0.5 text-[0.7rem] font-black text-eaiq-kpmg">KPMG</span>
-              <span className="text-xl font-extrabold text-white">
+            <div className="inline-flex flex-col items-start">
+              {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kpmg-logo.png" alt="KPMG" className="h-6 w-[60px] shrink-0 object-cover" />
+              <span className="mt-1.5 w-full border-t border-white/20 pt-1.5">
+                <span className="text-xl font-extrabold text-white leading-none">
                 EA<span className="text-eaiq-cyan">i</span>Q
+                </span>
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm">The AI orchestration layer for managing IT assets. Connected, intelligent, resilient.</p>

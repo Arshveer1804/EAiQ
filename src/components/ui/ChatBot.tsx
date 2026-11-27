@@ -116,7 +116,7 @@ export default function ChatBot() {
             <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://upload.wikimedia.org/wikipedia/commons/d/db/KPMG_blue_logo.svg"
+                src="/kpmg-logo.png"
                 alt="KPMG"
                 width={22}
                 height={22}
@@ -147,7 +147,7 @@ export default function ChatBot() {
                   <div className="w-6 h-6 rounded-full bg-white shrink-0 mt-0.5 flex items-center justify-center overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="https://upload.wikimedia.org/wikipedia/commons/d/db/KPMG_blue_logo.svg"
+                      src="/kpmg-logo.png"
                       alt="KPMG"
                       width={14}
                       height={14}
@@ -230,7 +230,7 @@ export default function ChatBot() {
                 <div className="w-6 h-6 rounded-full bg-white shrink-0 mt-0.5 flex items-center justify-center overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/d/db/KPMG_blue_logo.svg"
+                    src="/kpmg-logo.png"
                     alt="KPMG"
                     width={14}
                     height={14}
@@ -311,7 +311,7 @@ export default function ChatBot() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://upload.wikimedia.org/wikipedia/commons/d/db/KPMG_blue_logo.svg"
+            src="/kpmg-logo.png"
             alt="KPMG EAiQ Assistant"
             width={34}
             height={34}

@@ -20,10 +20,10 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
-        <Link href="/" className="flex flex-shrink-0 items-center">
-          <span className="mr-2 rounded bg-brand-blue px-1.5 py-0.5 text-[0.65rem] font-black tracking-tight text-white">KPMG</span>
-          <span className="text-xl font-extrabold tracking-tight text-slate-900">
+      <div className="flex items-center justify-between gap-6 py-3 pl-4 pr-6 sm:pl-6">
+        <Link href="/" className="flex flex-shrink-0 flex-col items-start">
+          {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kpmg-logo.png" alt="KPMG" className="h-7 w-[70px] shrink-0 object-cover" />
+          <span className="mt-1.5 w-full border-t border-slate-200 pt-1.5 text-lg font-extrabold leading-none tracking-tight text-slate-900">
             EA<span className="text-brand-blue">i</span>Q
             <span className="ml-1.5 text-sm font-semibold text-slate-500">Agent Library</span>
           </span>

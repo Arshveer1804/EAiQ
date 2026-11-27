@@ -9,16 +9,28 @@ const LINKS = [
   { href: "/marketplace", label: "Agent Library" },
 ];
 
+/* KPMG is the company, EAiQ the platform under it: the mark sits in the
+ * top-left corner and the product is locked up beneath it. */
+function BrandLockup() {
+  const eaiq = (size: string) => (
+    <span className={`${size} font-extrabold leading-none tracking-tight text-white`}>
+      EA<span className="text-eaiq-cyan">i</span>Q
+    </span>
+  );
+  return (
+    <Link href="/" className="flex flex-col items-start">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/kpmg-logo.png" alt="KPMG" className="h-7 w-[70px] object-cover" />
+      <span className="mt-1.5 w-full border-t border-white/20 pt-1.5">{eaiq("text-lg")}</span>
+    </Link>
+  );
+}
+
 export function EaiqHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-eaiq-navy/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
-        <Link href="/" className="flex items-center gap-3">
-          <span className="rounded bg-white px-1.5 py-0.5 text-[0.7rem] font-black tracking-tight text-eaiq-kpmg">KPMG</span>
-          <span className="text-xl font-extrabold tracking-tight text-white">
-            EA<span className="text-eaiq-cyan">i</span>Q
-          </span>
-        </Link>
+      <div className="flex items-center justify-between gap-6 py-3 pl-4 pr-6 sm:pl-6">
+        <BrandLockup />
 
         <nav className="hidden items-center gap-7 md:flex">
           {LINKS.map((l) => (

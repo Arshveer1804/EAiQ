@@ -19,9 +19,9 @@ import { cn } from '@/lib/kpmg-dice/lib/utils'
  * used in this build. Explicit width and height are set so the rail does not
  * reflow while it loads.
  *
- * The mark is white on transparency, which is why it only works against the
- * dark rail. Its intrinsic aspect is 2.5:1, measured from the asset's own ink
- * bounds, so the widths below are derived rather than guessed.
+ * The mark is the blue KPMG logo on transparency. Its intrinsic aspect is
+ * 2.5:1, measured from the asset's own ink bounds, so the widths below are
+ * derived rather than guessed.
  */
 
 /*
@@ -33,7 +33,8 @@ import { cn } from '@/lib/kpmg-dice/lib/utils'
  * the rule; collapsed keeps the smaller size, where the mark is alone in a
  * 72px rail and has nothing to balance against.
  *
- * The asset itself is 800x320 — around fifteen times what is drawn here — so
+ * The asset is a 1280x1280 square with the logo centred; object-cover crops
+ * it to the 2.5:1 logo band. It is 1280px wide — around fifteen times what is drawn here — so
  * the detail is in the file; this is only how much of it is shown.
  */
 const MARK_H = 24
@@ -44,12 +45,12 @@ function Mark({ height }: { height: number }) {
   const width = Math.round(height * ASPECT)
   return (
     <img
-      src="/kpmg-dice-logo.png"
+      src="/kpmg-logo.png"
       alt={BRAND.vendor}
       width={width}
       height={height}
       style={{ width, height }}
-      className="block shrink-0 select-none"
+      className="block shrink-0 select-none object-cover"
     />
   )
 }

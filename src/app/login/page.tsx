@@ -98,10 +98,12 @@ export default function LoginPage() {
     <main className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
       <section className="eaiq-grid relative hidden overflow-hidden bg-gradient-to-br from-eaiq-navy via-eaiq-deep to-eaiq-kpmg p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="pointer-events-none absolute -left-24 top-1/3 h-96 w-96 rounded-full bg-eaiq-bright/30 blur-[120px]" />
-        <div className="relative flex items-center gap-3">
-          <span className="rounded bg-white px-1.5 py-0.5 text-[0.7rem] font-black text-eaiq-kpmg">KPMG</span>
-          <span className="text-2xl font-extrabold tracking-tight">
+        <div className="relative inline-flex flex-col items-start">
+          {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kpmg-logo.png" alt="KPMG" className="h-6 w-[60px] shrink-0 object-cover" />
+          <span className="mt-1.5 w-full border-t border-white/20 pt-1.5">
+            <span className="text-2xl font-extrabold tracking-tight leading-none">
             EA<span className="text-eaiq-cyan">i</span>Q
+            </span>
           </span>
         </div>
         <div className="relative">
@@ -118,10 +120,12 @@ export default function LoginPage() {
 
       <section className="flex items-center justify-center bg-white px-6 py-12">
         <div className="w-full max-w-md">
-          <div className="mb-10 flex items-center gap-3 lg:hidden">
-            <span className="rounded bg-eaiq-kpmg px-1.5 py-0.5 text-[0.7rem] font-black text-white">KPMG</span>
-            <span className="text-2xl font-extrabold tracking-tight text-eaiq-deep">
-              EA<span className="text-eaiq-bright">i</span>Q
+          <div className="mb-10 inline-flex flex-col items-start lg:hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kpmg-logo.png" alt="KPMG" className="h-6 w-[60px] shrink-0 object-cover" />
+            <span className="mt-1.5 w-full border-t border-slate-200 pt-1.5">
+              <span className="text-2xl font-extrabold leading-none tracking-tight text-eaiq-deep">
+                EA<span className="text-eaiq-bright">i</span>Q
+              </span>
             </span>
           </div>
           <Suspense fallback={<div className="text-slate-500">Loading...</div>}>
