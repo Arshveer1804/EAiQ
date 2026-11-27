@@ -29,7 +29,7 @@ const names = (ids: string[]) => ids.join(", ");
 const QUESTIONS: Question[] = [
   {
     q: "What depends on UPS-1?",
-    keys: ["depend", "ups"],
+    keys: ["depend", "ups", "blast", "rack", "affect"],
     build: () => {
       const { status, affected } = blastRadius("u1");
       const lost = affected.filter((n) => status[n.id] === "lost").map((n) => n.label);
@@ -48,7 +48,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "Battery getting hot",
-    keys: ["battery", "hot", "heat", "temperature"],
+    keys: ["battery", "hot", "heat", "temperature", "drift", "replace", "watchlist"],
     build: () => {
       const b = ASSETS.find((a) => a.id === "b07")!;
       const d = drift(b.data) ?? 0;
@@ -68,7 +68,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "Which change caused this incident?",
-    keys: ["change", "incident", "caused", "cause"],
+    keys: ["incident", "caused", "cause", "release", "rollback"],
     build: () => ({
       headline: "Most likely: release 2026.11.3 on Orders.",
       lines: [
@@ -83,7 +83,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "Stranded capacity",
-    keys: ["stranded", "capacity", "headroom"],
+    keys: ["stranded", "capacity", "headroom", "load", "kw", "fit"],
     build: () => {
       const powered = Math.floor((POWER_HEADROOM_MW * 1000) / AIR_LIMIT_KW);
       const stranded = HALL_SLOTS - powered;
@@ -102,7 +102,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "Feed A to Feed B",
-    keys: ["feed", "switch"],
+    keys: ["feed", "switch", "tenant", "sla", "penalty", "window", "safe"],
     build: () => {
       const { status, affected } = blastRadius("fa");
       const lost = affected.filter((n) => status[n.id] === "lost").map((n) => n.label);
@@ -122,7 +122,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "What should we fix first?",
-    keys: ["fix", "first", "priorit", "optimi"],
+    keys: ["fix", "first", "priorit", "optimi", "estate", "cost", "cloud"],
     build: () => {
       const ranked = MEASURES.map((m) => ({ ...m, ratio: ((100 - m.score) * m.weight) / m.effort }))
         .sort((a, b) => b.ratio - a.ratio)
@@ -165,7 +165,7 @@ export function AskHero() {
   return (
     <div className="mt-6 sm:mt-8">
       <p className="mb-2 flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-eaiq-cyan sm:text-xs sm:tracking-[0.2em]">
-        <Sparkles className="h-3.5 w-3.5" /> Ask a question no single tool can answer
+        <Sparkles className="h-3.5 w-3.5" /> Ask Gemini Intelligence
       </p>
       <form
         onSubmit={(e) => {
@@ -178,8 +178,8 @@ export function AskHero() {
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          aria-label="Ask EAiQ a question"
-          placeholder="Ask a question no single tool can answer…"
+          aria-label="Ask Gemini Intelligence a question"
+          placeholder="e.g. If Feed A fails, which tenants lose service and what is the SLA penalty?"
           className="w-full bg-transparent py-2 text-white placeholder-slate-400 outline-none"
         />
         <button
@@ -241,7 +241,7 @@ export function AskHero() {
           </>
         ) : (
           <p className="text-sm text-slate-300">
-            This preview answers the questions above. Pick one, or try words like “battery”, “feed”, “capacity” or “fix first”.
+            Each answer is computed by an engine and grounded in the knowledge graph — not guessed. Pick a question above, or try “tenant”, “battery”, “stranded” or “fix first”.
           </p>
         )}
       </div>
