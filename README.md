@@ -26,7 +26,7 @@ npm run dev
 
 ## Configuration and sign-in
 
-There are no built-in accounts. Sign-in fails closed (HTTP 503) until `AUTH_USERS` is set.
+Until `AUTH_USERS` is set, the three original demo accounts (`superuser@`, `puru@`, `platformuser@knexus.ai`) keep working with their existing passwords. They are stored as hashes in `src/lib/users.ts`, **temporarily**, and those passwords were published in this repository's history. Set `AUTH_USERS` to replace them, then delete `LEGACY_USERS`. If `AUTH_USERS` is set but invalid, sign-in fails closed (HTTP 503).
 
 | Variable | Purpose |
 |---|---|
