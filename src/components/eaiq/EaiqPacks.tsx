@@ -1,4 +1,4 @@
-import { ArrowRight, Cog, Lock, ScrollText, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
+import { ArrowRight, Check, Cog, Lock, Scale, ScrollText, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { CtaLink } from "./ui";
@@ -130,19 +130,45 @@ export function Guardrails() {
     { icon: UserCheck, t: "A person approves", d: "Nothing leaves EAiQ until an accountable person signs off in a workflow." },
     { icon: ScrollText, t: "Everything is logged", d: "Inputs, fact IDs, approver and time are stored and exportable as the audit record." },
   ];
+  /* Trust layer from the solution blueprint: applied on every call and every layer. */
   const trust = [
     ["Identity", "IAP, IAM, agent IDs"],
     ["Agent registry", "Approved agents and tools"],
-    ["Call policy", "Gateway, Model Armor"],
+    ["Call policy", "Agent Gateway, Model Armor"],
     ["Perimeter", "VPC Service Controls"],
-    ["Keys and secrets", "KMS, Secret Manager"],
-    ["Data protection", "Scan before storage"],
+    ["Keys and secrets", "Cloud KMS, Secret Manager"],
+    ["Data protection", "Scanned before storage"],
+    ["Audit", "Cloud Audit Logs"],
+    ["Evaluate and trace", "Agent Evaluation gates each release"],
+  ];
+  /* Governance controls both suites share, built once. */
+  const controls = [
+    { t: "Read-only by default", d: "Systems of record are read through governed APIs, connectors and MCP. EAiQ itself changes nothing.", on: "Apigee, Integration Connectors" },
+    { t: "One front door", d: "People and other agents reach the platform only through the orchestrator; no request goes past two agents.", on: "Agent Runtime, ADK, Agent Registry" },
+    { t: "Approval before action", d: "An ITSM change, pull request or rollback goes out only after a person approves it in a workflow.", on: "Workflows" },
+    { t: "Decision log and audit", d: "Every decision is stored with its inputs, fact IDs, approver and time, and exported as the audit record.", on: "AlloyDB, Cloud Audit Logs" },
+    { t: "Role-based access", d: "Each user sees only their own sites or applications; each agent has its own identity and approved tools.", on: "IAP, IAM, Agent Identity" },
+    { t: "Quality gate", d: "Golden test sets gate every release, and traces flag anomalies before they reach a user.", on: "Agent Evaluation, Agent Observability" },
+  ];
+  /* Where an accountable person signs off, per the agent cards. */
+  const decides = [
+    ["D1", "On-call engineer confirms an uncertain cause before any ITSM incident"],
+    ["D3", "Maintenance ticket raised only after approval"],
+    ["D4", "Approver signs before any ITSM change"],
+    ["S2", "A domain expert approves every new graph link"],
+    ["E1", "Architect approves each 7R path and TOGAF exception"],
+    ["E3", "Owner signs off a release, pipeline change or rollback"],
+    ["E4", "Owner chooses which optimization starts"],
   ];
   return (
     <section id="trust" className="eaiq-grid relative scroll-mt-16 bg-eaiq-navy py-24 text-white">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="06" dark>Can you trust it?</Kicker>
-        <Heading dark>Every number computed by an engine. Every action approved by a person.</Heading>
+        <Kicker n="06" dark>Trust, governance and compliance</Kicker>
+        <Heading dark>Every number computed by an engine — every action approved by a person.</Heading>
+        <p className="mt-5 max-w-3xl text-lg text-slate-300">
+          Identity, security, encryption, governance and data sovereignty controls are enforced on
+          every call and every layer, so an answer is grounded, traceable and auditable before anyone acts on it.
+        </p>
 
         <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
@@ -164,7 +190,7 @@ export function Guardrails() {
             <p className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-eaiq-cyan">
               <ShieldCheck className="h-4 w-4" /> Trust on every call and every layer
             </p>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {trust.map(([a, b]) => (
                 <div key={a} className="rounded-lg border border-white/10 bg-white/5 p-3">
                   <p className="flex items-center gap-1.5 text-sm font-bold"><Lock className="h-3 w-3 text-eaiq-cyan" />{a}</p>
@@ -175,12 +201,52 @@ export function Guardrails() {
           </div>
         </Reveal>
 
+        <div className="mt-8 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+          <Reveal>
+            <div className="h-full rounded-2xl border border-white/15 bg-white/5 p-6">
+              <p className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-eaiq-cyan">
+                <Scale className="h-4 w-4" /> Governance controls · built once, used by both suites
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {controls.map((c) => (
+                  <div key={c.t} className="rounded-lg border border-white/10 bg-white/5 p-4">
+                    <p className="flex items-center gap-1.5 text-sm font-bold">
+                      <Check className="h-3.5 w-3.5 text-eaiq-cyan" />{c.t}
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{c.d}</p>
+                    <p className="mt-2 text-[0.65rem] font-semibold uppercase tracking-wider text-slate-500">Built on · {c.on}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="h-full rounded-2xl border-2 border-orange-300/50 bg-orange-400/5 p-6">
+              <p className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-orange-300">
+                <UserCheck className="h-4 w-4" /> Where a person decides
+              </p>
+              <ul className="space-y-2.5">
+                {decides.map(([code, text]) => (
+                  <li key={code} className="flex items-start gap-3 text-sm text-slate-200">
+                    <span className="mt-0.5 rounded bg-white/10 px-1.5 py-0.5 text-[0.65rem] font-black text-white">{code}</span>
+                    {text}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-slate-400">
+                Access runs on email and Microsoft sign-in with four roles enforced on every server
+                route. The audit log exports to CSV, and model usage is tracked by user and feature.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+
         <div className="mt-10">
           <CtaLink href="/platform">See the intelligence layer</CtaLink>
         </div>
 
         <Takeaway dark>
-          EAiQ reads your systems read-only and changes nothing itself. The decision, and the
+          EAiQ reads your systems read-only and changes nothing itself — the decision, and the
           accountability, stay with your people.
         </Takeaway>
       </div>
