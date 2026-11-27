@@ -12,9 +12,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "K Nexus.AI — Agentic AI Marketplace",
+  title: "KPMG EAiQ — The AI orchestration layer for managing IT assets",
   description:
-    "Explore AI agents and integrations for your business. Purpose-built for enterprise and TMT sectors.",
+    "One knowledge-graph-grounded, auditable view of every asset, risk and change. Empowering decisions from the assets to the boardroom.",
 };
 
 export default async function RootLayout({

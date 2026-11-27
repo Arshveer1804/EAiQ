@@ -30,6 +30,16 @@ const config: Config = {
         "ea-xl": "var(--radius-xl)",
       },
       colors: {
+        // EAiQ welcome experience (src/components/eaiq).
+        eaiq: {
+          navy: "#050d2e",
+          deep: "#0a1a4a",
+          kpmg: "#00338d",
+          blue: "#005eb8",
+          bright: "#1e49e2",
+          cyan: "#22c7ff",
+          ice: "#eaf2ff",
+        },
         brand: {
           // Legacy Tech Modernization agent (scoped under .ltm-theme — see
           // src/app/agents/legacy-tech-modernization/console/ltm-theme.css).

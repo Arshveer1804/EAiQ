@@ -104,3 +104,24 @@
     display: none;
   }
 }
+
+/* EAiQ welcome page */
+@keyframes eaiq-flow { to { stroke-dashoffset: -24; } }
+@keyframes eaiq-pulse { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+.eaiq-flow { stroke-dasharray: 4 8; animation: eaiq-flow 1.6s linear infinite; }
+.eaiq-pulse { animation: eaiq-pulse 3.2s ease-in-out infinite; transform-origin: center; }
+.eaiq-grid { isolation: isolate; }
+.eaiq-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(34,199,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,199,255,.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eaiq-flow, .eaiq-pulse { animation: none; }
+}

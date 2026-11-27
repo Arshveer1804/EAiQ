@@ -1,0 +1,838 @@
+import Link from "next/link";
+import {
+  ArrowRight,
+  BarChart3,
+  BrainCircuit,
+  Check,
+  Cloud,
+  Droplets,
+  Fan,
+  Server,
+  Users,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+import { Reveal } from "./Reveal";
+
+/* ───────────────────────── shared pieces ───────────────────────── */
+
+function Kicker({ n, children, dark }: { n?: string; children: React.ReactNode; dark?: boolean }) {
+  return (
+    <p
+      className={`mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] ${
+        dark ? "text-eaiq-cyan" : "text-eaiq-bright"
+      }`}
+    >
+      {n && <span className="text-base font-black tracking-normal opacity-60">{n}</span>}
+      {children}
+    </p>
+  );
+}
+
+function Heading({ children, dark }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <h2
+      className={`max-w-4xl text-3xl font-black leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl ${
+        dark ? "text-white" : "text-eaiq-deep"
+      }`}
+    >
+      {children}
+    </h2>
+  );
+}
+
+function Takeaway({ children, dark }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <p
+      className={`mt-12 border-l-4 py-1 pl-5 text-lg font-medium leading-relaxed ${
+        dark ? "border-eaiq-cyan text-slate-200" : "border-eaiq-bright text-slate-700"
+      }`}
+    >
+      {children}
+    </p>
+  );
+}
+
+/* ───────────────────────── 1 · hero ───────────────────────── */
+
+const LEFT_NODES: { icon: LucideIcon; label: string; y: number }[] = [
+  { icon: Zap, label: "Power", y: 20 },
+  { icon: Fan, label: "Cooling", y: 50 },
+  { icon: Droplets, label: "Water", y: 80 },
+];
+const RIGHT_NODES: { icon: LucideIcon; label: string; y: number }[] = [
+  { icon: Cloud, label: "Cloud", y: 12 },
+  { icon: Server, label: "Infrastructure", y: 37 },
+  { icon: BarChart3, label: "Insight", y: 62 },
+  { icon: Users, label: "People", y: 87 },
+];
+
+function HeroGraph() {
+  const cx = 50;
+  const cy = 50;
+  return (
+    <div className="relative mx-auto aspect-[6/5] w-full max-w-xl">
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="eaiq-core" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#22c7ff" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#22c7ff" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx={cx} cy={cy} r="26" fill="url(#eaiq-core)" className="eaiq-pulse" />
+        {LEFT_NODES.map((n) => (
+          <path
+            key={n.label}
+            d={`M 14 ${n.y} C 32 ${n.y}, 32 ${cy}, ${cx - 9} ${cy}`}
+            fill="none"
+            stroke="#22c7ff"
+            strokeWidth="1.2"
+            vectorEffect="non-scaling-stroke"
+            className="eaiq-flow"
+          />
+        ))}
+        {RIGHT_NODES.map((n) => (
+          <path
+            key={n.label}
+            d={`M 86 ${n.y} C 68 ${n.y}, 68 ${cy}, ${cx + 9} ${cy}`}
+            fill="none"
+            stroke="#22c7ff"
+            strokeWidth="1.2"
+            vectorEffect="non-scaling-stroke"
+            className="eaiq-flow"
+          />
+        ))}
+        <circle cx={cx} cy={cy} r="10" fill="#0a1a4a" stroke="#22c7ff" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+      </svg>
+
+      <div
+        className="absolute flex h-[18%] w-[18%] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-eaiq-cyan"
+        style={{ left: "50%", top: "50%" }}
+      >
+        <BrainCircuit className="h-full w-full p-[22%]" strokeWidth={1.4} />
+      </div>
+
+      {LEFT_NODES.map((n) => (
+        <NodeTile key={n.label} node={n} x={8} />
+      ))}
+      {RIGHT_NODES.map((n) => (
+        <NodeTile key={n.label} node={n} x={92} />
+      ))}
+    </div>
+  );
+}
+
+function NodeTile({ node, x }: { node: { icon: LucideIcon; label: string; y: number }; x: number }) {
+  const Icon = node.icon;
+  return (
+    <div
+      className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1"
+      style={{ left: `${x}%`, top: `${node.y}%` }}
+    >
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-eaiq-cyan/40 bg-eaiq-deep/80 text-eaiq-cyan shadow-[0_0_24px_rgba(34,199,255,0.25)] sm:h-14 sm:w-14">
+        <Icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.6} />
+      </div>
+      <span className="text-[0.62rem] font-semibold uppercase tracking-wider text-slate-400">
+        {node.label}
+      </span>
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="eaiq-grid relative overflow-hidden bg-gradient-to-br from-eaiq-navy via-eaiq-deep to-eaiq-kpmg text-white">
+      <div className="pointer-events-none absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-eaiq-bright/30 blur-[120px]" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:py-28">
+        <div>
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-eaiq-cyan/40 bg-eaiq-cyan/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.2em] text-eaiq-cyan">
+            Connected · Intelligent · Resilient
+          </p>
+          <h1 className="text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+            KPMG EA<span className="text-eaiq-cyan">i</span>Q
+          </h1>
+          <p className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-100 sm:text-4xl">
+            The AI orchestration layer for managing IT assets.
+          </p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
+            One knowledge-graph-grounded, auditable view of every asset, risk and change.
+            Empowering decisions from the assets to the boardroom.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a
+              href="#challenge"
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-eaiq-kpmg shadow-lg transition-colors hover:bg-eaiq-ice"
+            >
+              See the story
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <Link
+              href="/marketplace"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
+            >
+              Explore the agents
+            </Link>
+          </div>
+        </div>
+        <HeroGraph />
+      </div>
+    </section>
+  );
+}
+
+function ProofStrip() {
+  const items = [
+    ["1", "knowledge graph behind every decision"],
+    ["6", "AI agents reasoning in concert"],
+    ["Read-only", "by default on your systems of record"],
+    ["100%", "traceable and auditable recommendations"],
+  ];
+  return (
+    <section className="border-b border-slate-200 bg-white">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-6 px-6 py-8 lg:grid-cols-4">
+        {items.map(([big, small]) => (
+          <div key={big} className="lg:border-l lg:border-slate-200 lg:pl-6 first:lg:border-0 first:lg:pl-0">
+            <p className="text-3xl font-black tracking-tight text-eaiq-kpmg">{big}</p>
+            <p className="mt-1 text-sm text-slate-600">{small}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── 2 · challenge ───────────────────────── */
+
+const CHALLENGES = {
+  operators: [
+    {
+      title: "AI workload densification",
+      body: "Enterprise facilities are not designed for rapidly rising GPU power and heat loads.",
+      tags: "Power · Rack density · Thermal limits",
+    },
+    {
+      title: "Utilities constraints and bottlenecks",
+      body: "Grid access, UPS capacity and cooling architecture constrain time-to-capacity.",
+      tags: "Capacity · Cooling · Time to power",
+    },
+    {
+      title: "Fragmented multi-site estate",
+      body: "Capacity, alarms and dependencies remain distributed across locations and tools.",
+      tags: "Siloed sites · Siloed tools · Inconsistent data",
+    },
+  ],
+  enterprises: [
+    {
+      title: "Suboptimal correlated operating view",
+      body: "DCIM, BMS, ITSM, network and app signals are assessed and analysed in isolation.",
+      tags: "Silos · Alarm noise · Missed context",
+    },
+    {
+      title: "IT infrastructure modernization gaps",
+      body: "Legacy apps and infra need to be modernized or replaced before AI can scale.",
+      tags: "Audit · Access · Control drift",
+    },
+    {
+      title: "Reactive incident response",
+      body: "With services running 24×7, any AI adoption has to be seamless.",
+      tags: "Firefighting · Hand-offs · Downtime",
+    },
+  ],
+};
+
+function ChallengeCard({ c, i }: { c: (typeof CHALLENGES.operators)[number]; i: number }) {
+  return (
+    <Reveal delay={i * 0.08}>
+      <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg">
+        <div className="mb-4 h-1 w-12 rounded-full bg-eaiq-bright" />
+        <h3 className="text-lg font-extrabold leading-snug text-eaiq-deep">{c.title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">{c.body}</p>
+        <p className="mt-4 text-xs font-semibold text-eaiq-blue">{c.tags}</p>
+      </div>
+    </Reveal>
+  );
+}
+
+function Challenge() {
+  return (
+    <section id="challenge" className="scroll-mt-16 bg-slate-50 py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <Kicker n="01">The enterprise challenge</Kicker>
+        <Heading>Visibility across systems, blindness across integrated impact.</Heading>
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-2">
+          <div>
+            <p className="mb-4 border-b border-slate-300 pb-2 text-sm font-bold uppercase tracking-wider text-eaiq-deep">
+              DC operators{" "}
+              <span className="font-normal normal-case tracking-normal text-slate-500">
+                · infrastructure, assets and build programmes
+              </span>
+            </p>
+            <div className="grid gap-5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+              {CHALLENGES.operators.map((c, i) => (
+                <ChallengeCard key={c.title} c={c} i={i} />
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="mb-4 border-b border-slate-300 pb-2 text-sm font-bold uppercase tracking-wider text-eaiq-deep">
+              Enterprises{" "}
+              <span className="font-normal normal-case tracking-normal text-slate-500">
+                · running 24×7 IT and business operations
+              </span>
+            </p>
+            <div className="grid gap-5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+              {CHALLENGES.enterprises.map((c, i) => (
+                <ChallengeCard key={c.title} c={c} i={i} />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <Takeaway>
+          Both sides share one common gap: data spread across disconnected systems, managed
+          reactively, with missing correlation and no single view of risk and cost.
+        </Takeaway>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── 3 · opportunity ───────────────────────── */
+
+function Opportunity() {
+  const tools = ["DCIM", "BMS", "Power & UPS", "Cooling & chillers", "Batteries", "IT ops & apps"];
+  return (
+    <section id="opportunity" className="scroll-mt-16 bg-white py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <Kicker n="02">The market opportunity</Kicker>
+        <Heading>Tools show the fault, yet none takes the accountability.</Heading>
+
+        <div className="mt-14 space-y-8">
+          <Reveal>
+            <div className="grid gap-4 lg:grid-cols-[10rem_1fr] lg:gap-8">
+              <div>
+                <p className="text-lg font-extrabold text-eaiq-deep">Today</p>
+                <p className="text-sm italic text-slate-500">Siloed point tools</p>
+              </div>
+              <div>
+                <div className="flex flex-wrap gap-2">
+                  {tools.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-3 text-sm text-slate-600">
+                  Each management tool sees one slice. None links or correlates asset health to
+                  business risk, cost or compliance.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.05}>
+            <div className="grid gap-4 lg:grid-cols-[10rem_1fr] lg:gap-8">
+              <div>
+                <p className="text-lg font-extrabold text-eaiq-deep">The gap</p>
+                <p className="text-sm italic text-slate-500">Unclaimed whitespace</p>
+              </div>
+              <div className="rounded-2xl border-2 border-dashed border-eaiq-bright/40 bg-eaiq-ice p-8">
+                <p className="text-2xl font-medium leading-snug text-eaiq-deep sm:text-3xl">
+                  One <strong className="font-black">knowledge graph</strong> powered AI platform in
+                  the middle, managing all the data and giving a{" "}
+                  <strong className="font-black">single cockpit view</strong> of the entire data
+                  center.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-2 text-sm font-bold">
+                  {["Data", "Correlation", "Insights"].map((s, i) => (
+                    <span key={s} className="flex items-center gap-2">
+                      <span className="rounded-full bg-eaiq-deep px-4 py-1.5 text-white">{s}</span>
+                      {i < 2 && <ArrowRight className="h-4 w-4 text-eaiq-bright" />}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="grid gap-4 lg:grid-cols-[10rem_1fr] lg:gap-8">
+              <div>
+                <p className="text-lg font-extrabold text-eaiq-deep">The prize</p>
+                <p className="text-sm italic text-slate-500">Value to be unlocked</p>
+              </div>
+              <div className="grid gap-8 sm:grid-cols-2">
+                {[
+                  {
+                    who: "For data center operators",
+                    pts: ["Compliance made easy", "Live digital twin for each asset", "Faster fault detection and restoration"],
+                  },
+                  {
+                    who: "For enterprises",
+                    pts: ["Efficient, uninterrupted operations", "Cost brought under control", "AI adopted without disruption"],
+                  },
+                ].map((col) => (
+                  <div key={col.who} className="border-t-4 border-eaiq-deep pt-4">
+                    <p className="text-lg font-extrabold text-eaiq-deep">{col.who}</p>
+                    <ul className="mt-3 space-y-2">
+                      {col.pts.map((p) => (
+                        <li key={p} className="flex items-start gap-2.5 text-slate-700">
+                          <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-eaiq-bright" />
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        <Takeaway>
+          No one owns the layer in the middle: the one that connects every system and turns data
+          into decisions. That is where EAiQ plays.
+        </Takeaway>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── 4 · solution ───────────────────────── */
+
+function Solution() {
+  const sources = ["Power", "Cooling", "Racks", "Tenants", "BMS", "DCIM", "ITSM", "Telemetry"];
+  const agents = ["Capacity", "Impact", "Correlation", "Predictive risk", "Simulation", "Change"];
+  const outcomes = [
+    "Observability & risk tracking",
+    "Impact and blast radius",
+    "Simulation and what-if",
+    "Switchover go or no-go",
+    "Change plan with evidence",
+  ];
+  return (
+    <section id="solution" className="eaiq-grid scroll-mt-16 bg-eaiq-navy py-24 text-white">
+      <div className="mx-auto max-w-7xl px-6">
+        <Kicker n="03" dark>
+          The solution · EAiQ proposition
+        </Kicker>
+        <Heading dark>An agentic layer converting signals into smart decisions without any blind spot.</Heading>
+
+        <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-[1fr_1.6fr_1fr]">
+          <Reveal>
+            <div className="h-full rounded-2xl border border-white/15 bg-white/5 p-6">
+              <p className="text-sm font-bold uppercase tracking-wider text-eaiq-cyan">
+                Multiple systems of record
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {sources.map((s) => (
+                  <span key={s} className="rounded-full border border-white/20 px-3 py-1 text-sm text-slate-200">
+                    {s}
+                  </span>
+                ))}
+              </div>
+              <p className="mt-6 text-lg font-extrabold">Live data and change history</p>
+              <p className="mt-1 text-sm italic text-slate-400">
+                Mapped once into a knowledge graph with relationships.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <div className="h-full rounded-2xl border border-eaiq-cyan/40 bg-gradient-to-b from-eaiq-bright/20 to-transparent p-6">
+              <div className="rounded-xl border border-white/20 bg-white/5 p-4 text-center">
+                <p className="text-lg font-black">EAiQ · the AI brain</p>
+                <p className="text-sm text-slate-300">Orchestrates for risk and uptime · built on Gemini Enterprise</p>
+              </div>
+              <p className="mb-3 mt-5 text-center text-xs font-bold uppercase tracking-[0.2em] text-eaiq-cyan">
+                AI agents
+              </p>
+              <div className="grid grid-cols-2 gap-3">
+                {agents.map((a) => (
+                  <div key={a} className="rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-center text-sm font-semibold">
+                    {a}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 rounded-lg border border-eaiq-cyan/50 bg-eaiq-cyan/10 px-3 py-2.5 text-center text-sm font-bold text-eaiq-cyan">
+                Knowledge graph + domain ontology
+              </div>
+              <div className="mt-3 rounded-xl border border-white/20 bg-white/5 p-4 text-center">
+                <p className="font-bold">Executor</p>
+                <p className="text-sm text-slate-300">Recommends and records the change</p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.16}>
+            <div className="h-full rounded-2xl border border-white/15 bg-white/5 p-6">
+              <p className="text-sm font-bold uppercase tracking-wider text-eaiq-cyan">What you get</p>
+              <ul className="mt-4 space-y-3">
+                {outcomes.map((o) => (
+                  <li key={o} className="flex items-start gap-2.5 text-slate-100">
+                    <ArrowRight className="mt-1 h-4 w-4 flex-shrink-0 text-eaiq-cyan" />
+                    {o}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3 text-sm font-bold">
+          <span className="rounded-lg bg-white/10 px-4 py-2">Connects to every system of record</span>
+          <ArrowRight className="h-4 w-4 text-eaiq-cyan" />
+          {["Grounded insights", "Traceable", "Auditable"].map((t) => (
+            <span key={t} className="flex items-center gap-1.5 rounded-lg border border-eaiq-cyan/40 px-4 py-2 text-eaiq-cyan">
+              <Check className="h-4 w-4" />
+              {t}
+            </span>
+          ))}
+          <ArrowRight className="h-4 w-4 text-eaiq-cyan" />
+          <span className="rounded-lg bg-eaiq-bright px-4 py-2">Interdependent decisions, backed by evidence</span>
+        </div>
+
+        <Takeaway dark>
+          EAiQ is an agentic AI orchestration layer that correlates and turns every asset signal
+          into a grounded, predictive business decision.
+        </Takeaway>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── 5 · how it works ───────────────────────── */
+
+const FLOW = [
+  { n: 1, t: "Sense", d: "Read-only", llm: false },
+  { n: 2, t: "Connect", d: "Normalize", llm: false },
+  { n: 3, t: "Correlate", d: "Knowledge graph + events", llm: true },
+  { n: 4, t: "Predict", d: "Impact", llm: true },
+  { n: 5, t: "Decide", d: "Evidence", llm: true },
+  { n: 6, t: "Control", d: "Automate", llm: true },
+];
+
+const KG_STEPS = [
+  ["Build relationships", "Map physical-to-business dependencies"],
+  ["Correlate", "Group live signals into one event"],
+  ["Predict", "Assess severity and business impact"],
+  ["Simulate", "Compare all recovery and scale-up options"],
+  ["Decide", "Select evidence-led response"],
+];
+
+function HowItWorks() {
+  return (
+    <section id="how-it-works" className="scroll-mt-16 bg-white py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <Kicker n="04">How it works</Kicker>
+        <Heading>One intelligent reasoning layer across systems, deciding with confidence.</Heading>
+
+        <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1.1fr_1fr]">
+          <Reveal>
+            <div className="h-full rounded-2xl border border-slate-200 bg-slate-50 p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
+                1 · Estate &amp; 2 · Systems of record
+              </p>
+              <ul className="mt-4 space-y-3 text-sm">
+                {[
+                  ["Business services", "ITSM / CSDM — services, ownership, SLAs"],
+                  ["Applications", "NMS / APM — network, compute and app health"],
+                  ["Facility", "DCIM — physical assets, power paths, capacity"],
+                  ["Power + cooling", "BMS / EMS — cooling, power and environmental signals"],
+                ].map(([a, b]) => (
+                  <li key={a}>
+                    <p className="font-bold text-eaiq-deep">{a}</p>
+                    <p className="text-slate-600">{b}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-eaiq-blue ring-1 ring-slate-200">
+                Connected through APIs, MCP and standard connectors
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <div className="h-full rounded-2xl bg-gradient-to-b from-eaiq-deep to-eaiq-navy p-6 text-white shadow-xl">
+              <p className="text-2xl font-black">
+                EA<span className="text-eaiq-cyan">i</span>Q
+              </p>
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-eaiq-cyan">Knowledge graph</p>
+              <ol className="mt-5 space-y-3">
+                {KG_STEPS.map(([t, d], i) => (
+                  <li key={t} className="flex gap-3">
+                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-eaiq-bright text-xs font-bold">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <p className="font-bold leading-tight">{t}</p>
+                      <p className="text-sm text-slate-300">{d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.16}>
+            <div className="h-full space-y-4">
+              <div className="rounded-2xl border border-slate-200 p-5">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">4 · Decision</p>
+                <p className="mt-2 font-extrabold text-eaiq-deep">Prioritize</p>
+                <p className="text-sm italic text-slate-600">Big issue or small issue? Business impact · urgency · confidence.</p>
+                <p className="mt-3 font-extrabold text-eaiq-deep">Govern</p>
+                <p className="text-sm italic text-slate-600">Recommend or automate? Policy · approvals · proven audit trails.</p>
+              </div>
+              <div className="rounded-2xl border border-slate-200 p-5">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">5 · Execution + outcome</p>
+                <ul className="mt-2 space-y-1.5 text-sm text-slate-700">
+                  <li><b>ITSM workflow</b> — incident, change, approvals</li>
+                  <li><b>DCIM / BMS action</b> — operator-controlled</li>
+                  <li><b>Automated orchestration</b> — approved runbooks</li>
+                  <li className="font-bold text-eaiq-blue">Faster resolution · resilience · auditability</li>
+                </ul>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal>
+          <p className="mb-3 mt-14 text-sm font-bold uppercase tracking-[0.2em] text-slate-500">
+            How intelligence flows
+          </p>
+          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {FLOW.map((f) => (
+              <div
+                key={f.n}
+                className={`rounded-xl border p-4 ${
+                  f.llm ? "border-eaiq-bright bg-eaiq-ice" : "border-slate-200 bg-slate-50"
+                }`}
+              >
+                <span
+                  className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white ${
+                    f.llm ? "bg-eaiq-bright" : "bg-slate-400"
+                  }`}
+                >
+                  {f.n}
+                </span>
+                <p className="mt-2 font-extrabold text-eaiq-deep">{f.t}</p>
+                <p className="text-sm text-slate-600">{f.d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 flex flex-wrap gap-5 text-xs text-slate-500">
+            <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-eaiq-bright" /> EAiQ-led intelligence stages</span>
+            <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-sm bg-slate-400" /> Source / integration stages</span>
+          </p>
+        </Reveal>
+
+        <Takeaway>
+          EAiQ reads your existing systems of record (read-only access by default), reasons across
+          them, and turns signals into prioritized, actionable and governed insights.
+        </Takeaway>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── 6 · platform ───────────────────────── */
+
+const STACK = [
+  { n: 1, layer: "Experience", what: "Role-based insights, copilots, dashboards and operational workflows.", tech: ["Gemini Enterprise", "Looker", "EAiQ Portal (React)"], c: "from-eaiq-deep to-eaiq-kpmg" },
+  { n: 2, layer: "Intelligence", what: "Recommendations, predictions, root-cause analysis and autonomous agents.", tech: ["Gemini & ADK", "Vertex AI", "Gemini Embedding"], c: "from-eaiq-kpmg to-eaiq-bright" },
+  { n: 3, layer: "Data", what: "A unified operational graph and analytics layer across enterprise systems.", tech: ["Spanner Graph", "BigQuery", "Cloud SQL or AlloyDB"], c: "from-emerald-800 to-emerald-600" },
+  { n: 4, layer: "Ingest", what: "Collects, normalizes and streams telemetry, logs, configurations and code data.", tech: ["Pub/Sub & Dataflow", "On-site agent", "Code assessment"], c: "from-eaiq-bright to-eaiq-blue" },
+  { n: 5, layer: "Trust", what: "Identity, security, encryption, governance and data sovereignty controls.", tech: ["Identity Platform", "Cloud KMS", "VPC Service Controls"], c: "from-eaiq-navy to-eaiq-deep" },
+];
+
+function Platform() {
+  return (
+    <section id="platform" className="scroll-mt-16 bg-slate-50 py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <Kicker n="05">What powers the platform</Kicker>
+        <Heading>Google powers the tech stack, turning EAiQ into operational intelligence.</Heading>
+
+        <div className="mt-14 space-y-3">
+          {STACK.map((s, i) => (
+            <Reveal key={s.layer} delay={i * 0.05}>
+              <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[13rem_1fr_auto]">
+                <div className={`bg-gradient-to-br ${s.c} px-5 py-4 text-white`}>
+                  <span className="text-xs font-bold opacity-70">{s.n} ·</span>{" "}
+                  <span className="text-lg font-black uppercase tracking-wide">{s.layer}</span>
+                </div>
+                <p className="px-5 py-4 text-slate-700">{s.what}</p>
+                <div className="flex flex-wrap items-center gap-2 px-5 py-4">
+                  {s.tech.map((t) => (
+                    <span key={t} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-eaiq-deep">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <Takeaway>
+          EAiQ leverages the Google Cloud stack to accelerate development, strengthen security and
+          scalability, and deliver enterprise-grade operational intelligence.
+        </Takeaway>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── 7 · go-to-market ───────────────────────── */
+
+const SEGMENTS = [
+  {
+    who: "Data center service providers",
+    head: "from-eaiq-deep to-eaiq-kpmg",
+    value: "Unified multi-DC operations to prevent failures, accelerate root-cause analysis and improve infrastructure utilization.",
+    caps: ["Cross-system event correlation", "Predictive maintenance & failure prevention", "AI-powered root cause analysis", "Automated issue resolution & remediation"],
+    targets: "Colocation providers · Data center operators",
+    model: "On-premises platform subscription · Outcome-based managed service",
+  },
+  {
+    who: "Enterprise customers",
+    head: "from-eaiq-kpmg to-eaiq-bright",
+    value: "End-to-end IT visibility to reduce disruption, modernize infrastructure and optimize technology spend.",
+    caps: ["IT asset monitoring & code modernization insights", "Infrastructure health monitoring", "IT operations optimization", "Service cost & resource optimization"],
+    targets: "GCCs · BFSI · Digital service providers · Large enterprises",
+    model: "SaaS platform subscription · Enterprise platform licensing",
+  },
+  {
+    who: "New data center entrants",
+    head: "from-slate-700 to-slate-500",
+    value: "End-to-end DC planning to evaluate site feasibility, define design and investment requirements, ensure compliance and mitigate risks.",
+    caps: ["Site feasibility & location assessment", "Conceptual design & capacity planning", "Regulatory & compliance assessment", "BOQ, investment & supply chain risk planning"],
+    targets: "Real estate developers · Construction companies · Sovereign & PE funds",
+    model: "Outcome-based managed service",
+  },
+];
+
+function GoToMarket() {
+  return (
+    <section id="go-to-market" className="scroll-mt-16 bg-white py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <Kicker n="06">Go-to-market strategy</Kicker>
+        <Heading>Tailored value for data center operators and enterprise customers.</Heading>
+
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          {SEGMENTS.map((s, i) => (
+            <Reveal key={s.who} delay={i * 0.08}>
+              <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div className={`bg-gradient-to-br ${s.head} px-6 py-4 text-lg font-black text-white`}>{s.who}</div>
+                <div className="flex flex-1 flex-col gap-5 p-6">
+                  <p className="font-semibold italic text-eaiq-deep">{s.value}</p>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Key capabilities</p>
+                    <ul className="mt-2 space-y-1.5">
+                      {s.caps.map((c) => (
+                        <li key={c} className="flex items-start gap-2 text-sm text-slate-700">
+                          <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-eaiq-bright" />
+                          {c}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Priority targets</p>
+                    <p className="mt-1 text-sm text-slate-700">{s.targets}</p>
+                  </div>
+                  <div className="mt-auto border-t border-slate-200 pt-4">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Business model</p>
+                    <p className="mt-1 text-sm font-semibold text-eaiq-blue">{s.model}</p>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <Takeaway>
+          Operators need resilient infrastructure while enterprises need uninterrupted services.
+          EAiQ delivers for both.
+        </Takeaway>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── 8 · closing CTA ───────────────────────── */
+
+function Closing() {
+  return (
+    <section className="eaiq-grid relative overflow-hidden bg-gradient-to-br from-eaiq-navy via-eaiq-deep to-eaiq-kpmg py-24 text-white">
+      <div className="mx-auto max-w-4xl px-6 text-center">
+        <Zap className="mx-auto h-8 w-8 text-eaiq-cyan" />
+        <h2 className="mt-5 text-4xl font-black leading-tight tracking-tight sm:text-5xl">
+          From every asset signal to the boardroom decision.
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-300">
+          See the agents that make EAiQ work, grounded in one knowledge graph and auditable end to end.
+        </p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/marketplace"
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-bold text-eaiq-kpmg shadow-lg transition-colors hover:bg-eaiq-ice"
+          >
+            Explore the agents
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <a
+            href="mailto:knexus@kpmg.com"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-7 py-3.5 text-sm font-bold transition-colors hover:bg-white/10"
+          >
+            Talk to an expert
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function EaiqFooter() {
+  return (
+    <footer className="bg-eaiq-navy py-10 text-slate-400">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 text-xs sm:flex-row">
+        <div className="flex items-center gap-3">
+          <span className="rounded bg-white px-1.5 py-0.5 text-[0.7rem] font-black text-eaiq-kpmg">KPMG</span>
+          <span className="text-base font-extrabold text-white">
+            EA<span className="text-eaiq-cyan">i</span>Q
+          </span>
+        </div>
+        <p className="max-w-2xl text-center sm:text-right">
+          © 2026 KPMG Assurance and Consulting Services LLP, an Indian limited liability partnership
+          and a member firm of the KPMG global organization of independent member firms affiliated
+          with KPMG International Limited. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+export function EaiqLanding() {
+  return (
+    <main>
+      <Hero />
+      <ProofStrip />
+      <Challenge />
+      <Opportunity />
+      <Solution />
+      <HowItWorks />
+      <Platform />
+      <GoToMarket />
+      <Closing />
+    </main>
+  );
+}
