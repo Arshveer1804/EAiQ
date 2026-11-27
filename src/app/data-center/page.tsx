@@ -3,7 +3,7 @@ import { EaiqShell } from "@/components/eaiq/EaiqShell";
 import { PackPage } from "@/components/eaiq/PackPage";
 
 export const metadata: Metadata = {
-  title: "EAiQ Data center pack — the facility, thinking ahead",
+  title: "EAiQ Data Center Suite — the facility, thinking ahead",
   description: "Four agents that correlate alarms, plan capacity, predict risk and test every switchover before anyone touches the facility.",
 };
 

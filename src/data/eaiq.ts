@@ -45,13 +45,13 @@ export const PACKS: Record<
   Pack,
   { label: string; base: string; audience: string; accent: string; chip: string }
 > = {
-  dc: { label: "Data center pack", base: "/data-center", audience: "The facility · for operators", accent: "text-eaiq-bright", chip: "bg-eaiq-bright" },
-  ent: { label: "Enterprise pack", base: "/enterprise", audience: "The estate · for IT leaders", accent: "text-emerald-700", chip: "bg-emerald-600" },
+  dc: { label: "Data Center Suite", base: "/data-center", audience: "The facility · for operators", accent: "text-eaiq-bright", chip: "bg-eaiq-bright" },
+  ent: { label: "Enterprise Suite", base: "/enterprise", audience: "The estate · for IT leaders", accent: "text-emerald-700", chip: "bg-emerald-600" },
   shared: { label: "Shared by both", base: "/platform", audience: "Built once, used everywhere", accent: "text-slate-600", chip: "bg-slate-600" },
 };
 
 export const AGENTS: EaiqAgent[] = [
-  /* ───────────── Data center pack ───────────── */
+  /* ───────────── Data Center Suite ───────────── */
   {
     code: "D1",
     slug: "correlation-incident",
@@ -147,7 +147,7 @@ export const AGENTS: EaiqAgent[] = [
     proof: "“Feed A to Feed B” lists the UPS pairs left on a single path, the tenants, the safest window, the verdict and a runbook.",
   },
 
-  /* ───────────── Enterprise pack ───────────── */
+  /* ───────────── Enterprise Suite ───────────── */
   {
     code: "E1",
     slug: "portfolio-architecture",

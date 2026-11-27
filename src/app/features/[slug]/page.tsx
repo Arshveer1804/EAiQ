@@ -28,7 +28,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
     <EaiqShell>
       <PageHero
         crumbs={[{ label: "EAiQ", href: "/" }, { label: "Features", href: "/features" }, { label: f.name }]}
-        kicker={f.pack === "dc" ? "Data center pack" : f.pack === "ent" ? "Enterprise pack" : "Shared by both packs"}
+        kicker={f.pack === "dc" ? "Data Center Suite" : f.pack === "ent" ? "Enterprise Suite" : "Shared by both suites"}
         title={f.name}
         lead={f.gets}
       >

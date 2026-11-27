@@ -57,7 +57,7 @@ export function Packs() {
     <section id="packs" className="scroll-mt-16 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
         <Kicker n="05">Two worlds, one brain</Kicker>
-        <Heading>One orchestrator. One knowledge graph. Two packs for two kinds of estate.</Heading>
+        <Heading>One orchestrator. One knowledge graph. Two suites for two kinds of estate.</Heading>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">
           The facility and the IT estate run on the same brain. Only the agents, engines and client
           adapters differ, so a single front door serves both.
@@ -75,7 +75,7 @@ export function Packs() {
         <div className="mt-5 grid gap-5 lg:grid-cols-[1.3fr_1fr_1.3fr]">
           <Reveal>
             <div className="h-full rounded-2xl border-2 border-eaiq-bright/40 p-5">
-              <p className="mb-1 text-sm font-black uppercase tracking-wider text-eaiq-bright">Data center pack</p>
+              <p className="mb-1 text-sm font-black uppercase tracking-wider text-eaiq-bright">Data Center Suite</p>
               <p className="mb-4 text-sm text-slate-500">The facility · for operators</p>
               <div className="space-y-3">{agentsByPack("dc").map((a) => <AgentCard key={a.code} a={a} tone="dc" />)}</div>
             </div>
@@ -89,7 +89,7 @@ export function Packs() {
           </Reveal>
           <Reveal delay={0.16}>
             <div className="h-full rounded-2xl border-2 border-emerald-500/40 p-5">
-              <p className="mb-1 text-sm font-black uppercase tracking-wider text-emerald-700">Enterprise pack</p>
+              <p className="mb-1 text-sm font-black uppercase tracking-wider text-emerald-700">Enterprise Suite</p>
               <p className="mb-4 text-sm text-slate-500">The estate · for IT leaders</p>
               <div className="space-y-3">{agentsByPack("ent").map((a) => <AgentCard key={a.code} a={a} tone="ent" />)}</div>
             </div>
@@ -110,12 +110,12 @@ export function Packs() {
         </Reveal>
 
         <div className="mt-10 flex flex-wrap gap-3">
-          <CtaLink href="/data-center" variant="solid">Explore the data center pack</CtaLink>
-          <CtaLink href="/enterprise" variant="solid">Explore the enterprise pack</CtaLink>
+          <CtaLink href="/data-center" variant="solid">Explore the Data Center Suite</CtaLink>
+          <CtaLink href="/enterprise" variant="solid">Explore the Enterprise Suite</CtaLink>
         </div>
 
         <Takeaway>
-          Six layers, two packs, one front door. One orchestrator, one Spanner Graph and one set of
+          Six layers, two suites, one front door. One orchestrator, one Spanner Graph and one set of
           controls serve both.
         </Takeaway>
       </div>

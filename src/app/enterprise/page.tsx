@@ -3,7 +3,7 @@ import { EaiqShell } from "@/components/eaiq/EaiqShell";
 import { PackPage } from "@/components/eaiq/PackPage";
 
 export const metadata: Metadata = {
-  title: "EAiQ Enterprise pack — every application, a decision",
+  title: "EAiQ Enterprise Suite — every application, a decision",
   description: "Four agents that rationalize the portfolio, map dependencies, gate releases and rank what to fix first across the IT estate.",
 };
 

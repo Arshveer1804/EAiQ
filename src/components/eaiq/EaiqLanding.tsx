@@ -815,14 +815,14 @@ function Closing() {
             href="/data-center"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-bold text-eaiq-kpmg shadow-lg transition-colors hover:bg-eaiq-ice"
           >
-            Data center pack
+            Data Center Suite
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             href="/enterprise"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-bold text-eaiq-kpmg shadow-lg transition-colors hover:bg-eaiq-ice"
           >
-            Enterprise pack
+            Enterprise Suite
             <ArrowRight className="h-4 w-4" />
           </Link>
           <a
@@ -877,8 +877,8 @@ export function EaiqFooter() {
             { href: "/features", label: "All features" },
             { href: "/marketplace", label: "EAiQ Agent Library" },
           ]} />
-          <FooterCol title="Data center pack" links={[{ href: "/data-center", label: "Overview" }, ...dc]} />
-          <FooterCol title="Enterprise pack" links={[{ href: "/enterprise", label: "Overview" }, ...ent]} />
+          <FooterCol title="Data Center Suite" links={[{ href: "/data-center", label: "Overview" }, ...dc]} />
+          <FooterCol title="Enterprise Suite" links={[{ href: "/enterprise", label: "Overview" }, ...ent]} />
           <FooterCol title="Try it" links={[
             { href: "/data-center/change-switchover/demo", label: "Switchover planner" },
             { href: "/data-center/capacity-twin/demo", label: "Capacity fit check" },

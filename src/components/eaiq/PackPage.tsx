@@ -135,7 +135,7 @@ export function PackPage({
           </h2>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <CtaLink href={pack === "dc" ? "/enterprise" : "/data-center"}>
-              {pack === "dc" ? "Enterprise pack" : "Data center pack"}
+              {pack === "dc" ? "Enterprise Suite" : "Data Center Suite"}
             </CtaLink>
             <CtaLink href="/platform" variant="ghost">The intelligence layer</CtaLink>
           </div>

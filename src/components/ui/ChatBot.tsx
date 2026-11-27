@@ -207,7 +207,7 @@ export default function ChatBot() {
                                   {agent.title}
                                 </span>
                                 <span className="shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300">
-                                  {agent.pack.replace(" pack", "").toUpperCase()}
+                                  {agent.pack.replace(/ suite$/i, "").toUpperCase()}
                                 </span>
                               </div>
                               <p className="text-slate-400 text-[11px] leading-relaxed line-clamp-2">

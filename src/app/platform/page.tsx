@@ -122,7 +122,7 @@ export default function PlatformPage() {
       {/* shared agents */}
       <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <Kicker n="04">Built once, used by both packs</Kicker>
+          <Kicker n="04">Built once, used by both suites</Kicker>
           <Heading>Two shared agents keep the graph and the knowledge honest.</Heading>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {shared.map((a) => (
@@ -147,8 +147,8 @@ export default function PlatformPage() {
         <div className="mx-auto max-w-3xl px-6">
           <h2 className="text-3xl font-black tracking-tight sm:text-4xl">Two estates. One brain.</h2>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <CtaLink href="/data-center">Data center pack</CtaLink>
-            <CtaLink href="/enterprise" variant="ghost">Enterprise pack</CtaLink>
+            <CtaLink href="/data-center">Data Center Suite</CtaLink>
+            <CtaLink href="/enterprise" variant="ghost">Enterprise Suite</CtaLink>
           </div>
         </div>
       </section>

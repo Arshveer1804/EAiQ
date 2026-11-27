@@ -10,8 +10,8 @@ const ENT = FEATURES.filter((f) => f.pack === "ent");
 const SHARED = FEATURES.filter((f) => f.pack === "shared");
 
 const TABS = [
-  { id: "dc", label: "Data center pack", count: DC.length, items: DC, proofLabel: "Proven when", accent: "bg-eaiq-bright" },
-  { id: "ent", label: "Enterprise pack", count: ENT.length, items: ENT, proofLabel: "Proven when", accent: "bg-emerald-600" },
+  { id: "dc", label: "Data Center Suite", count: DC.length, items: DC, proofLabel: "Proven when", accent: "bg-eaiq-bright" },
+  { id: "ent", label: "Enterprise Suite", count: ENT.length, items: ENT, proofLabel: "Proven when", accent: "bg-emerald-600" },
   { id: "shared", label: "Shared by both", count: SHARED.length, items: SHARED, proofLabel: "Built on", accent: "bg-slate-600" },
 ];
 

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const GROUPS: { pack: FeaturePack; title: string; sub: string; bar: string }[] = [
   { pack: "dc", title: "Data center", sub: "The facility, for operators", bar: "bg-eaiq-bright" },
   { pack: "ent", title: "Enterprise", sub: "The estate, for IT leaders", bar: "bg-emerald-600" },
-  { pack: "shared", title: "Platform features both packs share", sub: "Built once", bar: "bg-slate-600" },
+  { pack: "shared", title: "Platform features both suites share", sub: "Built once", bar: "bg-slate-600" },
 ];
 
 export default function FeaturesPage() {
