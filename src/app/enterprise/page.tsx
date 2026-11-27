@@ -13,7 +13,7 @@ export default function EnterprisePage() {
       <PackPage
         pack="ent"
         title={<>Every application, <span className="text-eaiq-cyan">a decision.</span></>}
-        lead="Enterprises need uninterrupted services and AI adopted without disruption. EAiQ reads the estate read-only, maps what depends on what, and gives each application a path, each release a gate and each optimization a rank."
+        lead="Enterprises need uninterrupted services and AI adopted without disruption. EAiQ reads the estate read-only, maps what depends on what — and gives each application a path, each release a gate and each optimization a rank."
         storyKicker="From application to decision"
         storyHeading="Choose the path. Know the blast radius. Ship with a gate. Fix what matters first."
         beats={[

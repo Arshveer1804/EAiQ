@@ -145,7 +145,10 @@ export default function PlatformPage() {
 
       <section className="eaiq-grid relative bg-gradient-to-br from-eaiq-navy via-eaiq-deep to-eaiq-kpmg py-20 text-center text-white">
         <div className="mx-auto max-w-3xl px-6">
-          <h2 className="text-3xl font-black tracking-tight sm:text-4xl">Two estates. One brain.</h2>
+          <h2 className="text-3xl font-black tracking-tight sm:text-4xl">Two estates — one brain.</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-slate-300">
+            Start with the facility or the IT estate — the same knowledge graph, orchestrator and controls sit underneath both.
+          </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <CtaLink href="/data-center">Data Center Suite</CtaLink>
             <CtaLink href="/enterprise" variant="ghost">Enterprise Suite</CtaLink>

@@ -131,8 +131,13 @@ export function PackPage({
       <section className="eaiq-grid relative bg-gradient-to-br from-eaiq-navy via-eaiq-deep to-eaiq-kpmg py-20 text-center text-white">
         <div className="mx-auto max-w-3xl px-6">
           <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
-            {pack === "dc" ? "Now see the other half of the estate." : "Now see the facility underneath it."}
+            {pack === "dc" ? "Ready to see the other half of the estate?" : "Ready to see the facility underneath it?"}
           </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-slate-300">
+            {pack === "dc"
+              ? "Explore the Enterprise Suite — or go one level deeper into the intelligence layer both suites share."
+              : "Explore the Data Center Suite — or go one level deeper into the intelligence layer both suites share."}
+          </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <CtaLink href={pack === "dc" ? "/enterprise" : "/data-center"}>
               {pack === "dc" ? "Enterprise Suite" : "Data Center Suite"}

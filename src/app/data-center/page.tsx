@@ -13,7 +13,7 @@ export default function DataCenterPage() {
       <PackPage
         pack="dc"
         title={<>The facility, <span className="text-eaiq-cyan">thinking ahead.</span></>}
-        lead="Operators need resilient infrastructure. EAiQ turns every power, cooling and tenant signal into one living picture of the data center, and tells you what will break, what a change will touch and what to do first."
+        lead="Operators need resilient infrastructure. EAiQ turns every power, cooling and tenant signal into one living picture of the data center — and tells you what will break, what a change will touch and what to do first."
         storyKicker="A day in the control room"
         storyHeading="Before the alarm. During the storm. Before the change. In the boardroom."
         beats={[
