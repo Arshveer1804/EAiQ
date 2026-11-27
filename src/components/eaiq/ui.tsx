@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 
 export function Kicker({ n, children, dark }: { n?: string; children: React.ReactNode; dark?: boolean }) {
   return (
@@ -88,5 +88,27 @@ export function CtaLink({ href, children, variant = "light" }: { href: string; c
       {children}
       {variant !== "ghost" && <ArrowRight className="h-4 w-4" />}
     </Link>
+  );
+}
+
+/** The "rabbit hole" connector between acts: a teaser line and how deep you are. */
+export function Bridge({ text, href, depth, label }: { text: string; href: string; depth: number; label: string }) {
+  return (
+    <div className="border-y border-slate-200 bg-white py-10 text-center">
+      <div className="mx-auto max-w-3xl px-6">
+        <p className="flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
+          <span className="flex gap-1" aria-hidden="true">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <i key={i} className={`h-1.5 w-6 rounded-full ${i <= depth ? "bg-eaiq-bright" : "bg-slate-200"}`} />
+            ))}
+          </span>
+          Level {depth} of 5 · {label}
+        </p>
+        <a href={href} className="mt-4 inline-flex flex-col items-center gap-2 text-xl font-extrabold leading-snug text-eaiq-deep hover:text-eaiq-bright sm:text-2xl">
+          {text}
+          <ArrowDown className="h-5 w-5 text-eaiq-bright motion-safe:animate-bounce" />
+        </a>
+      </div>
+    </div>
   );
 }

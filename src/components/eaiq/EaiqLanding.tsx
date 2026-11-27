@@ -13,6 +13,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { AskHero } from "./AskHero";
+import { GraphDemo } from "./GraphDemo";
+import { Bridge } from "./ui";
 import { Packs, Guardrails, Features } from "./EaiqPacks";
 import { agentPath, agentsByPack } from "@/data/eaiq";
 
@@ -150,63 +153,59 @@ function Hero() {
   return (
     <section className="eaiq-grid relative overflow-hidden bg-gradient-to-br from-eaiq-navy via-eaiq-deep to-eaiq-kpmg text-white">
       <div className="pointer-events-none absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-eaiq-bright/30 blur-[120px]" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:py-28">
+      <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-6 py-10 sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
         <div>
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-eaiq-cyan/40 bg-eaiq-cyan/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.2em] text-eaiq-cyan">
-            Connected · Intelligent · Resilient
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-eaiq-cyan/40 bg-eaiq-cyan/10 px-3.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-eaiq-cyan sm:text-xs sm:tracking-[0.2em]">
+            <span className="h-2 w-2 rounded-full bg-eaiq-cyan" /> <span className="hidden sm:inline">KPMG EAiQ ·</span> Connected · Intelligent · Resilient
           </p>
-          <h1 className="text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-            KPMG EA<span className="text-eaiq-cyan">i</span>Q
+          <h1 className="text-[1.9rem] font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            The AI orchestration layer for managing <span className="text-eaiq-cyan">IT assets.</span>
           </h1>
-          <p className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-100 sm:text-4xl">
-            The AI orchestration layer for managing IT assets.
-          </p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
             One knowledge-graph-grounded, auditable view of every asset, risk and change.
             Empowering decisions from the assets to the boardroom.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a
-              href="#challenge"
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-eaiq-kpmg shadow-lg transition-colors hover:bg-eaiq-ice"
-            >
-              See the story
-              <ArrowRight className="h-4 w-4" />
-            </a>
-            <Link
-              href="/platform"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
-            >
-              The intelligence layer
-            </Link>
-          </div>
+          <AskHero />
         </div>
-        <HeroGraph />
+        <div className="hidden lg:block lg:pt-6">
+          <HeroGraph />
+        </div>
       </div>
     </section>
   );
 }
 
-function ProofStrip() {
-  const items = [
-    ["1", "knowledge graph behind every decision"],
-    ["6", "AI agents reasoning in concert"],
-    ["Read-only", "by default on your systems of record"],
-    ["100%", "traceable and auditable recommendations"],
+function QuickStart() {
+  const steps = [
+    { icon: Server, t: "It plugs into what you already run.", d: "Read-only connections to your DCIM, BMS, ITSM, CMDB, code and cloud. Nothing to rip out." },
+    { icon: BrainCircuit, t: "It maps everything into one knowledge graph.", d: "Which power feed serves which rack, which rack serves which customer, which release touched which service. Mapped once, kept current." },
+    { icon: Users, t: "AI agents reason over it. People decide.", d: "Engines compute every number, AI explains it, and a person approves any action." },
   ];
   return (
-    <section className="border-b border-slate-200 bg-white">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-6 px-6 py-8 lg:grid-cols-4">
-        {items.map(([big, small]) => (
-          <div key={big} className="lg:border-l lg:border-slate-200 lg:pl-6 first:lg:border-0 first:lg:pl-0">
-            <p className="text-3xl font-black tracking-tight text-eaiq-kpmg">{big}</p>
-            <p className="mt-1 text-sm text-slate-600">{small}</p>
-          </div>
-        ))}
+    <section className="bg-white py-20">
+      <div className="mx-auto max-w-7xl px-6">
+        <Kicker>New here? EAiQ in 60 seconds</Kicker>
+        <Heading>Your tools each see a slice. EAiQ sees the whole picture.</Heading>
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <Reveal key={s.t} delay={i * 0.08}>
+              <div className="h-full rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-eaiq-bright text-lg font-black text-white">{i + 1}</span>
+                  <s.icon className="h-6 w-6 text-eaiq-bright" strokeWidth={1.6} />
+                </div>
+                <p className="mt-4 text-xl font-extrabold leading-snug text-eaiq-deep">{s.t}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Takeaway>That is how it answers questions no single tool can: not by being another dashboard, but by connecting the ones you have.</Takeaway>
       </div>
     </section>
   );
 }
+
 
 /* ───────────────────────── 2 · challenge ───────────────────────── */
 
@@ -264,8 +263,15 @@ function Challenge() {
   return (
     <section id="challenge" className="scroll-mt-16 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="01">The enterprise challenge</Kicker>
+        <Kicker n="01">Why it&apos;s hard</Kicker>
         <Heading>Visibility across systems, blindness across integrated impact.</Heading>
+        <div className="mt-8 max-w-3xl rounded-2xl border-l-4 border-eaiq-bright bg-white p-6 shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-eaiq-bright">2:14 AM</p>
+          <p className="mt-2 text-xl font-semibold leading-snug text-eaiq-deep">
+            Alarms are firing across power, cooling and network. Each tool shows its own slice.
+            Nobody can say which customers are about to be hit, or what to do first.
+          </p>
+        </div>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-2">
           <div>
@@ -312,7 +318,7 @@ function Opportunity() {
   return (
     <section id="opportunity" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="02">The market opportunity</Kicker>
+        <Kicker n="02">The missing layer</Kicker>
         <Heading>Tools show the fault, yet none takes the accountability.</Heading>
 
         <div className="mt-14 space-y-8">
@@ -424,9 +430,7 @@ function Solution() {
   return (
     <section id="solution" className="eaiq-grid scroll-mt-16 bg-eaiq-navy py-24 text-white">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="03" dark>
-          The solution · EAiQ proposition
-        </Kicker>
+        <Kicker n="03" dark>Meet EAiQ</Kicker>
         <Heading dark>An agentic layer converting signals into smart decisions without any blind spot.</Heading>
 
         <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-[1fr_1.6fr_1fr]">
@@ -535,7 +539,7 @@ function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="04">How it works</Kicker>
+        <Kicker n="08">Under the hood · how it works</Kicker>
         <Heading>One intelligent reasoning layer across systems, deciding with confidence.</Heading>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1.1fr_1fr]">
@@ -660,7 +664,7 @@ function Platform() {
   return (
     <section id="platform" className="scroll-mt-16 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="08">What powers the platform</Kicker>
+        <Kicker n="09">Under the hood · the stack</Kicker>
         <Heading>Google powers the tech stack, turning EAiQ into operational intelligence.</Heading>
 
         <div className="mt-14 space-y-3">
@@ -726,7 +730,7 @@ function GoToMarket() {
   return (
     <section id="go-to-market" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="09">Go-to-market strategy</Kicker>
+        <Kicker n="10">Who it&apos;s for</Kicker>
         <Heading>Tailored value for data center operators and enterprise customers.</Heading>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
@@ -771,6 +775,29 @@ function GoToMarket() {
 }
 
 /* ───────────────────────── 8 · closing CTA ───────────────────────── */
+
+function Watch() {
+  return (
+    <section id="watch" className="eaiq-grid relative scroll-mt-16 bg-eaiq-deep py-24 text-white">
+      <div className="mx-auto max-w-7xl px-6">
+        <Kicker n="04" dark>Watch it think</Kicker>
+        <Heading dark>Pick any part of the facility. See everything it would take down with it.</Heading>
+        <p className="mt-5 max-w-3xl text-lg text-slate-300">
+          This is the knowledge graph at work. Because every asset, dependency and customer is
+          connected once, “what is affected?” becomes a query, not a war room.
+        </p>
+        <div className="mt-10">
+          <GraphDemo />
+        </div>
+        <div className="mt-8">
+          <Link href="/platform" className="inline-flex items-center gap-2 font-bold text-eaiq-cyan hover:underline">
+            More on the intelligence layer <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function Closing() {
   return (
@@ -871,15 +898,26 @@ export function EaiqLanding() {
   return (
     <main>
       <Hero />
-      <ProofStrip />
+      <QuickStart />
+      <Bridge depth={2} label="The problem" text="Fair question: if answers like that are possible, why doesn't every team already have them?" href="#challenge" />
       <Challenge />
+      <Bridge depth={2} label="The problem" text="So the tools work. The trouble is what sits between them." href="#opportunity" />
       <Opportunity />
+      <Bridge depth={3} label="The solution" text="Meet the layer nobody owns yet." href="#solution" />
       <Solution />
-      <HowItWorks />
+      <Bridge depth={3} label="The solution" text="Enough diagrams. Watch it think." href="#watch" />
+      <Watch />
+      <Bridge depth={4} label="The proof" text="That one graph serves two very different worlds." href="#packs" />
       <Packs />
+      <Bridge depth={4} label="The proof" text="Which raises the obvious question: can you trust it?" href="#trust" />
       <Guardrails />
+      <Bridge depth={4} label="The proof" text="Here is everything you get, proven feature by feature." href="#features" />
       <Features />
+      <Bridge depth={5} label="Under the hood" text="Curious how it works inside? Go one level deeper." href="#how-it-works" />
+      <HowItWorks />
+      <Bridge depth={5} label="Under the hood" text="…and the technology underneath." href="#platform" />
       <Platform />
+      <Bridge depth={5} label="Your turn" text="So who is this for?" href="#go-to-market" />
       <GoToMarket />
       <Closing />
     </main>

@@ -130,9 +130,9 @@ export function D1Demo() {
 
 /* ───────────────────────── D2 · Capacity and twin ───────────────────────── */
 
-const POWER_HEADROOM_MW = 1.2;
-const AIR_LIMIT_KW = 40;
-const HALL_SLOTS = 48;
+export const POWER_HEADROOM_MW = 1.2;
+export const AIR_LIMIT_KW = 40;
+export const HALL_SLOTS = 48;
 const UPS_MODULE_MW = 0.4;
 
 export function D2Demo() {
@@ -255,7 +255,7 @@ export function D2Demo() {
 
 /* ───────────────────────── D3 · Risk ───────────────────────── */
 
-const ASSETS = [
+export const ASSETS = [
   { id: "b07", name: "Battery string B-07", metric: "Cell temperature (°C)", data: [24, 24, 25, 24, 25, 25, 26, 26, 27, 27, 28, 29, 29, 30, 31, 31, 32, 33, 33, 34, 35, 36, 36, 37] },
   { id: "u2f", name: "UPS-2 cooling fan", metric: "Vibration (mm/s)", data: [2.1, 2.1, 2.2, 2.1, 2.2, 2.3, 2.3, 2.4, 2.4, 2.5, 2.7, 2.8, 2.8, 3.0, 3.1, 3.3, 3.4, 3.4, 3.6, 3.7, 3.9, 4.0, 4.2, 4.3] },
   { id: "crah3", name: "CRAH-3 coil", metric: "Delta-T (°C)", data: [11, 11, 11.2, 11, 11.1, 10.9, 10.8, 10.7, 10.7, 10.6, 10.6, 10.5, 10.5, 10.4, 10.4, 10.3, 10.3, 10.2, 10.2, 10.2, 10.1, 10.1, 10.0, 10.0] },
@@ -263,7 +263,7 @@ const ASSETS = [
   { id: "ch1", name: "Chiller-1 compressor", metric: "Current (A)", data: [88, 90, 91, 93] },
 ];
 
-function drift(data: number[]) {
+export function drift(data: number[]) {
   if (data.length < 12) return null;
   const k = Math.floor(data.length / 4);
   const first = data.slice(0, k).reduce((a, b) => a + b, 0) / k;

@@ -56,7 +56,7 @@ export function Packs() {
   return (
     <section id="packs" className="scroll-mt-16 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="05">Two packs, one platform</Kicker>
+        <Kicker n="05">Two worlds, one brain</Kicker>
         <Heading>One orchestrator. One knowledge graph. Two packs for two kinds of estate.</Heading>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">
           The facility and the IT estate run on the same brain. Only the agents, engines and client
@@ -141,7 +141,7 @@ export function Guardrails() {
   return (
     <section id="trust" className="eaiq-grid relative scroll-mt-16 bg-eaiq-navy py-24 text-white">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="06" dark>Guarded by design</Kicker>
+        <Kicker n="06" dark>Can you trust it?</Kicker>
         <Heading dark>Every number computed by an engine. Every action approved by a person.</Heading>
 
         <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">

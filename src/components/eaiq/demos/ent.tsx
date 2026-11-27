@@ -389,7 +389,7 @@ export function E3Demo() {
 
 /* ───────────────────────── E4 · Estate scan and optimization ───────────────────────── */
 
-const MEASURES = [
+export const MEASURES = [
   { area: "Landscape", name: "Technology diversity", score: 48, weight: 3, effort: 4 },
   { area: "Landscape", name: "End-of-life exposure", score: 35, weight: 5, effort: 3 },
   { area: "Landscape", name: "Hosting footprint", score: 62, weight: 2, effort: 4 },

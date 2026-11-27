@@ -80,7 +80,21 @@ const config: Config = {
         teal: "var(--teal)",
         "teal-foreground": "var(--teal-foreground)",
         crimson: "var(--crimson)",
-        amber: "var(--amber)",
+        // `amber` was a single flat colour, which removed Tailwind's amber-50..900
+        // shades. Keep the flat value as DEFAULT and restore the scale.
+        amber: {
+          DEFAULT: "var(--amber)",
+          50: "#fffbeb",
+          100: "#fef3c7",
+          200: "#fde68a",
+          300: "#fcd34d",
+          400: "#fbbf24",
+          500: "#f59e0b",
+          600: "#d97706",
+          700: "#b45309",
+          800: "#92400e",
+          900: "#78350f",
+        },
         success: "var(--success)",
         surface: "var(--surface)",
         sidebar: "var(--sidebar)",
