@@ -4,6 +4,7 @@ import { Heading, Kicker } from "./ui";
 import { AgentConsoleTabs } from "./AgentConsoleTabs";
 import { CONSOLES } from "./features/consoles";
 import { ProductWindow } from "./features/ProductWindow";
+import { DEMOS } from "./demos";
 import { findFeatureDetail } from "@/data/eaiqFeatureDetail";
 import type { AgentExtras, CapKind } from "@/data/eaiqAgentExtras";
 
@@ -32,6 +33,20 @@ export function KpiStrip({ kpis }: { kpis: AgentExtras["kpis"] }) {
 export function AgentConsole({ extras, label }: { extras: AgentExtras; label: string }) {
   const tabs = extras.consoles
     .map((slug) => {
+      if (slug.startsWith("demo:")) {
+        const code = slug.slice(5);
+        const Demo = DEMOS[code];
+        if (!Demo) return null;
+        return {
+          id: slug,
+          label: "Try it on sample data",
+          node: (
+            <ProductWindow path={`${code.toLowerCase()}/live-demo`}>
+              <div className="bg-slate-50 p-5 text-slate-900"><Demo /></div>
+            </ProductWindow>
+          ),
+        };
+      }
       const d = findFeatureDetail(slug);
       const C = d ? CONSOLES[d.console] : undefined;
       if (!d || !C) return null;
@@ -120,8 +135,19 @@ export function DayTimeline({ extras, code }: { extras: AgentExtras; code: strin
               </Reveal>
             ))}
           </ol>
-          {d && (
+          {(d || extras.trace) && (
             <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+              {extras.trace && (
+                <div className="rounded-2xl bg-eaiq-navy p-6 font-mono text-sm text-white">
+                  <p className="mb-3 font-sans font-black">How every answer is built</p>
+                  <ol className="space-y-2 text-slate-200">
+                    {extras.trace.map((t, i) => (
+                      <li key={t} className="flex gap-3"><span className="text-eaiq-cyan">{i + 1}</span>{t}</li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+              {d && (<>
               <div className="rounded-2xl bg-eaiq-navy p-6 text-white">
                 <p className="mb-3 font-black">What EAiQ does on its own</p>
                 <ul className="space-y-2 text-sm text-slate-200">
@@ -134,6 +160,7 @@ export function DayTimeline({ extras, code }: { extras: AgentExtras; code: strin
                 <p className="mb-2 flex items-center gap-2 font-black text-eaiq-deep"><UserCheck className="h-5 w-5 text-orange-600" /> What stays with people</p>
                 <p className="text-slate-800">{d.people}</p>
               </div>
+              </>)}
             </div>
           )}
         </div>

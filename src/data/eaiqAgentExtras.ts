@@ -27,6 +27,8 @@ export interface AgentExtras {
   reads: { title: string; items: string[] }[];
   terms: { term: string; plain: string; how: string }[];
   day: { when: string; title: string; body: string }[];
+  /** The trust trace shown beside the day walkthrough. */
+  trace?: string[];
 }
 
 export const AGENT_EXTRAS: Record<string, AgentExtras> = {
@@ -380,6 +382,245 @@ export const AGENT_EXTRAS: Record<string, AgentExtras> = {
       { when: "Review", title: "A person decides", body: "A domain expert works down the queue, starting with the weakest links. Each choice is logged." },
       { when: "After", title: "The graph grows", body: "Only approved links are added, so every other agent keeps working from a graph it can trust." },
     ],
+  },
+
+  /* ───────────── E1 · Portfolio and architecture ───────────── */
+  E1: {
+    kpis: [
+      { big: "7R", small: "a path and a runner-up for every application" },
+      { big: "4 domains", small: "TOGAF checked: business, data, application, technology" },
+      { big: "In waves", small: "sequenced by dependency, not by guesswork" },
+    ],
+    consoles: ["portfolio-rationalization", "demo:E1"],
+    groups: [
+      {
+        title: "Know every application",
+        blurb: "A portfolio view built from the graph, not from a survey.",
+        items: [
+          { t: "Stack profile", d: "Languages, frameworks, runtimes and hosting for each application, read from the code and the cloud account.", kind: "engine", term: "Application portfolio" },
+          { t: "Debt in hours", d: "Technical debt counted as the hours to fix it, so it can be compared with the cost of a change.", kind: "engine", term: "Technical debt" },
+          { t: "Cloud readiness", d: "How far each application is from running well on the target platform, and what stands in the way.", kind: "engine", term: "Cloud readiness" },
+          { t: "Capability overlap", d: "Finds applications that do the same job for the same business capability.", kind: "engine", term: "Rationalisation" },
+        ],
+      },
+      {
+        title: "Choose the path",
+        blurb: "Retire, retain, rehost, replatform, refactor, repurchase or rearchitect, with the reasons shown.",
+        items: [
+          { t: "Score all seven paths", d: "Every path is scored on the same facts, so two reviewers looking at one application see the same ranking.", kind: "engine", term: "7R" },
+          { t: "Runner-up and effort", d: "Shows the second-best path and the size of the work, so the trade-off is visible.", kind: "engine" },
+          { t: "Wave sequencing", d: "Orders the moves by dependency, so nothing is moved before what it relies on.", kind: "engine", term: "Migration waves" },
+          { t: "Reasons in plain words", d: "Explains why this path won and what would change the answer, citing the facts it used.", kind: "ai" },
+        ],
+      },
+      {
+        title: "Check it against best practice",
+        blurb: "Architecture review without the meeting backlog.",
+        items: [
+          { t: "TOGAF in four domains", d: "Checks each application against business, data, application and technology principles.", kind: "engine", term: "TOGAF" },
+          { t: "Standards lookup", d: "Finds the standard behind each rule through the shared knowledge agent, so a finding always names its source.", kind: "ai" },
+          { t: "Evidence pack", d: "Collects the checks, the facts and the reasoning for each decision into one record.", kind: "engine" },
+          { t: "Approve or waive", d: "An architect accepts the path or records a waiver with a reason. Nothing moves on its own.", kind: "people" },
+        ],
+      },
+    ],
+    reads: [
+      { title: "Application facts", items: ["Code and dependency graph", "CMDB and application inventory", "Cloud accounts and billing", "Architecture standards"] },
+      { title: "Decision records", items: ["Past architecture decisions", "Waivers and exceptions", "Capability map"] },
+    ],
+    terms: [
+      { term: "7R", plain: "Seven ways to treat an application: retire, retain, rehost, replatform, refactor, repurchase, rearchitect.", how: "Scored by the engine on stack, debt, readiness and overlap, with a runner-up shown." },
+      { term: "TOGAF", plain: "A widely used enterprise architecture framework. It asks whether a design fits business, data, application and technology principles.", how: "Checked per application in all four domains, with the standard cited." },
+      { term: "Technical debt", plain: "Work left undone that makes later change slower or riskier.", how: "Counted in hours to fix, so it sits on the same scale as effort." },
+      { term: "Migration wave", plain: "A group of applications moved together because they depend on each other.", how: "Built from the dependency graph and ordered by what must come first." },
+    ],
+    day: [
+      { when: "Morning", title: "The portfolio refreshes", body: "Code, cloud and inventory data are read again. The graph now reflects last week's changes." },
+      { when: "Same run", title: "Every path is rescored", body: "The engine scores all seven paths for each application and notes where the winner changed." },
+      { when: "Midday", title: "Architecture checks run", body: "Each application is checked in four TOGAF domains. Gaps are listed with the standard they break." },
+      { when: "Afternoon", title: "An architect reviews", body: "They see the path, the runner-up, the reasons and the evidence together, then approve it or record a waiver." },
+      { when: "End of day", title: "Waves are updated", body: "Approved moves are placed into waves in dependency order, ready for planning." },
+    ],
+    trace: ["Orchestrator plans the question", "Engine scores 7R and checks TOGAF", "Gemini writes around fact IDs", "Number check passed"],
+  },
+
+  /* ───────────── E2 · Code and dependency ───────────── */
+  E2: {
+    kpis: [
+      { big: "Every link", small: "carries a confidence and its evidence" },
+      { big: "file:line", small: "pointers behind each finding" },
+      { big: "1 graph", small: "that E1, E3 and E4 all read" },
+    ],
+    consoles: ["code-intelligence", "demo:E2"],
+    groups: [
+      {
+        title: "Map the code",
+        blurb: "One analysis engine turns repositories into a graph.",
+        items: [
+          { t: "Components and calls", d: "Finds the components in each repository and what calls what.", kind: "engine", term: "Dependency map" },
+          { t: "Data flows", d: "Follows data from where it is read to where it is written, across services.", kind: "engine", term: "Data lineage" },
+          { t: "Transaction view", d: "Traces a business transaction through every component it passes.", kind: "engine" },
+          { t: "Layers and boundaries", d: "Shows how code is layered and where it crosses a boundary it should not.", kind: "engine", term: "Architecture view" },
+        ],
+      },
+      {
+        title: "Know what a change touches",
+        blurb: "Impact analysis you can check, not a guess.",
+        items: [
+          { t: "Impact sets", d: "Lists everything reachable from a change, nearest first, using graph queries.", kind: "engine", term: "Blast radius" },
+          { t: "Confidence on every link", d: "Rates each dependency on how strong the evidence is, from a direct call to a likely match.", kind: "engine" },
+          { t: "Low-confidence queue", d: "Weak links are gathered in one place for a person to confirm or reject.", kind: "people" },
+          { t: "Rules and drift", d: "Checks the code against architecture rules and flags where it has drifted.", kind: "engine", term: "Architecture drift" },
+          { t: "Evidence at file:line", d: "Every finding points to the lines of code behind it.", kind: "engine" },
+        ],
+      },
+      {
+        title: "Put it to work",
+        blurb: "The graph is useful only if the rest of the platform can ask it questions.",
+        items: [
+          { t: "Impact check on pull requests", d: "Shows the reach of a change while it is still being reviewed.", kind: "engine", term: "Shift left" },
+          { t: "Agent endpoints", d: "Lets other agents ask for impact and dependencies through governed, read-only endpoints.", kind: "engine" },
+          { t: "Re-analysis on push", d: "Updates the graph when code changes, so it does not go stale.", kind: "engine" },
+          { t: "Plain-language summary", d: "Explains the reach of a change to someone who does not read code.", kind: "ai" },
+        ],
+      },
+    ],
+    reads: [
+      { title: "Source", items: ["Git repositories", "Build manifests", "API definitions", "Database schemas"] },
+      { title: "Context", items: ["Pipeline definitions", "Service catalogue", "Architecture rules"] },
+    ],
+    terms: [
+      { term: "Blast radius", plain: "Everything a change could affect, directly or through other parts.", how: "Computed by a graph query, listed nearest first with a confidence per link." },
+      { term: "Confidence", plain: "How sure the analysis is that a link is real.", how: "Shown on every link. Low ones go to a person." },
+      { term: "Architecture drift", plain: "When the code slowly stops matching the intended design.", how: "Found by checking the graph against stated rules." },
+      { term: "Shift left", plain: "Finding problems earlier, while a change is still being written.", how: "Impact appears on the pull request." },
+    ],
+    day: [
+      { when: "On push", title: "Code changes land", body: "A repository updates and the analysis engine re-reads only what changed." },
+      { when: "Same run", title: "The graph is updated", body: "New components and calls are added. Every new link is rated for confidence." },
+      { when: "Review", title: "A pull request is opened", body: "E2 lists what the change reaches, nearest first, with the lines of code behind each link." },
+      { when: "Later", title: "Weak links are queued", body: "Links below the confidence line wait in one queue for an engineer to confirm or reject." },
+      { when: "Always", title: "Other agents ask", body: "E1, E3 and E4 read the same graph, so they all work from one picture of the estate." },
+    ],
+    trace: ["Orchestrator plans the question", "Engine walks the dependency graph", "Gemini writes around fact IDs", "Number check passed"],
+  },
+
+  /* ───────────── E3 · Pipeline support ───────────── */
+  E3: {
+    kpis: [
+      { big: "6", small: "release gates checked on every change" },
+      { big: "3 measures", small: "speed, stability and gate health" },
+      { big: "On-call", small: "approves any rollback" },
+    ],
+    consoles: ["seamless-operations-and-observability", "demo:E3"],
+    groups: [
+      {
+        title: "Check every release",
+        blurb: "DevSecOps checks that run before a change goes live.",
+        items: [
+          { t: "Six release gates", d: "Build, tests, security, quality, dependency impact and approval, each with a pass, warn or fail.", kind: "engine", term: "Quality gate" },
+          { t: "Reach of the change", d: "Reads the dependency graph to show what the change touches before it ships.", kind: "engine" },
+          { t: "Proposed fix pull requests", d: "Drafts a fix for a failing check and opens it for review.", kind: "ai" },
+          { t: "Engineer merges", d: "Nothing is merged or released without a person's approval.", kind: "people" },
+        ],
+      },
+      {
+        title: "Measure delivery",
+        blurb: "DORA-style measures, calculated from pipeline data.",
+        items: [
+          { t: "Speed", d: "How often changes ship and how long they take from commit to live.", kind: "engine", term: "Deployment frequency, lead time" },
+          { t: "Stability", d: "How often a change fails and how long recovery takes.", kind: "engine", term: "Change failure rate, MTTR" },
+          { t: "Gate health", d: "Which checks are flaky, slow or ignored, so the checks themselves are trusted.", kind: "engine" },
+          { t: "Trends, not snapshots", d: "Shows the direction over weeks, per team and per pipeline.", kind: "engine" },
+        ],
+      },
+      {
+        title: "Trace production back to the change",
+        blurb: "Observability and SRE practice, joined to the release record.",
+        items: [
+          { t: "Alert to likely change", d: "Ranks the recent changes most likely to have caused an alert, with the evidence for each.", kind: "engine", term: "Change correlation" },
+          { t: "Blast radius", d: "Shows the services and applications the faulty change reaches.", kind: "engine" },
+          { t: "Rollback plan", d: "Prepares the rollback steps and what they would undo.", kind: "engine" },
+          { t: "On-call approves", d: "The on-call engineer approves the rollback. EAiQ never rolls back alone.", kind: "people" },
+        ],
+      },
+    ],
+    reads: [
+      { title: "Pipeline data", items: ["CI/CD runs", "Test results", "Security scans", "Deployment records"] },
+      { title: "Production signals", items: ["Alerts", "Logs and traces", "Incident tickets", "Dependency graph from E2"] },
+    ],
+    terms: [
+      { term: "DORA measures", plain: "Four widely used measures of delivery: how often you ship, how long it takes, how often it fails and how fast you recover.", how: "Calculated by the engine from pipeline records." },
+      { term: "Release gate", plain: "A check a change must pass before it goes live.", how: "Six are run on every change, each with a clear result." },
+      { term: "Change failure rate", plain: "The share of releases that cause a problem.", how: "Counted from incidents tied back to a deployment." },
+      { term: "MTTR", plain: "Mean time to restore service after a failure.", how: "Measured from alert to recovery." },
+    ],
+    day: [
+      { when: "09:10", title: "A change is committed", body: "The pipeline starts. E3 reads the reach of the change from the graph." },
+      { when: "09:25", title: "Gates are checked", body: "Five pass. One security check fails, and E3 drafts a fix pull request for review." },
+      { when: "09:40", title: "An engineer approves the fix", body: "The fix is merged by a person and the change goes through." },
+      { when: "14:05", title: "An alert fires in production", body: "E3 ranks the recent changes by likelihood and shows the evidence for the top one." },
+      { when: "14:12", title: "Rollback is proposed", body: "The blast radius and the rollback plan go to the on-call engineer, who approves or declines." },
+    ],
+    trace: ["Orchestrator plans the question", "Engine runs gates and ranks likely changes", "Gemini writes around fact IDs", "Number check passed"],
+  },
+
+  /* ───────────── E4 · Estate scan ───────────── */
+  E4: {
+    kpis: [
+      { big: "12", small: "measures across four areas" },
+      { big: "Value ÷ effort", small: "ranks every opportunity" },
+      { big: "Unmeasured", small: "shown honestly when data is missing" },
+    ],
+    consoles: ["demo:E4"],
+    groups: [
+      {
+        title: "Measure the estate",
+        blurb: "Twelve measures in four areas, from stored results.",
+        items: [
+          { t: "Technology landscape", d: "End-of-life share, sprawl and conformance to standards.", kind: "engine", term: "Tech debt" },
+          { t: "Applications", d: "Share with an approved path, debt per application and capability overlap.", kind: "engine", term: "Rationalisation" },
+          { t: "Pipelines", d: "Speed, stability and gate health across teams.", kind: "engine", term: "DORA" },
+          { t: "Cloud and infrastructure", d: "Unit cost against a benchmark, waste and ownership.", kind: "engine", term: "FinOps" },
+        ],
+      },
+      {
+        title: "Rank the opportunities",
+        blurb: "A short list a leader can act on.",
+        items: [
+          { t: "Value ÷ effort", d: "Each opportunity is scored on value divided by effort, with Small as 1, Medium as 2 and Large as 3.", kind: "engine" },
+          { t: "Honest gaps", d: "A measure with no data shows Unmeasured. It is never filled with a guess.", kind: "engine" },
+          { t: "Reads stored results", d: "Collects the saved results of E1 to E3 and cloud data. It does not call the other agents.", kind: "engine" },
+          { t: "Executive summary", d: "Explains the top opportunities in plain words, citing the measures behind them.", kind: "ai" },
+        ],
+      },
+      {
+        title: "Decide what to do",
+        blurb: "Scan is advice. People choose.",
+        items: [
+          { t: "Leaders pick priorities", d: "A technology leader chooses which opportunities to take on and when.", kind: "people" },
+          { t: "Re-scan to see change", d: "Run it again to see which measures moved and by how much.", kind: "engine" },
+        ],
+      },
+    ],
+    reads: [
+      { title: "Stored results", items: ["Portfolio paths from E1", "Dependency graph from E2", "Pipeline measures from E3"] },
+      { title: "Estate data", items: ["Cloud billing", "Resource monitoring", "Technology inventory", "Ownership tags"] },
+    ],
+    terms: [
+      { term: "Value ÷ effort", plain: "How much an opportunity is worth for the work it takes.", how: "Effort is Small 1, Medium 2 or Large 3. Higher scores rank first." },
+      { term: "FinOps", plain: "Managing cloud spend so cost follows value.", how: "Unit cost, waste and ownership are measured and compared with a benchmark." },
+      { term: "Unmeasured", plain: "A measure for which no data is available yet.", how: "Shown as Unmeasured so a gap never looks like a good result." },
+      { term: "Tech debt", plain: "The accumulated cost of out-of-date or inconsistent technology.", how: "Counted as end-of-life share, sprawl and standards conformance." },
+    ],
+    day: [
+      { when: "Weekly", title: "The scan runs", body: "E4 reads the stored results of E1 to E3 plus cloud billing and monitoring." },
+      { when: "Same run", title: "Twelve measures are calculated", body: "Each is scored. Any without data show Unmeasured." },
+      { when: "Next", title: "Opportunities are ranked", body: "Examples: an approved path for every application, switching off idle cloud resources, stabilising flaky tests." },
+      { when: "Review", title: "A leader reads the summary", body: "The top items come with the measures behind them. They choose what to take forward." },
+      { when: "Next scan", title: "Change is visible", body: "The same measures are scored again, so progress shows up as numbers." },
+    ],
+    trace: ["Orchestrator plans the question", "Engine calculates 12 measures and ranks", "Gemini writes around fact IDs", "Number check passed"],
   },
 };
 
