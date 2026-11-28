@@ -12,6 +12,10 @@ import { TrustConsole } from "./TrustConsole";
 import { HandoverConsole } from "./HandoverConsole";
 import { SearchConsole } from "./SearchConsole";
 import { AdvisoryConsole } from "./AdvisoryConsole";
+import { RationalizationConsole } from "./RationalizationConsole";
+import { ModernizationConsole } from "./ModernizationConsole";
+import { ObservabilityConsole } from "./ObservabilityConsole";
+import { ReforgeConsole } from "./ReforgeConsole";
 /** Working console per feature, keyed by FeatureDetail.console. */
 export const CONSOLES: Record<string, ComponentType> = {
   "command-view": CommandViewConsole,
@@ -26,4 +30,8 @@ export const CONSOLES: Record<string, ComponentType> = {
   "handover": HandoverConsole,
   "search": SearchConsole,
   "advisory": AdvisoryConsole,
+  "rationalization": RationalizationConsole,
+  "modernization": ModernizationConsole,
+  "observability": ObservabilityConsole,
+  "reforge": ReforgeConsole,
 };
