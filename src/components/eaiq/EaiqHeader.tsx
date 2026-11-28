@@ -8,7 +8,6 @@ const LINKS = [
   { href: "/enterprise", label: "Enterprise" },
   { href: "/knowledge-graph", label: "Knowledge graph" },
   { href: "/features", label: "Features" },
-  { href: "/marketplace", label: "Agent Library" },
 ];
 
 /* KPMG is the company, EAiQ the platform: the mark and the product sit side

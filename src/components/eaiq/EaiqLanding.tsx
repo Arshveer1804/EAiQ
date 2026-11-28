@@ -973,7 +973,7 @@ export function EaiqFooter() {
             { href: "/platform/knowledge", label: "S1 Knowledge" },
             { href: "/platform/graph-curator", label: "S2 Graph curator" },
             { href: "/features", label: "All features" },
-            { href: "/marketplace", label: "EAiQ Agent Library" },
+            { href: "/#packs", label: "Meet the agents" },
           ]} />
           <FooterCol title="Data Center Suite" links={[{ href: "/data-center", label: "Overview" }, ...dc]} />
           <FooterCol title="Enterprise Suite" links={[{ href: "/enterprise", label: "Overview" }, ...ent]} />

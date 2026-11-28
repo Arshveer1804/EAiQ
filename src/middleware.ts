@@ -58,9 +58,7 @@ export async function middleware(req: NextRequest) {
       return NextResponse.json({ error: "Not available for this account" }, { status: 403 });
     }
     if (pathname.startsWith("/forge")) {
-      const deniedUrl = new URL("/marketplace", req.url);
-      deniedUrl.searchParams.set("denied", "forge");
-      return NextResponse.redirect(deniedUrl);
+      return NextResponse.redirect(new URL("/", req.url));
     }
   }
 

@@ -13,11 +13,6 @@ export interface WorkflowStep {
   d: string;
 }
 
-export interface LiveLink {
-  label: string;
-  href: string;
-}
-
 export interface EaiqAgent {
   code: string;
   slug: string;
@@ -35,7 +30,6 @@ export interface EaiqAgent {
   proof: string;
   note?: "To confirm" | "Proposed";
   /** Related prototype consoles already in this repo (not the EAiQ agent itself). */
-  live?: LiveLink[];
 }
 
 /** The assistant's name. Placeholder until the final name is picked; change it here only. */
@@ -74,7 +68,6 @@ export const AGENTS: EaiqAgent[] = [
     scenario: { label: "Reference alert storm", text: "The storm resolves to one root cause, with the right tenants and their SLA clocks." },
     features: ["Event correlation", "Incident command", "AI briefing and copilot"],
     proof: "The reference alert storm resolves to one root cause with the right tenants and SLA clocks.",
-    live: [{ label: "AIOps Sentry · correlation console", href: "/agents/aiops-sentry/console/correlation" }],
   },
   {
     code: "D2",
@@ -121,7 +114,6 @@ export const AGENTS: EaiqAgent[] = [
     scenario: { label: "Drifting battery", text: "A drifting asset is flagged first, and a battery reaches the watchlist with a replace-by date." },
     features: ["Predictive maintenance"],
     proof: "A drifting asset is flagged first, a battery reaches the watchlist with a replace-by date.",
-    live: [{ label: "AIOps Sentry · predictive console", href: "/agents/aiops-sentry/console/predictive" }],
   },
   {
     code: "D4",
@@ -170,10 +162,6 @@ export const AGENTS: EaiqAgent[] = [
     scenario: { label: "7R path", text: "Retire, retain, rehost, replatform, repurchase, refactor or relocate: each with the facts, failed checks and scores behind it." },
     features: ["Portfolio rationalization", "Stack analysis and TOGAF comparison"],
     proof: "An architect can open any path and see the stack facts, failed TOGAF checks and 7R scores behind it.",
-    live: [
-      { label: "Portfolio Rationalization console", href: "/agents/portfolio-rationalization/console" },
-      { label: "Enterprise Architecture console", href: "/agents/enterprise-architecture-agent/console" },
-    ],
   },
   {
     code: "E2",
@@ -197,7 +185,6 @@ export const AGENTS: EaiqAgent[] = [
     scenario: { label: "Impact set", text: "The impact set matches a reference tool’s call graph for the same application." },
     features: ["Dependency map and impact sets", "Link review queue"],
     proof: "The impact set matches a reference tool’s call graph for the same application.",
-    live: [{ label: "Legacy Tech Modernization console", href: "/agents/legacy-tech-modernization/console" }],
   },
   {
     code: "E3",
@@ -221,7 +208,6 @@ export const AGENTS: EaiqAgent[] = [
     scenario: { label: "Production alert", text: "An alert shown with its most likely change, the evidence and the blast radius, plus a proposed rollback." },
     features: ["Gated releases", "Production support"],
     proof: "A person merges every fix, no rollback starts without the on-call person’s approval.",
-    live: [{ label: "Engineering Observability console", href: "/agents/engineering-observability-command-center/console" }],
   },
   {
     code: "E4",
@@ -245,10 +231,6 @@ export const AGENTS: EaiqAgent[] = [
     scenario: { label: "Scorecard", text: "Four areas scored on 12 measures, ranked by value over effort." },
     features: ["Scan and scorecard"],
     proof: "A re-run on unchanged data gives the same ranking.",
-    live: [
-      { label: "Cloud Infra Assessment console", href: "/agents/cloud-infra-assessment/console" },
-      { label: "Enterprise Assessment Prism console", href: "/agents/enterprise-assessment-prism/console" },
-    ],
   },
 
   /* ───────────── Shared agents ───────────── */

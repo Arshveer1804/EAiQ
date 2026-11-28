@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Cog, ExternalLink, UserCheck, Users, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Cog, UserCheck, Users, Check } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { CtaLink, Heading, Kicker, PageHero } from "./ui";
 import { AGENTS, PACKS, agentPath, agentsByPack, type EaiqAgent } from "@/data/eaiq";
@@ -157,29 +157,9 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
               Open the {agent.code} live workflow
               <ArrowRight className="h-4 w-4" />
             </Link>
-            {agent.live?.length ? (
-              <>
-                <p className="text-slate-700">
-                  Or open a related live console from the same suite.
-                </p>
-                <div className="mt-4 space-y-3">
-                  {agent.live.map((l) => (
-                    <Link
-                      key={l.href}
-                      href={l.href}
-                      className="flex items-center justify-between rounded-xl border border-eaiq-bright/30 bg-white px-5 py-4 font-bold text-eaiq-deep transition-shadow hover:shadow-lg"
-                    >
-                      {l.label}
-                      <ExternalLink className="h-4 w-4 text-eaiq-bright" />
-                    </Link>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <p className="text-slate-700">
-                Open the live workflow to run this agent from the question to the approved decision, with the human gate and the audit log.
-              </p>
-            )}
+            <p className="text-slate-700">
+              Open the live workflow to run this agent from the question to the approved decision, with the human gate and the audit log.
+            </p>
             <div className="mt-6">
               <CtaLink href="/platform" variant="solid">
                 See the intelligence layer
