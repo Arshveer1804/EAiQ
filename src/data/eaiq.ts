@@ -95,7 +95,7 @@ export const AGENTS: EaiqAgent[] = [
       { t: "Check risk", d: "D3 Risk is asked about weak equipment on the path." },
       { t: "Outcome", d: "A navigable 3D view of hall, row and rack shows the fit, or an ordered upgrade plan with components, outage impact and best order." },
     ],
-    scenario: { label: "Fit check", text: "“2 MW at 60 kW per rack” — fits, or returns an ordered upgrade plan." },
+    scenario: { label: "Fit check", text: "“2 MW at 60 kW per rack”: fits, or returns an ordered upgrade plan." },
     features: ["Digital twin and capacity planner", "CEO command view"],
     proof: "Reference fit checks match, a no-fit gives an ordered upgrade plan.",
   },

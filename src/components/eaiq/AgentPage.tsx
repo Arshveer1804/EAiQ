@@ -4,6 +4,8 @@ import { Reveal } from "./Reveal";
 import { CtaLink, Heading, Kicker, PageHero } from "./ui";
 import { AGENTS, PACKS, agentPath, agentsByPack, type EaiqAgent } from "@/data/eaiq";
 import { FEATURES } from "@/data/eaiqFeatures";
+import { findAgentExtras } from "@/data/eaiqAgentExtras";
+import { AgentConsole, Capabilities, DayTimeline, KpiStrip, ReadsAndTerms } from "./AgentSections";
 
 export function AgentPage({ agent }: { agent: EaiqAgent }) {
   const pack = PACKS[agent.pack];
@@ -11,6 +13,7 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
   const i = siblings.findIndex((a) => a.code === agent.code);
   const prev = siblings[i - 1];
   const next = siblings[i + 1];
+  const extras = findAgentExtras(agent.code);
   const askedBy = AGENTS.filter((a) => a.code !== agent.code && a.asks.includes(agent.code));
 
   return (
@@ -32,6 +35,8 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
         )}
       </PageHero>
 
+      {extras && <KpiStrip kpis={extras.kpis} />}
+
       {/* problem + what it does */}
       <section className="bg-white py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2">
@@ -49,8 +54,12 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
         </div>
       </section>
 
+      {extras && <AgentConsole extras={extras} label={`${agent.code} ${agent.name}`} />}
+      {extras && <Capabilities extras={extras} />}
+      {extras && <DayTimeline extras={extras} code={agent.code} />}
+
       {/* workflow */}
-      <section className="bg-slate-50 py-20">
+      <section className={extras ? "bg-white py-20" : "bg-slate-50 py-20"}>
         <div className="mx-auto max-w-7xl px-6">
           <Kicker>The workflow</Kicker>
           <Heading>From signal to a decision a person can stand behind.</Heading>
@@ -79,6 +88,8 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
           </div>
         </div>
       </section>
+
+      {extras && <ReadsAndTerms extras={extras} />}
 
       {/* anatomy */}
       <section className="eaiq-grid relative bg-eaiq-navy py-20 text-white">
@@ -166,7 +177,7 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
               </>
             ) : (
               <p className="text-slate-700">
-                The interactive view above runs this agent’s full workflow, from the question to the approved decision.
+                Open the live workflow to run this agent from the question to the approved decision, with the human gate and the audit log.
               </p>
             )}
             <div className="mt-6">
