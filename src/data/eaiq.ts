@@ -197,7 +197,6 @@ export const AGENTS: EaiqAgent[] = [
     scenario: { label: "Impact set", text: "The impact set matches a reference tool’s call graph for the same application." },
     features: ["Dependency map and impact sets", "Link review queue"],
     proof: "The impact set matches a reference tool’s call graph for the same application.",
-    note: "To confirm",
     live: [{ label: "Legacy Tech Modernization console", href: "/agents/legacy-tech-modernization/console" }],
   },
   {
@@ -298,7 +297,6 @@ export const AGENTS: EaiqAgent[] = [
     scenario: { label: "Review queue", text: "Low-confidence dependency links wait in one review queue until an architect confirms them." },
     features: ["Link review queue"],
     proof: "An architect confirms each link before it is used.",
-    note: "Proposed",
   },
 ];
 
