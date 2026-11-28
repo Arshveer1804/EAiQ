@@ -44,9 +44,9 @@ export function RationalizationConsole() {
   const counts = APPS.reduce<Record<string, number>>((m, a) => ({ ...m, [a.r]: (m[a.r] ?? 0) + 1 }), {});
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Application Rationalization</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Application Rationalization</p>
         <span className="text-xs text-slate-400">412 apps scanned · custom, SaaS, cloud and AI tools · ₹ 4.8 Cr / yr savings identified</span>
         <div className="ml-auto flex gap-2">
           {(["register", "triage"] as const).map((v) => (
@@ -54,7 +54,7 @@ export function RationalizationConsole() {
           ))}
         </div>
       </div>
-      <div className="flex flex-wrap gap-1.5 border-b border-white/10 px-5 py-3">
+      <div className="flex flex-wrap gap-1.5 border-b border-white/[0.06] px-6 py-3">
         {(["All", "Retire", "Retain", "Rehost", "Replatform", "Repurchase", "Refactor"] as const).map((r) => (
           <button key={r} type="button" onClick={() => setFilter(r)} className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${filter === r ? "bg-white text-eaiq-navy" : "bg-white/10 text-slate-300"}`}>
             {r}{r !== "All" && counts[r] ? ` · ${counts[r]}` : ""}
@@ -62,11 +62,11 @@ export function RationalizationConsole() {
         ))}
       </div>
 
-      <div className="grid gap-5 p-5 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="grid gap-6 p-6 lg:grid-cols-[1.2fr_0.8fr]">
         {view === "register" ? (
           <div className="space-y-1.5">
             {list.map((a) => (
-              <button key={a.name} type="button" onClick={() => { setSel(a.name); setChecked(false); }} className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm ${a.name === sel ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/10 bg-white/5 hover:bg-white/10"}`}>
+              <button key={a.name} type="button" onClick={() => { setSel(a.name); setChecked(false); }} className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm ${a.name === sel ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/[0.07] bg-white/[0.035] hover:bg-white/10"}`}>
                 <span className={`w-24 rounded px-2 py-0.5 text-center text-[0.65rem] font-black ${R_CLS[a.r]}`}>{a.r}</span>
                 <span className="flex-1"><b>{a.name}</b> <span className="text-xs text-slate-400">· {a.capability}</span></span>
                 <span className="hidden text-xs text-slate-300 sm:block">{a.rupees}</span>
@@ -75,7 +75,7 @@ export function RationalizationConsole() {
             ))}
           </div>
         ) : (
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+          <div className="cx-panel">
             <svg viewBox="0 0 400 260" className="w-full">
               <line x1="40" y1="230" x2="390" y2="230" stroke="#334155" />
               <line x1="40" y1="10" x2="40" y2="230" stroke="#334155" />
@@ -93,7 +93,7 @@ export function RationalizationConsole() {
           </div>
         )}
 
-        <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
+        <div className="cx-panel text-sm">
           <p className="flex items-center gap-2"><span className={`rounded px-2 py-0.5 text-xs font-black ${R_CLS[app.r]}`}>{app.r}</span><b>{app.name}</b></p>
           <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
             {[["Value", app.value], ["Tech debt", app.debt], ["Usage", app.usage]].map(([k, v]) => (

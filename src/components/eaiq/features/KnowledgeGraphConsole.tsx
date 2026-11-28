@@ -44,17 +44,17 @@ export function KnowledgeGraphConsole() {
   const n = byId(sel);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Facility Knowledge Graph</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Facility Knowledge Graph</p>
         <span className="text-xs text-slate-400">Mumbai-1 · 148 components · 220 links</span>
         <span className="ml-auto text-xs text-slate-400">Mapped 96% · stale 3 · missing 2 · conflicting 1</span>
       </div>
-      <div className="grid gap-5 p-5 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="grid gap-6 p-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-1.5">
-          <p className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">Power path · click anything</p>
+          <p className="cx-label">Power path · click anything</p>
           {NODES.map((x) => (
-            <button key={x.id} type="button" onClick={() => { setSel(x.id); setMaint(false); }} className={`flex w-full items-center justify-between rounded-lg border px-3 py-1.5 text-left text-sm ${x.id === sel ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/10 bg-white/5 hover:bg-white/10"}`}>
+            <button key={x.id} type="button" onClick={() => { setSel(x.id); setMaint(false); }} className={`flex w-full items-center justify-between rounded-lg border px-3 py-1.5 text-left text-sm ${x.id === sel ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/[0.07] bg-white/[0.035] hover:bg-white/10"}`}>
               <span><b>{x.label}</b> <span className="text-xs text-slate-400">· {x.kind}</span></span>
               {x.proof.fresh === "stale" && <span className="rounded bg-amber-400/20 px-1.5 text-[0.6rem] font-bold text-amber-300">STALE</span>}
             </button>
@@ -62,7 +62,7 @@ export function KnowledgeGraphConsole() {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+          <div className="cx-panel">
             <p className="text-lg font-black">{n.label}</p>
             <p className="text-xs text-slate-400">{n.kind} · backup rule {n.backup} · {n.rupees} at stake</p>
             <div className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
@@ -94,7 +94,7 @@ export function KnowledgeGraphConsole() {
             </div>
           )}
 
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+          <div className="cx-panel">
             <form onSubmit={(e) => { e.preventDefault(); setAsked(true); }} className="flex items-center gap-2">
               <Search className="h-4 w-4 text-slate-400" />
               <input value={q} onChange={(e) => { setQ(e.target.value); setAsked(false); }} className="flex-1 bg-transparent text-sm outline-none" />
@@ -105,8 +105,8 @@ export function KnowledgeGraphConsole() {
             )}
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-            <p className="mb-2 flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400"><Link2 className="h-3 w-3" /> Name matches waiting for approval</p>
+          <div className="cx-panel">
+            <p className="mb-2 flex items-center gap-1.5 cx-label"><Link2 className="h-3 w-3" /> Name matches waiting for approval</p>
             {MATCHES.map((m, i) => (
               <div key={m.a} className="flex flex-wrap items-center gap-2 border-t border-white/5 py-2 text-xs">
                 <span className="flex-1">{m.a} = {m.b} = {m.c} <span className="text-slate-400">· {m.conf}%</span></span>

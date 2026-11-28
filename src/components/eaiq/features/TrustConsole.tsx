@@ -29,22 +29,22 @@ export function TrustConsole() {
   const [decisions, setDecisions] = useState<Record<string, "keep" | "remove">>({});
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Platform, Access and Audit</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Platform, Access and Audit</p>
         <span className="flex items-center gap-1 text-xs text-slate-400"><Lock className="h-3 w-3" /> Identity Platform · client-held KMS keys · VPC Service Controls</span>
       </div>
-      <div className="flex flex-wrap gap-2 border-b border-white/10 px-5 py-3">
+      <div className="flex flex-wrap gap-2 border-b border-white/[0.06] px-6 py-3">
         {([["access", "Access"], ["audit", "Audit and AI action log"], ["alerts", "Alerts and breach clocks"], ["review", "Quarterly access review"]] as const).map(([k, l]) => (
           <button key={k} type="button" onClick={() => setTab(k)} className={`rounded-full border px-3 py-1 text-xs font-bold ${tab === k ? "border-eaiq-cyan bg-eaiq-cyan/20" : "border-white/15 text-slate-300"}`}>{l}</button>
         ))}
       </div>
 
-      <div className="p-5">
+      <div className="p-6">
         {tab === "access" && (
           <div className="space-y-2">
             {USERS.filter((u) => !(u.leaver && removed)).map((u) => (
-              <div key={u.name} className="flex flex-wrap items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm">
+              <div key={u.name} className="flex flex-wrap items-center gap-3 rounded-lg border border-white/[0.07] bg-white/[0.035] px-4 py-2 text-sm">
                 <b className="w-36">{u.name}</b>
                 <span className="w-44 text-slate-300">{u.role}</span>
                 <span className="flex-1 text-slate-400">{u.scope}</span>
@@ -95,7 +95,7 @@ export function TrustConsole() {
             {breach && (
               <div className="grid gap-3 md:grid-cols-3">
                 {[["CERT-In report", "5h 58m left"], ["DPDP Board notice", "Due now"], ["DPDP full report", "71h 58m left"]].map(([n, t]) => (
-                  <div key={n} className="rounded-lg border border-white/10 bg-white/5 p-3 text-xs">
+                  <div key={n} className="rounded-lg border border-white/[0.07] bg-white/[0.035] p-3 text-xs">
                     <p className="text-slate-400">{n}</p>
                     <p className="text-lg font-black text-red-300">{t}</p>
                     {notices[n] ? <p className="text-emerald-300">Draft approved and filed</p> : <button type="button" onClick={() => setNotices((s) => ({ ...s, [n]: true }))} className="mt-1 rounded bg-orange-400 px-2 py-0.5 font-bold text-eaiq-navy">Approve draft</button>}
@@ -110,7 +110,7 @@ export function TrustConsole() {
         {tab === "review" && (
           <div className="space-y-2">
             {REVIEW.map((r) => (
-              <div key={r} className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm">
+              <div key={r} className="flex items-center gap-3 rounded-lg border border-white/[0.07] bg-white/[0.035] px-4 py-2 text-sm">
                 <span className="flex-1">{r}</span>
                 {decisions[r] ? (
                   <span className={`flex items-center gap-1 text-xs font-bold ${decisions[r] === "keep" ? "text-emerald-300" : "text-red-300"}`}><Check className="h-3 w-3" /> {decisions[r] === "keep" ? "Kept" : "Removed"}</span>

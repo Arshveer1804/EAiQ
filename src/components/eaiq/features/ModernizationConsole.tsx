@@ -30,21 +30,21 @@ export function ModernizationConsole() {
   const [signed, setSigned] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Infrastructure and Legacy Code Modernization</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Infrastructure and Legacy Code Modernization</p>
         <span className="text-xs text-slate-400">Understand → plan → change → prove</span>
       </div>
-      <div className="flex flex-wrap gap-2 border-b border-white/10 px-5 py-3">
+      <div className="flex flex-wrap gap-2 border-b border-white/[0.06] px-6 py-3">
         {([["eos", "Out-of-support register"], ["waves", "Wave plan"], ["code", "Understand old code"], ["prove", "Prove before cutover"]] as const).map(([k, l]) => (
           <button key={k} type="button" onClick={() => setTab(k)} className={`rounded-full border px-3 py-1 text-xs font-bold ${tab === k ? "border-eaiq-cyan bg-eaiq-cyan/20" : "border-white/15 text-slate-300"}`}>{l}</button>
         ))}
       </div>
-      <div className="p-5">
+      <div className="p-6">
         {tab === "eos" && (
           <div className="space-y-2">
             {EOS.map((e) => (
-              <div key={e.item} className="grid gap-2 rounded-lg border border-white/10 bg-white/5 p-3 text-sm sm:grid-cols-[1.3fr_1fr_0.6fr]">
+              <div key={e.item} className="grid gap-2 rounded-lg border border-white/[0.07] bg-white/[0.035] p-3 text-sm sm:grid-cols-[1.3fr_1fr_0.6fr]">
                 <div><p className="font-bold">{e.item}</p><p className="text-xs text-slate-400">{e.apps}</p></div>
                 <p className="text-xs text-slate-300">{e.cost}</p>
                 <p className={`text-right text-xs font-bold ${e.days === 0 ? "text-red-300" : e.days < 60 ? "text-amber-300" : "text-slate-200"}`}>{e.deadline}<br />{e.days ? `${e.days} days left` : "Act now"}</p>
@@ -55,7 +55,7 @@ export function ModernizationConsole() {
         {tab === "waves" && (
           <div className="grid gap-3 md:grid-cols-3">
             {WAVES.map((w) => (
-              <div key={w.n} className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
+              <div key={w.n} className="cx-panel text-sm">
                 <p className="text-[0.65rem] font-bold uppercase tracking-wider text-eaiq-cyan">Wave {w.n} · risk {w.risk}</p>
                 <p className="mt-1 font-bold">{w.apps.join(" + ")}</p>
                 <p className="text-xs text-slate-400">{w.type}</p>
@@ -68,12 +68,12 @@ export function ModernizationConsole() {
         )}
         {tab === "code" && (
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
+            <div className="cx-panel text-sm">
               <p className="font-bold">ORDPROC · COBOL · 182,000 lines · no documentation</p>
               <p className="mt-2 text-xs text-slate-300">Business rules pulled from the source:</p>
               <ul className="mt-1 space-y-1 text-xs text-slate-200">{RULES.map((r) => <li key={r}>• {r}</li>)}</ul>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-slate-300">
+            <div className="cx-panel text-xs text-slate-300">
               <p>Call graph: 64 programs · 212 calls · 31 DB2 tables</p>
               <p className="mt-1">Framework upgrades by recipe: 41 Java 8 repos → 21 · 37 builds passing, 4 failing</p>
               <p className="mt-1">Tests generated before change: coverage 12% → 71%</p>
@@ -83,13 +83,13 @@ export function ModernizationConsole() {
         )}
         {tab === "prove" && (
           <div className="grid gap-4 md:grid-cols-[1fr_1fr]">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
+            <div className="cx-panel text-sm">
               <p className="font-bold">Side-by-side run · Inventory, old vs new</p>
               <button type="button" onClick={() => setRuns((r) => r + 50000)} className="mt-3 flex items-center gap-1.5 rounded bg-eaiq-bright px-3 py-1.5 text-xs font-bold"><Play className="h-3.5 w-3.5" /> Replay 50,000 transactions on both</button>
               <p className="mt-3 text-3xl font-black">{match}%</p>
               <p className="text-xs text-slate-400">outputs matching · {runs.toLocaleString("en-IN")} transactions compared</p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs">
+            <div className="cx-panel text-xs">
               {runs > 0 && !fixed && (
                 <>
                   <p className="text-amber-200">400 differences: stock rounding on fractional units (new system rounds half-up).</p>

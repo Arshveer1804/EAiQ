@@ -69,15 +69,15 @@ export function CapacityPlannerConsole() {
   const f = FAILURES.find((x) => x.id === failure)!;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Digital Twin and Capacity Planner</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Digital Twin and Capacity Planner</p>
         <span className="text-xs text-slate-400">Mumbai-1 · Pune-2</span>
         <span className="ml-auto flex items-center gap-1.5 text-xs text-slate-400">
           <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> Twin synced 09:41 IST
         </span>
       </div>
-      <div className="flex gap-2 border-b border-white/10 px-5 py-3">
+      <div className="flex gap-2 border-b border-white/[0.06] px-6 py-3">
         {([
           ["fit", "Where can it go?"],
           ["whatif", "What if it fails?"],
@@ -95,8 +95,8 @@ export function CapacityPlannerConsole() {
       </div>
 
       {tab === "fit" && (
-        <div className="grid gap-5 p-5 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="space-y-4 rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
+        <div className="grid gap-6 p-6 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="space-y-4 cx-panel text-sm">
             <p className="text-xs font-bold uppercase tracking-wider text-eaiq-cyan">New deployment</p>
             <div>
               <p className="mb-1.5 text-xs text-slate-400">Density per rack</p>
@@ -123,7 +123,7 @@ export function CapacityPlannerConsole() {
 
           <div className="space-y-3">
             {results.map(({ h, checks, pass }) => (
-              <div key={h.site + h.id} className={`rounded-xl border p-4 ${pass ? (best?.h === h ? "border-emerald-400/60 bg-emerald-500/10" : "border-white/10 bg-white/5") : "border-white/10 bg-white/[0.02] opacity-80"}`}>
+              <div key={h.site + h.id} className={`rounded-xl border p-4 ${pass ? (best?.h === h ? "border-emerald-400/60 bg-emerald-500/10" : "border-white/[0.07] bg-white/[0.035]") : "border-white/[0.07] bg-white/[0.02] opacity-80"}`}>
                 <div className="flex items-center gap-2">
                   <p className="font-bold">{h.site} · {h.id}</p>
                   {best?.h === h && <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[0.6rem] font-black uppercase">Best fit</span>}
@@ -161,15 +161,15 @@ export function CapacityPlannerConsole() {
       )}
 
       {tab === "whatif" && (
-        <div className="grid gap-5 p-5 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-6 p-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="space-y-2">
             {FAILURES.map((x) => (
-              <button key={x.id} type="button" onClick={() => setFailure(x.id)} className={`block w-full rounded-lg border px-4 py-3 text-left text-sm font-bold ${x.id === failure ? "border-eaiq-cyan bg-eaiq-cyan/15" : "border-white/10 bg-white/5 hover:bg-white/10"}`}>
+              <button key={x.id} type="button" onClick={() => setFailure(x.id)} className={`block w-full rounded-lg border px-4 py-3 text-left text-sm font-bold ${x.id === failure ? "border-eaiq-cyan bg-eaiq-cyan/15" : "border-white/[0.07] bg-white/[0.035] hover:bg-white/10"}`}>
                 {x.label}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <div className="cx-panel">
             <span className={`inline-block rounded-md px-3 py-1 text-sm font-black ${VERDICT_TONE[f.verdict]}`}>{f.verdict}</span>
             <dl className="mt-4 space-y-2 text-sm">
               <div className="flex gap-3"><dt className="w-28 text-slate-400">Lose power</dt><dd>{f.lost.length ? f.lost.join(", ") : "None"}</dd></div>
@@ -179,7 +179,7 @@ export function CapacityPlannerConsole() {
             </dl>
             <p className="mt-4 flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-eaiq-cyan"><Sparkles className="h-3 w-3" /> Why</p>
             <p className="mt-1 text-sm leading-relaxed text-slate-200">{f.note}</p>
-            <p className="mt-4 flex items-center gap-1.5 border-t border-white/10 pt-3 text-xs text-slate-400">
+            <p className="mt-4 flex items-center gap-1.5 border-t border-white/[0.07] pt-3 text-xs text-slate-400">
               <Cog className="h-3 w-3 text-eaiq-cyan" /> Power path walked with N-1 redundancy rules · same input, same verdict
             </p>
           </div>
@@ -187,7 +187,7 @@ export function CapacityPlannerConsole() {
       )}
 
       {tab === "forecast" && (
-        <div className="p-5">
+        <div className="p-6">
           <label className="mb-4 flex items-center gap-2 text-xs text-slate-300">
             <input type="checkbox" checked={aiGrowth} onChange={(e) => setAiGrowth(e.target.checked)} className="accent-eaiq-cyan" />
             Growth scenario: AI racks need twice the power
@@ -197,7 +197,7 @@ export function CapacityPlannerConsole() {
               const d = aiGrowth ? { power: Math.round(h.days.power / 2), cooling: Math.round(h.days.cooling / 2), space: h.days.space } : h.days;
               const first = (Object.keys(d) as (keyof typeof d)[]).reduce((a, b) => (d[a] <= d[b] ? a : b));
               return (
-                <div key={h.site + h.id} className="rounded-xl border border-white/10 bg-white/5 p-4">
+                <div key={h.site + h.id} className="cx-panel">
                   <p className="font-bold">{h.site} · {h.id}</p>
                   <div className="mt-3 space-y-2">
                     {(Object.keys(d) as (keyof typeof d)[]).map((k) => (

@@ -72,9 +72,9 @@ export function CorrelationConsole() {
   const alarms = moved && inc.id === "INC-2214" ? inc.alarms.filter((a) => !a.text.startsWith("Switch SW-E4")) : inc.alarms;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Event Correlation</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Event Correlation</p>
         <span className="text-xs text-slate-400">Mumbai-1 · last 30 min</span>
         <span className="ml-auto flex items-center gap-4 text-xs text-slate-300">
           <label className="flex items-center gap-1.5"><input type="checkbox" checked={grouped} onChange={(e) => setGrouped(e.target.checked)} className="accent-eaiq-cyan" /> Group by dependency map</label>
@@ -82,7 +82,7 @@ export function CorrelationConsole() {
         </span>
       </div>
 
-      <div className="flex items-center gap-3 border-b border-white/10 px-5 py-3 text-sm">
+      <div className="flex items-center gap-3 border-b border-white/[0.06] px-6 py-3 text-sm">
         <Bell className="h-4 w-4 text-amber-300" />
         <b>{raw - (hidePlanned ? 26 : 0)} alarms</b>
         <ArrowRight className="h-4 w-4 text-slate-500" />
@@ -99,17 +99,17 @@ export function CorrelationConsole() {
           <p className="pt-2 font-sans text-slate-400">…and hundreds more. Turn grouping on to see what is actually happening.</p>
         </div>
       ) : (
-        <div className="grid gap-5 p-5 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-6 p-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="space-y-2">
             {list.map((i) => (
-              <button key={i.id} type="button" onClick={() => setSel(i.id)} className={`block w-full rounded-lg border p-3 text-left ${i.id === sel ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/10 bg-white/5 hover:bg-white/10"}`}>
+              <button key={i.id} type="button" onClick={() => setSel(i.id)} className={`block w-full rounded-lg border p-3 text-left ${i.id === sel ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/[0.07] bg-white/[0.035] hover:bg-white/10"}`}>
                 <p className="flex items-center gap-2 text-sm font-bold"><i className={`h-2 w-2 rounded-full ${i.planned ? "bg-slate-400" : i.rupeesN > 5 ? "bg-red-400" : "bg-amber-400"}`} />{i.title}</p>
                 <p className="mt-0.5 text-xs text-slate-400">{i.id} · {i.count} alarms · {i.rupees}</p>
               </button>
             ))}
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <div className="cx-panel">
             <p className="text-lg font-black">{inc.title}</p>
             <p className="mt-1 text-sm text-slate-300">Likely cause: <b className="text-white">{inc.cause}</b></p>
             <div className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
@@ -126,7 +126,7 @@ export function CorrelationConsole() {
               </button>
             )}
             {!inc.planned && (
-              <div className="mt-4 flex flex-wrap gap-2 border-t border-white/10 pt-3">
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-white/[0.07] pt-3">
                 <button type="button" onClick={() => setOpened((o) => ({ ...o, [inc.id]: true }))} className="flex items-center gap-1.5 rounded bg-red-500 px-3 py-1.5 text-xs font-bold">
                   <Siren className="h-3.5 w-3.5" /> {opened[inc.id] ? "Incident Command open · CERT-In clock started" : "Open Incident Command"}
                 </button>

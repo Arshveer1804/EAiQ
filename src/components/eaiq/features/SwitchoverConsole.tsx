@@ -58,9 +58,9 @@ export function SwitchoverConsole() {
   const reset = (id: string) => { setPid(id); setFixed({}); setApproved(false); setRun(0); setBlocked(false); setRolledBack(false); };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Switchover Planner</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Switchover Planner</p>
         <span className="text-xs text-slate-400">Mumbai-1 · plan built from site MOPs</span>
         <div className="ml-auto flex gap-2">
           {PLANS.map((x) => (
@@ -69,12 +69,12 @@ export function SwitchoverConsole() {
         </div>
       </div>
 
-      <div className="grid gap-5 p-5 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="grid gap-6 p-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-2">
           {p.steps.map((s, i) => {
             const state = rolledBack ? "rolled" : i < run ? "done" : i === run && approved ? (blocked ? "blocked" : "next") : "todo";
             return (
-              <div key={s.text} className={`rounded-lg border p-3 ${state === "blocked" ? "border-red-400/60 bg-red-500/10" : state === "done" ? "border-emerald-400/40 bg-emerald-500/10" : state === "next" ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/10 bg-white/5"}`}>
+              <div key={s.text} className={`rounded-lg border p-3 ${state === "blocked" ? "border-red-400/60 bg-red-500/10" : state === "done" ? "border-emerald-400/40 bg-emerald-500/10" : state === "next" ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/[0.07] bg-white/[0.035]"}`}>
                 <p className="flex items-center gap-2 text-sm font-bold">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/10 text-[0.65rem]">{state === "done" ? <Check className="h-3 w-3" /> : i + 1}</span>
                   {s.text}
@@ -102,14 +102,14 @@ export function SwitchoverConsole() {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+          <div className="cx-panel">
             <span className={`inline-block rounded-md px-3 py-1 text-sm font-black ${VERDICT_CLS[verdict]}`}>{verdict}</span>
             <p className="mt-2 text-xs text-slate-300">{p.when} · {p.rupees}</p>
             <p className="mt-1 text-xs text-slate-400">Decided by rules on the Digital Twin — never by the AI alone.</p>
           </div>
           {p.blockers.length > 0 && (
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-              <p className="mb-2 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">Blockers</p>
+            <div className="cx-panel">
+              <p className="cx-label mb-3">Blockers</p>
               {p.blockers.map((b) => (
                 <div key={b.id} className="border-t border-white/5 py-2 text-xs">
                   <p className="flex items-start gap-1.5">{fixed[b.id] ? <Check className="mt-0.5 h-3.5 w-3.5 text-emerald-400" /> : <CircleAlert className="mt-0.5 h-3.5 w-3.5 text-red-400" />}{b.text}</p>

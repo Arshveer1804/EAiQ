@@ -31,16 +31,16 @@ export function ObservabilityConsole() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Seamless Operations and Observability</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Seamless Operations and Observability</p>
         <span className="text-xs text-slate-400">17 alerts in 10 min → 2 incidents · SLO checkout 99.9% at risk</span>
         <label className="ml-auto flex items-center gap-1.5 text-xs text-slate-300">
           <input type="checkbox" checked={calendar} onChange={(e) => setCalendar(e.target.checked)} className="accent-eaiq-cyan" /> Overlay business calendar
         </label>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 border-b border-white/10 px-5 py-3 text-xs">
+      <div className="flex flex-wrap items-center gap-1.5 border-b border-white/[0.06] px-6 py-3 text-xs">
         {CHAIN.map((c, i) => (
           <span key={c.k} className="flex items-center gap-1.5">
             {i > 0 && <ArrowRight className="h-3 w-3 text-slate-500" />}
@@ -49,9 +49,9 @@ export function ObservabilityConsole() {
         ))}
       </div>
 
-      <div className="grid gap-5 p-5 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="grid gap-6 p-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-4">
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+          <div className="cx-panel">
             <p className="text-sm font-bold">Incident 1 · Checkout errors after a deployment</p>
             <p className="text-xs text-slate-400">Causal path on the dependency graph · confidence 91%</p>
             <ol className="mt-3 space-y-2">
@@ -64,7 +64,7 @@ export function ObservabilityConsole() {
             <p className="mt-3 text-xs text-slate-200"><b>Playbook:</b> raise the orders-db pool cap and roll back only Recommendations — do not roll back Checkout.</p>
             {approved ? <p className="mt-2 flex items-center gap-1 text-xs text-emerald-300"><Check className="h-3 w-3" /> Approved by on-call SRE · running · logged</p> : <button type="button" onClick={() => setApproved(true)} className="mt-2 rounded bg-orange-400 px-2.5 py-1 text-xs font-bold text-eaiq-navy">Approve playbook</button>}
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs">
+          <div className="cx-panel text-xs">
             <p className="text-sm font-bold">Incident 2 · Traffic 5× normal on the storefront</p>
             {calendar ? (
               <p className="mt-2 flex items-start gap-1.5 text-emerald-200"><CalendarDays className="mt-0.5 h-3.5 w-3.5" /> Matches the live Diwali sale campaign (started 14:00). Not an incident: scale up, do not throttle.</p>
@@ -75,7 +75,7 @@ export function ObservabilityConsole() {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs">
+          <div className="cx-panel text-xs">
             <p className="mb-2 flex items-center gap-1.5 font-bold"><MessageSquare className="h-3.5 w-3.5 text-eaiq-cyan" /> “p99 latency on checkout since my last commit?”</p>
             {asked ? (
               <>
@@ -86,7 +86,7 @@ export function ObservabilityConsole() {
               <button type="button" onClick={() => setAsked(true)} className="rounded bg-eaiq-bright px-2.5 py-1 font-bold">Ask</button>
             )}
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs">
+          <div className="cx-panel text-xs">
             <p className="mb-2 font-bold">AI agent health</p>
             {AGENTS.map((a) => (
               <div key={a.name} className="flex items-center gap-2 border-t border-white/5 py-1.5">
@@ -96,7 +96,7 @@ export function ObservabilityConsole() {
               </div>
             ))}
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-slate-300">
+          <div className="cx-panel text-xs text-slate-300">
             <p className="font-bold text-white">Telemetry cost</p>
             <p className="mt-1">Log volume +40% this month · debug logs from 3 services carry no alerts — cut them to save ₹ 6.2 lakh / month.</p>
           </div>

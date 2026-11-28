@@ -29,17 +29,17 @@ export function HandoverConsole() {
   const ready = score >= 95 && openCritical === 0;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Quality and Handover</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Quality and Handover</p>
         <span className="text-xs text-slate-400">Mumbai-1 · Hall 4 · 214 assets</span>
         <span className={`ml-auto rounded-md px-3 py-1 text-sm font-black ${ready ? "bg-emerald-500" : "bg-amber-400 text-eaiq-navy"}`}>TCCC readiness {Math.min(score, 100)}%</span>
       </div>
 
-      <div className="grid gap-5 p-5 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid gap-6 p-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-4">
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-            <p className="mb-2 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">Commissioning · L1 factory → L5 integrated systems test</p>
+          <div className="cx-panel">
+            <p className="cx-label mb-3">Commissioning · L1 factory → L5 integrated systems test</p>
             {SYSTEMS.map((s) => (
               <div key={s.name} className="flex items-center gap-3 py-1 text-xs">
                 <span className="w-48 text-slate-300">{s.name}</span>
@@ -51,8 +51,8 @@ export function HandoverConsole() {
               </div>
             ))}
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-            <p className="mb-2 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">Gaps and snags by contractor</p>
+          <div className="cx-panel">
+            <p className="cx-label mb-3">Gaps and snags by contractor</p>
             {GAPS.map((g) => (
               <div key={g.what} className="flex flex-wrap items-center gap-2 border-t border-white/5 py-2 text-xs">
                 <i className={`h-2 w-2 rounded-full ${closed[g.what] ? "bg-emerald-400" : g.critical ? "bg-red-400" : "bg-amber-400"}`} />
@@ -69,8 +69,8 @@ export function HandoverConsole() {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
-            <p className="mb-2 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">New document</p>
+          <div className="cx-panel text-sm">
+            <p className="cx-label mb-3">New document</p>
             {!uploaded ? (
               <button type="button" onClick={() => setUploaded(true)} className="flex items-center gap-1.5 rounded bg-eaiq-bright px-3 py-1.5 text-xs font-bold"><FileUp className="h-3.5 w-3.5" /> Upload “UPS-4 L4 test sheet (scan).pdf”</button>
             ) : (
@@ -85,7 +85,7 @@ export function HandoverConsole() {
               </div>
             )}
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs">
+          <div className="cx-panel text-xs">
             <p className="font-bold">TCCC sign-off</p>
             <p className="mt-1 text-slate-300">{ready ? "Data accuracy passes. Sign-off recommended." : `Not recommended: ${openCritical} critical gap${openCritical === 1 ? "" : "s"} open, readiness below 95%.`}</p>
             {ready && !loaded && <button type="button" onClick={() => setLoaded(true)} className="mt-2 rounded bg-emerald-500 px-2.5 py-1 font-bold">Accept hall and load into the live model</button>}

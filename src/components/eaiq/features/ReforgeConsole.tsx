@@ -32,12 +32,12 @@ export function ReforgeConsole() {
   const cur = STEPS[step].k;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Code Intelligence</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Code Intelligence</p>
         <span className="text-xs text-slate-400">Change request: “Change the invoice tax rule to round per invoice”</span>
       </div>
-      <div className="flex border-b border-white/10">
+      <div className="flex border-b border-white/[0.07]">
         {STEPS.map((s, i) => (
           <button key={s.k} type="button" onClick={() => setStep(i)} className={`flex flex-1 items-center justify-center gap-1.5 py-3 text-xs font-bold ${i === step ? "bg-eaiq-cyan/15 text-white" : i < step ? "text-emerald-300" : "text-slate-400"}`}>
             <s.icon className="h-3.5 w-3.5" /> {i + 1}. {s.label}
@@ -47,25 +47,25 @@ export function ReforgeConsole() {
       <div className="p-5 text-sm">
         {cur === "see" && (
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+            <div className="cx-panel">
               <p className="font-bold">Billing app, explained from the graph</p>
               <p className="mt-2 text-xs text-slate-300">A Java service that builds invoices from orders, calculates GST per line in TaxRuleService and sends e-invoices to the GST portal through an adapter. 214 classes · 38 tables · 6 downstream apps.</p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+            <div className="cx-panel">
               <p className="font-bold">Impact map · 5 nodes</p>
               <ul className="mt-2 space-y-1 text-xs">{IMPACT.map((n) => <li key={n.node}><b>{n.node}</b> <span className="text-slate-400">· {n.kind} · {n.why}</span></li>)}</ul>
             </div>
           </div>
         )}
         {cur === "design" && (
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-slate-300">
+          <div className="cx-panel text-xs text-slate-300">
             <p className="text-sm font-bold text-white">What-if: move rounding from addLine() to InvoiceBuilder.finalise()</p>
             <p className="mt-2">Moves: 1 method · Breaks: credit_note_job (recomputes per line) · Effort: 3 days routine + 1 day expert review.</p>
             <p className="mt-2">Routine (AI): callers, tests, adapter mapping. Expert: credit-note logic — rounding rules for returns differ.</p>
           </div>
         )}
         {cur === "change" && (
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+          <div className="cx-panel">
             <p className="font-bold">Change set · linked to graph nodes</p>
             <ul className="mt-2 space-y-1 font-mono text-xs text-slate-300">
               <li>M TaxRuleService.java · calculate() → 18 lines</li>
@@ -76,7 +76,7 @@ export function ReforgeConsole() {
           </div>
         )}
         {cur === "verify" && (
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+          <div className="cx-panel">
             {CHECKS.map((c) => {
               const ok = c.ok || fixed;
               return (

@@ -81,9 +81,9 @@ export function PredictiveMaintenanceConsole() {
   const judged = Object.keys(feedback).length;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Predictive Maintenance</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Predictive Maintenance</p>
         <span className="text-xs text-slate-400">{totalRisk} warnings · ₹ 1.11 Cr exposed across 3 sites</span>
         <label className="ml-auto flex items-center gap-2 text-xs text-slate-300">
           <input type="checkbox" checked={season} onChange={(e) => setSeason(e.target.checked)} className="accent-eaiq-cyan" />
@@ -91,11 +91,11 @@ export function PredictiveMaintenanceConsole() {
         </label>
       </div>
 
-      <div className="grid gap-5 p-5 lg:grid-cols-[1fr_1.1fr]">
+      <div className="grid gap-6 p-6 lg:grid-cols-[1fr_1.1fr]">
         <div className="space-y-2">
-          <p className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">Health · riskiest first</p>
+          <p className="cx-label">Health · riskiest first</p>
           {assets.map((x) => (
-            <button key={x.id} type="button" onClick={() => setSel(x.id)} className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left ${x.id === sel ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/10 bg-white/5 hover:bg-white/10"}`}>
+            <button key={x.id} type="button" onClick={() => setSel(x.id)} className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left ${x.id === sel ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/[0.07] bg-white/[0.035] hover:bg-white/10"}`}>
               <i className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${RAG_CLS[rag(x.health)]}`} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-bold">{x.name}</span>
@@ -108,7 +108,7 @@ export function PredictiveMaintenanceConsole() {
           <p className="pt-2 text-xs text-slate-400">Model accuracy from engineer feedback: <b className="text-white">{judged ? `${Math.round((right / judged) * 100)}% of ${judged}` : "awaiting first feedback"}</b></p>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+        <div className="cx-panel">
           {!w ? (
             <div>
               <p className="text-lg font-black">{a.name}</p>
@@ -146,7 +146,7 @@ export function PredictiveMaintenanceConsole() {
               </div>
 
               {steps.includes("win") && (
-                <div className="mt-4 rounded-lg border border-white/10 p-3 text-sm">
+                <div className="mt-4 rounded-lg border border-white/[0.07] p-3 text-sm">
                   {feedback[a.id] ? (
                     <p className="text-emerald-300">Marked {feedback[a.id]} by the engineer · thresholds retrain tonight.</p>
                   ) : (

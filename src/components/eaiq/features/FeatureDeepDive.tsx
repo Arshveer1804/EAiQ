@@ -2,15 +2,14 @@ import { ArrowRight, Bot, Cog, UserCheck } from "lucide-react";
 import { Heading, Kicker } from "@/components/eaiq/ui";
 import type { FeatureDetail } from "@/data/eaiqFeatureDetail";
 import { CONSOLES } from "./consoles";
+import { ProductWindow } from "./ProductWindow";
 
 export function FeatureDeepDive({ d }: { d: FeatureDetail }) {
   return (
     <>
-      <section className="eaiq-grid relative bg-eaiq-deep py-20 text-white">
+      <section className="eaiq-grid relative overflow-hidden bg-eaiq-navy pb-24 pt-4 text-white">
         <div className="mx-auto max-w-7xl px-6">
-          <Kicker dark>{d.title}</Kicker>
-          <Heading dark>{d.oneLine}</Heading>
-          <div className="mt-10">{(() => { const C = CONSOLES[d.console]; return C ? <C /> : null; })()}</div>
+          <div>{(() => { const C = CONSOLES[d.console]; return C ? <ProductWindow path={d.console}><C /></ProductWindow> : null; })()}</div>
         </div>
       </section>
 

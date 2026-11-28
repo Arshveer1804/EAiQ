@@ -46,21 +46,21 @@ export function CopilotConsole() {
   const allowed = qa ? !qa.roles || qa.roles.includes(role) : true;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">{BOT_NAME} · AI Briefing and Copilot</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">{BOT_NAME} · AI Briefing and Copilot</p>
         <span className="text-xs text-slate-400">Gemini · answers only from computed facts and your documents</span>
         <select value={role} onChange={(e) => { setRole(e.target.value as Role); setQi(null); }} className="ml-auto rounded bg-white/10 px-2 py-1 text-xs">
           {(Object.keys(BRIEF) as Role[]).map((r) => <option key={r} className="text-black">{r}</option>)}
         </select>
       </div>
-      <div className="grid gap-5 p-5 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+      <div className="grid gap-6 p-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="cx-panel">
           <p className="mb-2 flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-eaiq-cyan"><Sparkles className="h-3 w-3" /> Morning briefing · {role}</p>
           <ul className="space-y-2 text-sm">
             {BRIEF[role].map((b) => <li key={b} className="border-l-2 border-eaiq-cyan/60 pl-3 text-slate-200">{b}</li>)}
           </ul>
-          <p className="mt-4 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">Answer log</p>
+          <p className="mt-4 cx-label">Answer log</p>
           <ul className="mt-1 space-y-1 text-[0.7rem] text-slate-400">
             {log.length ? log.map((l, i) => <li key={i}>{l}</li>) : <li>No questions yet.</li>}
           </ul>
@@ -71,7 +71,7 @@ export function CopilotConsole() {
               <button key={x.q} type="button" onClick={() => ask(i)} className={`rounded-full border px-3 py-1 text-xs font-semibold ${qi === i ? "border-eaiq-cyan bg-eaiq-cyan/20" : "border-white/15 text-slate-300 hover:bg-white/10"}`}>{x.q}</button>
             ))}
           </div>
-          <div className="min-h-[180px] rounded-xl border border-white/10 bg-white/5 p-4">
+          <div className="min-h-[180px] cx-panel">
             {!qa ? (
               <p className="text-sm text-slate-400">Ask a question. Every answer shows its proof, and {BOT_NAME} says so when it does not know.</p>
             ) : !allowed ? (

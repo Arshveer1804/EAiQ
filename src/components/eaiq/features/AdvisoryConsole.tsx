@@ -53,21 +53,21 @@ export function AdvisoryConsole() {
   const total = a.devices.reduce((s, d) => s + d.rupees, 0);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Advisory Grounding</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Advisory Grounding</p>
         <span className="text-xs text-slate-400">Pulled daily · CISA KEV · CERT-In · vendor firmware notices</span>
       </div>
-      <div className="grid gap-5 p-5 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="grid gap-6 p-6 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="space-y-2">
           {ADVISORIES.map((x, i) => (
-            <button key={x.id} type="button" onClick={() => setAi(i)} className={`block w-full rounded-lg border p-3 text-left ${i === ai ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/10 bg-white/5"}`}>
+            <button key={x.id} type="button" onClick={() => setAi(i)} className={`block w-full rounded-lg border p-3 text-left ${i === ai ? "border-eaiq-cyan bg-eaiq-cyan/10" : "border-white/[0.07] bg-white/[0.035]"}`}>
               <p className="flex items-center gap-1.5 text-sm font-bold">{x.exploited ? <Flame className="h-3.5 w-3.5 text-red-400" /> : <ShieldAlert className="h-3.5 w-3.5 text-amber-300" />}{x.title}</p>
               <p className="mt-0.5 text-xs text-slate-400">{x.id} · {x.source}</p>
             </button>
           ))}
         </div>
-        <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+        <div className="cx-panel">
           <p className="text-sm">
             <b>{a.devices.length > 4 ? 18 : a.devices.length} devices</b> match ({a.match}) · <b>{reach}</b> reachable from the office network · <b>₹ {total} lakh / hour</b> behind them
             {a.exploited && <span className="ml-2 rounded bg-red-500 px-1.5 py-0.5 text-[0.6rem] font-black uppercase">Actively exploited</span>}
@@ -95,7 +95,7 @@ export function AdvisoryConsole() {
             </table>
           </div>
           <p className="mt-3 text-xs text-slate-300">{a.exploited ? `Fix the ${reach} reachable cards this week, the rest next month.` : "Not exploited and not reachable: fix in the next routine window."}</p>
-          <div className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3 text-xs">
+          <div className="mt-3 flex flex-wrap gap-2 border-t border-white/[0.07] pt-3 text-xs">
             <span className="flex items-center gap-1 text-slate-300"><CalendarClock className="h-3.5 w-3.5 text-eaiq-cyan" /> Proposed window: Thu 02:00–04:00 · Switchover Planner says GO (UPS on bypass)</span>
             {notice[a.id] ? <span className="text-emerald-300">Customer notices approved and sent</span> : <button type="button" onClick={() => setNotice((n) => ({ ...n, [a.id]: true }))} className="flex items-center gap-1 rounded bg-orange-400 px-2 py-0.5 font-bold text-eaiq-navy"><Send className="h-3 w-3" /> Approve customer notices</button>}
           </div>

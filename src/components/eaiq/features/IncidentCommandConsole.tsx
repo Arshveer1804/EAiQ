@@ -50,18 +50,18 @@ export function IncidentCommandConsole() {
   const add = (a: string, why: string) => setLog((l) => [...l, { t: stamp(), a, why }]);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 bg-red-500/10 px-5 py-3">
+    <div className="cx-frame">
+      <div className="flex flex-wrap items-center gap-3 border-b border-white/[0.07] bg-red-500/10 px-5 py-3">
         <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-400" />
         <p className="text-sm font-black">Incident 2214 · Chiller 2 tripped in Hall 3</p>
         <span className="text-xs text-slate-300">{closed ? "Closed" : `Open ${elapsed} min`} · commander: M. Rao</span>
         <span className="ml-auto text-xs text-slate-300">₹ 15 lakh / hour at risk · 2 customers</span>
       </div>
 
-      <div className="grid gap-5 p-5 lg:grid-cols-3">
+      <div className="grid gap-6 p-6 lg:grid-cols-3">
         <div className="space-y-4">
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-            <p className="mb-2 flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400"><Clock className="h-3 w-3" /> Clocks</p>
+          <div className="cx-panel">
+            <p className="mb-2 flex items-center gap-1.5 cx-label"><Clock className="h-3 w-3" /> Clocks</p>
             {CLOCKS.map((c) => (
               <div key={c.name} className="flex items-center justify-between border-t border-white/5 py-1.5 text-xs">
                 <span>{c.name}</span>
@@ -69,12 +69,12 @@ export function IncidentCommandConsole() {
               </div>
             ))}
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs">
-            <p className="mb-1 flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400"><History className="h-3 w-3" /> Similar incident</p>
+          <div className="cx-panel text-xs">
+            <p className="mb-1 flex items-center gap-1.5 cx-label"><History className="h-3 w-3" /> Similar incident</p>
             <p>March 2026 · CH-2 trip in Hall 3. Fixed by resetting the chiller 2 controller — runbook step 4. Restored in 26 min.</p>
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs">
-            <p className="mb-2 flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400"><BookOpen className="h-3 w-3" /> Runbook · Chiller trip and recovery</p>
+          <div className="cx-panel text-xs">
+            <p className="mb-2 flex items-center gap-1.5 cx-label"><BookOpen className="h-3 w-3" /> Runbook · Chiller trip and recovery</p>
             {RUNBOOK.map((s, i) => (
               <label key={s} className="flex items-start gap-2 py-0.5">
                 <input type="checkbox" checked={rb.includes(i)} onChange={() => { setRb((r) => (r.includes(i) ? r.filter((x) => x !== i) : [...r, i])); if (!rb.includes(i)) add(`Runbook step ${i + 1} done`, s); }} className="mt-0.5 accent-eaiq-cyan" />
@@ -84,8 +84,8 @@ export function IncidentCommandConsole() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-          <p className="mb-2 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">Timeline · what, and why</p>
+        <div className="cx-panel">
+          <p className="cx-label mb-3">Timeline · what, and why</p>
           <div className="max-h-72 space-y-2 overflow-y-auto">
             {log.map((e, i) => (
               <div key={i} className="border-l-2 border-eaiq-cyan/50 pl-3 text-xs">
@@ -94,7 +94,7 @@ export function IncidentCommandConsole() {
               </div>
             ))}
           </div>
-          <p className="mb-1.5 mt-4 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">Quick log</p>
+          <p className="mb-1.5 mt-4 cx-label">Quick log</p>
           <div className="flex flex-wrap gap-1.5">
             {QUICK.map((q) => (
               <button key={q.a} type="button" onClick={() => add(q.a, q.why)} className="rounded bg-white/10 px-2 py-1 text-[0.7rem] font-semibold hover:bg-white/20">{q.a}</button>
@@ -103,7 +103,7 @@ export function IncidentCommandConsole() {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+          <div className="cx-panel">
             <div className="mb-2 flex gap-1.5">
               {(Object.keys(DRAFTS) as (keyof typeof DRAFTS)[]).map((k) => (
                 <button key={k} type="button" onClick={() => setTab(k)} className={`rounded px-2 py-0.5 text-[0.7rem] font-bold ${k === tab ? "bg-eaiq-bright" : "bg-white/10"}`}>{k}</button>
@@ -116,7 +116,7 @@ export function IncidentCommandConsole() {
               <button type="button" onClick={() => { setSent((s) => ({ ...s, [tab]: true })); add(`${tab} update sent`, "Approved by the incident commander"); }} className="mt-2 flex items-center gap-1.5 rounded bg-orange-400 px-2.5 py-1 text-xs font-bold text-eaiq-navy"><Send className="h-3 w-3" /> Approve and send</button>
             )}
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs">
+          <div className="cx-panel text-xs">
             <button type="button" onClick={() => setHandover(true)} className="flex items-center gap-1.5 rounded bg-white/10 px-2.5 py-1 font-bold hover:bg-white/20"><Users className="h-3 w-3" /> Shift handover summary</button>
             {handover && <p className="mt-2 text-slate-300">Done: {log.length} actions logged, {rb.length}/{RUNBOOK.length} runbook steps. Open: CH-2 vendor visit, Tenant Kappa update due 03:30, CERT-In report by 08:14.</p>}
             <button type="button" onClick={() => { setClosed(true); add("Incident closed", "Temperatures normal for 20 min"); }} className="mt-3 flex items-center gap-1.5 rounded bg-white/10 px-2.5 py-1 font-bold hover:bg-white/20"><FileText className="h-3 w-3" /> Close and draft the incident report</button>

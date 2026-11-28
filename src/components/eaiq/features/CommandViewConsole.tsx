@@ -60,10 +60,10 @@ const TILES: Record<Role, Tile[]> = {
 };
 
 const STATUS: Record<Status, { ring: string; dot: string; text: string; label: string }> = {
-  red: { ring: "border-red-400/60 bg-red-500/10", dot: "bg-red-400", text: "text-red-300", label: "Red" },
-  amber: { ring: "border-amber-400/60 bg-amber-500/10", dot: "bg-amber-400", text: "text-amber-300", label: "Amber" },
-  green: { ring: "border-emerald-400/50 bg-emerald-500/10", dot: "bg-emerald-400", text: "text-emerald-300", label: "Green" },
-  stale: { ring: "border-slate-500/50 bg-slate-500/10", dot: "bg-slate-400", text: "text-slate-300", label: "No fresh data" },
+  red: { ring: "border-l-red-400", dot: "bg-red-400", text: "text-red-300", label: "Red" },
+  amber: { ring: "border-l-amber-400", dot: "bg-amber-400", text: "text-amber-300", label: "Amber" },
+  green: { ring: "border-l-emerald-400", dot: "bg-emerald-400", text: "text-emerald-300", label: "Green" },
+  stale: { ring: "border-l-slate-500", dot: "bg-slate-400", text: "text-slate-300", label: "No fresh data" },
 };
 
 export function CommandViewConsole() {
@@ -76,16 +76,16 @@ export function CommandViewConsole() {
   const effective = (t: Tile): Status => (t.asOf === "stale" ? "stale" : t.status);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Command View</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Command View</p>
         <span className="text-xs text-slate-400">{role === "Site Manager" ? "Mumbai-1" : SITES.join(" · ")}</span>
         <span className="ml-auto flex items-center gap-1.5 text-xs text-slate-400">
           <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> Live · updated 09:41 IST
         </span>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-b border-white/10 px-5 py-3">
+      <div className="flex flex-wrap gap-2 border-b border-white/[0.06] px-6 py-3">
         {ROLES.map((r) => (
           <button
             key={r}
@@ -103,7 +103,7 @@ export function CommandViewConsole() {
         ))}
       </div>
 
-      <div className="grid gap-5 p-5 lg:grid-cols-[1.2fr_1fr]">
+      <div className="grid gap-6 p-6 lg:grid-cols-[1.2fr_1fr]">
         <div className="grid content-start gap-3 sm:grid-cols-2">
           {tiles.map((t) => {
             const s = STATUS[effective(t)];
@@ -112,7 +112,7 @@ export function CommandViewConsole() {
                 key={t.id}
                 type="button"
                 onClick={() => setSel(t.id)}
-                className={`rounded-xl border p-4 text-left transition-all ${s.ring} ${t.id === tile.id ? "ring-2 ring-eaiq-cyan" : "hover:brightness-125"}`}
+                className={`rounded-xl border border-l-[3px] border-white/[0.07] bg-white/[0.035] p-4 text-left transition-colors ${s.ring} ${t.id === tile.id ? "bg-white/[0.08] ring-1 ring-eaiq-cyan/60" : "hover:bg-white/[0.06]"}`}
               >
                 <p className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-wider text-slate-300">
                   <i className={`h-2 w-2 rounded-full ${s.dot}`} /> {t.label}
@@ -128,7 +128,7 @@ export function CommandViewConsole() {
           })}
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+        <div className="cx-panel">
           <p className={`text-xs font-bold uppercase tracking-wider ${STATUS[effective(tile)].text}`}>
             {STATUS[effective(tile)].label} · {tile.label}
           </p>
@@ -146,7 +146,7 @@ export function CommandViewConsole() {
           </p>
           <p className="mt-1 text-sm leading-relaxed text-slate-200">{tile.why}</p>
 
-          <dl className="mt-4 space-y-2 border-t border-white/10 pt-3 text-xs">
+          <dl className="mt-4 space-y-2 border-t border-white/[0.07] pt-3 text-xs">
             <div className="flex gap-2">
               <dt className="w-24 flex-shrink-0 text-slate-500">Rule fired</dt>
               <dd className="text-slate-200">{tile.rule}</dd>

@@ -31,10 +31,10 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
   return (
     <EaiqShell>
       <PageHero
-        crumbs={[{ label: "EAiQ", href: "/" }, { label: "Features", href: "/features" }, { label: f.name }]}
+        crumbs={[{ label: "EAiQ", href: "/" }, { label: "Features", href: "/features" }, { label: detail?.title ?? f.name }]}
         kicker={f.pack === "dc" ? "Data Center Suite" : f.pack === "ent" ? "Enterprise Suite" : "Shared by both suites"}
         title={detail?.title ?? f.name}
-        lead={f.gets}
+        lead={detail?.oneLine ?? f.gets}
       >
         {first ? (
           <CtaLink href={`${agentPath(first)}/demo`}>Try it: {first.code} interactive demo</CtaLink>

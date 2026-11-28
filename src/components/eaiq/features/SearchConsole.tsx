@@ -66,15 +66,15 @@ export function SearchConsole() {
   const hidden = q.hits.some((h) => h.restricted) && role === "Site Manager";
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-eaiq-navy text-white shadow-2xl">
-      <div className="flex flex-wrap items-center gap-3 border-b border-white/10 px-5 py-3">
-        <p className="text-sm font-black tracking-wide">EAiQ · Semantic Search</p>
+    <div className="cx-frame">
+      <div className="cx-bar">
+        <p className="cx-title">EAiQ · Semantic Search</p>
         <span className="text-xs text-slate-400">Runbooks · manuals · contracts · drawings · incidents · scans · photos</span>
         <select value={role} onChange={(e) => setRole(e.target.value as (typeof ROLES)[number])} className="ml-auto rounded bg-white/10 px-2 py-1 text-xs">
           {ROLES.map((r) => <option key={r} className="text-black">{r}</option>)}
         </select>
       </div>
-      <div className="p-5">
+      <div className="p-6">
         <form onSubmit={(e) => { e.preventDefault(); const i = QUERIES.findIndex((x) => x.q === text); if (i >= 0) setQi(i); }} className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2">
           <Search className="h-4 w-4 text-slate-400" />
           <input value={text} onChange={(e) => setText(e.target.value)} className="flex-1 bg-transparent text-sm outline-none" />
@@ -97,7 +97,7 @@ export function SearchConsole() {
             </div>
             <div className="mt-3 space-y-2">
               {hits.map((h) => (
-                <div key={h.doc + h.version} className={`rounded-lg border p-3 ${h.superseded ? "border-white/5 bg-white/[0.02] opacity-60" : "border-white/10 bg-white/5"}`}>
+                <div key={h.doc + h.version} className={`rounded-lg border p-3 ${h.superseded ? "border-white/5 bg-white/[0.02] opacity-60" : "border-white/[0.07] bg-white/[0.035]"}`}>
                   <p className="flex flex-wrap items-center gap-2 text-sm font-bold">
                     <FileText className="h-3.5 w-3.5 text-eaiq-cyan" />{h.doc}
                     <span className="rounded bg-white/10 px-1.5 text-[0.6rem] font-bold uppercase text-slate-300">{h.kind}</span>
