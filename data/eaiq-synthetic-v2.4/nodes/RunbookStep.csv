@@ -1,0 +1,302 @@
+id,runbook_id,seq,kind,text,owner_team,time_limit_min
+RB-001-S01,RB-001,1,precheck,Confirm asset and peer status in DCIM,Electrical Ops,15
+RB-001-S02,RB-001,2,precheck,Check open alerts on peer and upstream components,Electrical Ops,5
+RB-001-S03,RB-001,3,precheck,Notify affected tenants per contract clause,NOC,20
+RB-001-S04,RB-001,4,switching,Transfer load to peer path,Facility Mgmt,5
+RB-001-S05,RB-001,5,hold_verify,Hold for stabilisation and verify load and temperature,NOC,10
+RB-001-S06,RB-001,6,hold_verify,Verify redundancy restored on all affected racks,Electrical Ops,20
+RB-001-S07,RB-001,7,rollback,Restore original configuration,Electrical Ops,20
+RB-001-S08,RB-001,8,rollback,Re-verify tenant loads and close change,NOC,10
+RB-002-S01,RB-002,1,precheck,Confirm asset and peer status in DCIM,Electrical Ops,5
+RB-002-S02,RB-002,2,precheck,Check open alerts on peer and upstream components,NOC,5
+RB-002-S03,RB-002,3,switching,Transfer load to peer path,Facility Mgmt,5
+RB-002-S04,RB-002,4,hold_verify,Hold for stabilisation and verify load and temperature,Facility Mgmt,5
+RB-002-S05,RB-002,5,rollback,Restore original configuration,NOC,5
+RB-002-S06,RB-002,6,rollback,Re-verify tenant loads and close change,Mechanical Ops,10
+RB-003-S01,RB-003,1,precheck,Confirm asset and peer status in DCIM,Mechanical Ops,5
+RB-003-S02,RB-003,2,precheck,Check open alerts on peer and upstream components,Facility Mgmt,10
+RB-003-S03,RB-003,3,switching,Transfer load to peer path,Facility Mgmt,20
+RB-003-S04,RB-003,4,switching,Isolate the affected component,Mechanical Ops,5
+RB-003-S05,RB-003,5,switching,Apply corrective action under supervision,NOC,5
+RB-003-S06,RB-003,6,hold_verify,Hold for stabilisation and verify load and temperature,NOC,5
+RB-003-S07,RB-003,7,rollback,Restore original configuration,NOC,15
+RB-003-S08,RB-003,8,rollback,Re-verify tenant loads and close change,NOC,5
+RB-004-S01,RB-004,1,precheck,Confirm asset and peer status in DCIM,NOC,15
+RB-004-S02,RB-004,2,switching,Transfer load to peer path,Mechanical Ops,20
+RB-004-S03,RB-004,3,switching,Isolate the affected component,Mechanical Ops,10
+RB-004-S04,RB-004,4,hold_verify,Hold for stabilisation and verify load and temperature,Electrical Ops,5
+RB-004-S05,RB-004,5,rollback,Restore original configuration,Mechanical Ops,5
+RB-004-S06,RB-004,6,rollback,Re-verify tenant loads and close change,NOC,20
+RB-005-S01,RB-005,1,precheck,Confirm asset and peer status in DCIM,NOC,15
+RB-005-S02,RB-005,2,switching,Transfer load to peer path,Electrical Ops,20
+RB-005-S03,RB-005,3,hold_verify,Hold for stabilisation and verify load and temperature,Facility Mgmt,5
+RB-005-S04,RB-005,4,rollback,Restore original configuration,Mechanical Ops,5
+RB-005-S05,RB-005,5,rollback,Re-verify tenant loads and close change,NOC,10
+RB-006-S01,RB-006,1,precheck,Confirm asset and peer status in DCIM,Electrical Ops,5
+RB-006-S02,RB-006,2,precheck,Check open alerts on peer and upstream components,Electrical Ops,20
+RB-006-S03,RB-006,3,precheck,Notify affected tenants per contract clause,Facility Mgmt,15
+RB-006-S04,RB-006,4,switching,Transfer load to peer path,Facility Mgmt,10
+RB-006-S05,RB-006,5,switching,Isolate the affected component,Facility Mgmt,10
+RB-006-S06,RB-006,6,switching,Apply corrective action under supervision,Electrical Ops,5
+RB-006-S07,RB-006,7,hold_verify,Hold for stabilisation and verify load and temperature,Electrical Ops,5
+RB-006-S08,RB-006,8,rollback,Restore original configuration,NOC,5
+RB-006-S09,RB-006,9,rollback,Re-verify tenant loads and close change,Facility Mgmt,15
+RB-007-S01,RB-007,1,precheck,Confirm asset and peer status in DCIM,Facility Mgmt,5
+RB-007-S02,RB-007,2,precheck,Check open alerts on peer and upstream components,Mechanical Ops,15
+RB-007-S03,RB-007,3,precheck,Notify affected tenants per contract clause,NOC,20
+RB-007-S04,RB-007,4,switching,Transfer load to peer path,NOC,15
+RB-007-S05,RB-007,5,switching,Isolate the affected component,Facility Mgmt,20
+RB-007-S06,RB-007,6,hold_verify,Hold for stabilisation and verify load and temperature,NOC,10
+RB-007-S07,RB-007,7,rollback,Restore original configuration,Electrical Ops,10
+RB-007-S08,RB-007,8,rollback,Re-verify tenant loads and close change,Electrical Ops,20
+RB-008-S01,RB-008,1,precheck,Confirm asset and peer status in DCIM,Mechanical Ops,10
+RB-008-S02,RB-008,2,precheck,Check open alerts on peer and upstream components,NOC,15
+RB-008-S03,RB-008,3,precheck,Notify affected tenants per contract clause,Facility Mgmt,15
+RB-008-S04,RB-008,4,switching,Transfer load to peer path,Mechanical Ops,20
+RB-008-S05,RB-008,5,switching,Isolate the affected component,Electrical Ops,15
+RB-008-S06,RB-008,6,switching,Apply corrective action under supervision,Facility Mgmt,15
+RB-008-S07,RB-008,7,hold_verify,Hold for stabilisation and verify load and temperature,Electrical Ops,10
+RB-008-S08,RB-008,8,hold_verify,Verify redundancy restored on all affected racks,Facility Mgmt,10
+RB-008-S09,RB-008,9,rollback,Restore original configuration,Electrical Ops,15
+RB-009-S01,RB-009,1,precheck,Confirm asset and peer status in DCIM,NOC,15
+RB-009-S02,RB-009,2,precheck,Check open alerts on peer and upstream components,Electrical Ops,5
+RB-009-S03,RB-009,3,switching,Transfer load to peer path,Facility Mgmt,20
+RB-009-S04,RB-009,4,switching,Isolate the affected component,NOC,5
+RB-009-S05,RB-009,5,switching,Apply corrective action under supervision,Electrical Ops,15
+RB-009-S06,RB-009,6,hold_verify,Hold for stabilisation and verify load and temperature,Mechanical Ops,5
+RB-009-S07,RB-009,7,rollback,Restore original configuration,Facility Mgmt,20
+RB-009-S08,RB-009,8,rollback,Re-verify tenant loads and close change,Facility Mgmt,5
+RB-010-S01,RB-010,1,precheck,Confirm asset and peer status in DCIM,Mechanical Ops,15
+RB-010-S02,RB-010,2,precheck,Check open alerts on peer and upstream components,Mechanical Ops,5
+RB-010-S03,RB-010,3,precheck,Notify affected tenants per contract clause,Electrical Ops,5
+RB-010-S04,RB-010,4,switching,Transfer load to peer path,Mechanical Ops,20
+RB-010-S05,RB-010,5,hold_verify,Hold for stabilisation and verify load and temperature,Electrical Ops,15
+RB-010-S06,RB-010,6,rollback,Restore original configuration,Mechanical Ops,10
+RB-011-S01,RB-011,1,precheck,Confirm asset and peer status in DCIM,Mechanical Ops,15
+RB-011-S02,RB-011,2,switching,Transfer load to peer path,Electrical Ops,20
+RB-011-S03,RB-011,3,switching,Isolate the affected component,Mechanical Ops,5
+RB-011-S04,RB-011,4,hold_verify,Hold for stabilisation and verify load and temperature,NOC,15
+RB-011-S05,RB-011,5,hold_verify,Verify redundancy restored on all affected racks,NOC,10
+RB-011-S06,RB-011,6,rollback,Restore original configuration,Facility Mgmt,10
+RB-011-S07,RB-011,7,rollback,Re-verify tenant loads and close change,Mechanical Ops,5
+RB-012-S01,RB-012,1,precheck,Confirm asset and peer status in DCIM,Electrical Ops,15
+RB-012-S02,RB-012,2,switching,Transfer load to peer path,NOC,10
+RB-012-S03,RB-012,3,switching,Isolate the affected component,Facility Mgmt,10
+RB-012-S04,RB-012,4,switching,Apply corrective action under supervision,Facility Mgmt,10
+RB-012-S05,RB-012,5,hold_verify,Hold for stabilisation and verify load and temperature,NOC,20
+RB-012-S06,RB-012,6,hold_verify,Verify redundancy restored on all affected racks,Facility Mgmt,20
+RB-012-S07,RB-012,7,rollback,Restore original configuration,Facility Mgmt,20
+RB-012-S08,RB-012,8,rollback,Re-verify tenant loads and close change,Facility Mgmt,5
+RB-013-S01,RB-013,1,precheck,Confirm asset and peer status in DCIM,Facility Mgmt,10
+RB-013-S02,RB-013,2,precheck,Check open alerts on peer and upstream components,Mechanical Ops,10
+RB-013-S03,RB-013,3,switching,Transfer load to peer path,Facility Mgmt,20
+RB-013-S04,RB-013,4,switching,Isolate the affected component,Facility Mgmt,10
+RB-013-S05,RB-013,5,hold_verify,Hold for stabilisation and verify load and temperature,Electrical Ops,15
+RB-013-S06,RB-013,6,hold_verify,Verify redundancy restored on all affected racks,Mechanical Ops,10
+RB-013-S07,RB-013,7,rollback,Restore original configuration,Mechanical Ops,15
+RB-014-S01,RB-014,1,precheck,Confirm asset and peer status in DCIM,NOC,5
+RB-014-S02,RB-014,2,switching,Transfer load to peer path,NOC,5
+RB-014-S03,RB-014,3,hold_verify,Hold for stabilisation and verify load and temperature,Electrical Ops,15
+RB-014-S04,RB-014,4,hold_verify,Verify redundancy restored on all affected racks,Facility Mgmt,20
+RB-014-S05,RB-014,5,rollback,Restore original configuration,Electrical Ops,10
+RB-014-S06,RB-014,6,rollback,Re-verify tenant loads and close change,NOC,20
+RB-015-S01,RB-015,1,precheck,Confirm asset and peer status in DCIM,NOC,5
+RB-015-S02,RB-015,2,precheck,Check open alerts on peer and upstream components,Electrical Ops,10
+RB-015-S03,RB-015,3,precheck,Notify affected tenants per contract clause,Mechanical Ops,5
+RB-015-S04,RB-015,4,switching,Transfer load to peer path,Electrical Ops,10
+RB-015-S05,RB-015,5,switching,Isolate the affected component,Facility Mgmt,5
+RB-015-S06,RB-015,6,switching,Apply corrective action under supervision,Electrical Ops,15
+RB-015-S07,RB-015,7,hold_verify,Hold for stabilisation and verify load and temperature,Mechanical Ops,15
+RB-015-S08,RB-015,8,hold_verify,Verify redundancy restored on all affected racks,Facility Mgmt,10
+RB-015-S09,RB-015,9,rollback,Restore original configuration,Electrical Ops,10
+RB-016-S01,RB-016,1,precheck,Confirm asset and peer status in DCIM,NOC,20
+RB-016-S02,RB-016,2,precheck,Check open alerts on peer and upstream components,Mechanical Ops,20
+RB-016-S03,RB-016,3,precheck,Notify affected tenants per contract clause,Mechanical Ops,10
+RB-016-S04,RB-016,4,switching,Transfer load to peer path,Mechanical Ops,15
+RB-016-S05,RB-016,5,hold_verify,Hold for stabilisation and verify load and temperature,Mechanical Ops,15
+RB-016-S06,RB-016,6,hold_verify,Verify redundancy restored on all affected racks,Mechanical Ops,10
+RB-016-S07,RB-016,7,rollback,Restore original configuration,Facility Mgmt,10
+RB-017-S01,RB-017,1,precheck,Confirm asset and peer status in DCIM,Mechanical Ops,5
+RB-017-S02,RB-017,2,precheck,Check open alerts on peer and upstream components,Electrical Ops,5
+RB-017-S03,RB-017,3,precheck,Notify affected tenants per contract clause,Mechanical Ops,5
+RB-017-S04,RB-017,4,switching,Transfer load to peer path,Electrical Ops,20
+RB-017-S05,RB-017,5,switching,Isolate the affected component,Mechanical Ops,15
+RB-017-S06,RB-017,6,hold_verify,Hold for stabilisation and verify load and temperature,Facility Mgmt,20
+RB-017-S07,RB-017,7,hold_verify,Verify redundancy restored on all affected racks,Electrical Ops,10
+RB-017-S08,RB-017,8,rollback,Restore original configuration,NOC,15
+RB-018-S01,RB-018,1,precheck,Confirm asset and peer status in DCIM,Facility Mgmt,10
+RB-018-S02,RB-018,2,precheck,Check open alerts on peer and upstream components,Electrical Ops,20
+RB-018-S03,RB-018,3,switching,Transfer load to peer path,Mechanical Ops,20
+RB-018-S04,RB-018,4,switching,Isolate the affected component,Electrical Ops,5
+RB-018-S05,RB-018,5,hold_verify,Hold for stabilisation and verify load and temperature,Facility Mgmt,10
+RB-018-S06,RB-018,6,hold_verify,Verify redundancy restored on all affected racks,Facility Mgmt,10
+RB-018-S07,RB-018,7,rollback,Restore original configuration,Facility Mgmt,5
+RB-018-S08,RB-018,8,rollback,Re-verify tenant loads and close change,Mechanical Ops,20
+RB-019-S01,RB-019,1,precheck,Confirm asset and peer status in DCIM,Facility Mgmt,5
+RB-019-S02,RB-019,2,precheck,Check open alerts on peer and upstream components,Mechanical Ops,5
+RB-019-S03,RB-019,3,precheck,Notify affected tenants per contract clause,NOC,15
+RB-019-S04,RB-019,4,switching,Transfer load to peer path,Electrical Ops,15
+RB-019-S05,RB-019,5,switching,Isolate the affected component,NOC,5
+RB-019-S06,RB-019,6,hold_verify,Hold for stabilisation and verify load and temperature,NOC,5
+RB-019-S07,RB-019,7,rollback,Restore original configuration,Facility Mgmt,15
+RB-019-S08,RB-019,8,rollback,Re-verify tenant loads and close change,Electrical Ops,15
+RB-020-S01,RB-020,1,precheck,Confirm asset and peer status in DCIM,Electrical Ops,5
+RB-020-S02,RB-020,2,precheck,Check open alerts on peer and upstream components,NOC,20
+RB-020-S03,RB-020,3,switching,Transfer load to peer path,Electrical Ops,5
+RB-020-S04,RB-020,4,hold_verify,Hold for stabilisation and verify load and temperature,Mechanical Ops,20
+RB-020-S05,RB-020,5,hold_verify,Verify redundancy restored on all affected racks,Electrical Ops,15
+RB-020-S06,RB-020,6,rollback,Restore original configuration,NOC,15
+RB-020-S07,RB-020,7,rollback,Re-verify tenant loads and close change,NOC,5
+RB-021-S01,RB-021,1,precheck,Confirm asset and peer status in DCIM,Electrical Ops,20
+RB-021-S02,RB-021,2,precheck,Check open alerts on peer and upstream components,NOC,10
+RB-021-S03,RB-021,3,precheck,Notify affected tenants per contract clause,Electrical Ops,5
+RB-021-S04,RB-021,4,switching,Transfer load to peer path,Electrical Ops,15
+RB-021-S05,RB-021,5,hold_verify,Hold for stabilisation and verify load and temperature,Facility Mgmt,10
+RB-021-S06,RB-021,6,hold_verify,Verify redundancy restored on all affected racks,Mechanical Ops,5
+RB-021-S07,RB-021,7,rollback,Restore original configuration,Electrical Ops,15
+RB-021-S08,RB-021,8,rollback,Re-verify tenant loads and close change,Electrical Ops,20
+RB-022-S01,RB-022,1,precheck,Confirm asset and peer status in DCIM,Mechanical Ops,15
+RB-022-S02,RB-022,2,precheck,Check open alerts on peer and upstream components,Mechanical Ops,15
+RB-022-S03,RB-022,3,switching,Transfer load to peer path,Facility Mgmt,15
+RB-022-S04,RB-022,4,switching,Isolate the affected component,NOC,5
+RB-022-S05,RB-022,5,hold_verify,Hold for stabilisation and verify load and temperature,Mechanical Ops,20
+RB-022-S06,RB-022,6,rollback,Restore original configuration,NOC,5
+RB-022-S07,RB-022,7,rollback,Re-verify tenant loads and close change,Electrical Ops,15
+RB-023-S01,RB-023,1,precheck,Confirm asset and peer status in DCIM,Electrical Ops,5
+RB-023-S02,RB-023,2,precheck,Check open alerts on peer and upstream components,Mechanical Ops,10
+RB-023-S03,RB-023,3,switching,Transfer load to peer path,Electrical Ops,5
+RB-023-S04,RB-023,4,switching,Isolate the affected component,Facility Mgmt,5
+RB-023-S05,RB-023,5,hold_verify,Hold for stabilisation and verify load and temperature,Facility Mgmt,5
+RB-023-S06,RB-023,6,rollback,Restore original configuration,Facility Mgmt,5
+RB-024-S01,RB-024,1,precheck,Confirm asset and peer status in DCIM,NOC,15
+RB-024-S02,RB-024,2,precheck,Check open alerts on peer and upstream components,Facility Mgmt,20
+RB-024-S03,RB-024,3,switching,Transfer load to peer path,Mechanical Ops,10
+RB-024-S04,RB-024,4,hold_verify,Hold for stabilisation and verify load and temperature,Mechanical Ops,20
+RB-024-S05,RB-024,5,hold_verify,Verify redundancy restored on all affected racks,Mechanical Ops,10
+RB-024-S06,RB-024,6,rollback,Restore original configuration,Facility Mgmt,20
+RB-025-S01,RB-025,1,precheck,Confirm asset and peer status in DCIM,NOC,10
+RB-025-S02,RB-025,2,precheck,Check open alerts on peer and upstream components,Facility Mgmt,10
+RB-025-S03,RB-025,3,precheck,Notify affected tenants per contract clause,Electrical Ops,5
+RB-025-S04,RB-025,4,switching,Transfer load to peer path,Facility Mgmt,15
+RB-025-S05,RB-025,5,hold_verify,Hold for stabilisation and verify load and temperature,Mechanical Ops,20
+RB-025-S06,RB-025,6,rollback,Restore original configuration,NOC,20
+RB-026-S01,RB-026,1,precheck,Confirm asset and peer status in DCIM,Electrical Ops,15
+RB-026-S02,RB-026,2,precheck,Check open alerts on peer and upstream components,Mechanical Ops,5
+RB-026-S03,RB-026,3,precheck,Notify affected tenants per contract clause,Electrical Ops,15
+RB-026-S04,RB-026,4,switching,Transfer load to peer path,Mechanical Ops,10
+RB-026-S05,RB-026,5,switching,Isolate the affected component,NOC,5
+RB-026-S06,RB-026,6,hold_verify,Hold for stabilisation and verify load and temperature,NOC,10
+RB-026-S07,RB-026,7,hold_verify,Verify redundancy restored on all affected racks,Mechanical Ops,10
+RB-026-S08,RB-026,8,rollback,Restore original configuration,Facility Mgmt,20
+RB-027-S01,RB-027,1,precheck,Confirm asset and peer status in DCIM,Mechanical Ops,15
+RB-027-S02,RB-027,2,precheck,Check open alerts on peer and upstream components,Mechanical Ops,15
+RB-027-S03,RB-027,3,precheck,Notify affected tenants per contract clause,NOC,10
+RB-027-S04,RB-027,4,switching,Transfer load to peer path,Mechanical Ops,20
+RB-027-S05,RB-027,5,switching,Isolate the affected component,NOC,20
+RB-027-S06,RB-027,6,hold_verify,Hold for stabilisation and verify load and temperature,Electrical Ops,15
+RB-027-S07,RB-027,7,rollback,Restore original configuration,Mechanical Ops,5
+RB-027-S08,RB-027,8,rollback,Re-verify tenant loads and close change,NOC,10
+RB-028-S01,RB-028,1,precheck,Confirm asset and peer status in DCIM,NOC,20
+RB-028-S02,RB-028,2,precheck,Check open alerts on peer and upstream components,Electrical Ops,10
+RB-028-S03,RB-028,3,switching,Transfer load to peer path,Mechanical Ops,15
+RB-028-S04,RB-028,4,switching,Isolate the affected component,NOC,20
+RB-028-S05,RB-028,5,hold_verify,Hold for stabilisation and verify load and temperature,Facility Mgmt,5
+RB-028-S06,RB-028,6,rollback,Restore original configuration,Facility Mgmt,10
+RB-028-S07,RB-028,7,rollback,Re-verify tenant loads and close change,Facility Mgmt,15
+RB-029-S01,RB-029,1,precheck,Confirm asset and peer status in DCIM,Mechanical Ops,5
+RB-029-S02,RB-029,2,switching,Transfer load to peer path,NOC,5
+RB-029-S03,RB-029,3,hold_verify,Hold for stabilisation and verify load and temperature,Facility Mgmt,20
+RB-029-S04,RB-029,4,rollback,Restore original configuration,Electrical Ops,15
+RB-030-S01,RB-030,1,precheck,Confirm asset and peer status in DCIM,Mechanical Ops,20
+RB-030-S02,RB-030,2,precheck,Check open alerts on peer and upstream components,Electrical Ops,20
+RB-030-S03,RB-030,3,switching,Transfer load to peer path,Facility Mgmt,10
+RB-030-S04,RB-030,4,switching,Isolate the affected component,Electrical Ops,15
+RB-030-S05,RB-030,5,switching,Apply corrective action under supervision,NOC,15
+RB-030-S06,RB-030,6,hold_verify,Hold for stabilisation and verify load and temperature,Electrical Ops,5
+RB-030-S07,RB-030,7,rollback,Restore original configuration,Facility Mgmt,15
+RB-031-S01,RB-031,1,precheck,Confirm asset and peer status in DCIM,Facility Mgmt,15
+RB-031-S02,RB-031,2,precheck,Check open alerts on peer and upstream components,Facility Mgmt,20
+RB-031-S03,RB-031,3,precheck,Notify affected tenants per contract clause,Facility Mgmt,5
+RB-031-S04,RB-031,4,switching,Transfer load to peer path,Facility Mgmt,20
+RB-031-S05,RB-031,5,switching,Isolate the affected component,Electrical Ops,10
+RB-031-S06,RB-031,6,hold_verify,Hold for stabilisation and verify load and temperature,Mechanical Ops,5
+RB-031-S07,RB-031,7,hold_verify,Verify redundancy restored on all affected racks,Electrical Ops,15
+RB-031-S08,RB-031,8,rollback,Restore original configuration,Facility Mgmt,15
+RB-031-S09,RB-031,9,rollback,Re-verify tenant loads and close change,Facility Mgmt,20
+RB-032-S01,RB-032,1,precheck,Confirm asset and peer status in DCIM,Facility Mgmt,10
+RB-032-S02,RB-032,2,switching,Transfer load to peer path,Facility Mgmt,15
+RB-032-S03,RB-032,3,switching,Isolate the affected component,Facility Mgmt,15
+RB-032-S04,RB-032,4,switching,Apply corrective action under supervision,Mechanical Ops,5
+RB-032-S05,RB-032,5,hold_verify,Hold for stabilisation and verify load and temperature,NOC,20
+RB-032-S06,RB-032,6,hold_verify,Verify redundancy restored on all affected racks,Mechanical Ops,20
+RB-032-S07,RB-032,7,rollback,Restore original configuration,Facility Mgmt,15
+RB-032-S08,RB-032,8,rollback,Re-verify tenant loads and close change,Facility Mgmt,10
+RB-033-S01,RB-033,1,precheck,Confirm asset and peer status in DCIM,Electrical Ops,20
+RB-033-S02,RB-033,2,precheck,Check open alerts on peer and upstream components,Electrical Ops,20
+RB-033-S03,RB-033,3,precheck,Notify affected tenants per contract clause,Electrical Ops,5
+RB-033-S04,RB-033,4,switching,Transfer load to peer path,Electrical Ops,10
+RB-033-S05,RB-033,5,switching,Isolate the affected component,Electrical Ops,15
+RB-033-S06,RB-033,6,hold_verify,Hold for stabilisation and verify load and temperature,Electrical Ops,20
+RB-033-S07,RB-033,7,hold_verify,Verify redundancy restored on all affected racks,Electrical Ops,10
+RB-033-S08,RB-033,8,rollback,Restore original configuration,Electrical Ops,15
+RB-033-S09,RB-033,9,rollback,Re-verify tenant loads and close change,NOC,10
+RB-034-S01,RB-034,1,precheck,Confirm asset and peer status in DCIM,NOC,10
+RB-034-S02,RB-034,2,switching,Transfer load to peer path,NOC,15
+RB-034-S03,RB-034,3,switching,Isolate the affected component,NOC,20
+RB-034-S04,RB-034,4,switching,Apply corrective action under supervision,Facility Mgmt,15
+RB-034-S05,RB-034,5,hold_verify,Hold for stabilisation and verify load and temperature,NOC,20
+RB-034-S06,RB-034,6,rollback,Restore original configuration,Electrical Ops,5
+RB-035-S01,RB-035,1,precheck,Confirm asset and peer status in DCIM,Facility Mgmt,5
+RB-035-S02,RB-035,2,precheck,Check open alerts on peer and upstream components,Facility Mgmt,5
+RB-035-S03,RB-035,3,switching,Transfer load to peer path,NOC,15
+RB-035-S04,RB-035,4,switching,Isolate the affected component,Electrical Ops,20
+RB-035-S05,RB-035,5,switching,Apply corrective action under supervision,Mechanical Ops,5
+RB-035-S06,RB-035,6,hold_verify,Hold for stabilisation and verify load and temperature,Electrical Ops,5
+RB-035-S07,RB-035,7,rollback,Restore original configuration,NOC,10
+RB-036-S01,RB-036,1,precheck,Confirm asset and peer status in DCIM,Mechanical Ops,10
+RB-036-S02,RB-036,2,precheck,Check open alerts on peer and upstream components,Mechanical Ops,20
+RB-036-S03,RB-036,3,switching,Transfer load to peer path,Electrical Ops,5
+RB-036-S04,RB-036,4,switching,Isolate the affected component,Mechanical Ops,5
+RB-036-S05,RB-036,5,switching,Apply corrective action under supervision,NOC,10
+RB-036-S06,RB-036,6,hold_verify,Hold for stabilisation and verify load and temperature,Mechanical Ops,10
+RB-036-S07,RB-036,7,hold_verify,Verify redundancy restored on all affected racks,Electrical Ops,15
+RB-036-S08,RB-036,8,rollback,Restore original configuration,NOC,5
+RB-036-S09,RB-036,9,rollback,Re-verify tenant loads and close change,Electrical Ops,15
+RB-037-S01,RB-037,1,precheck,Confirm asset and peer status in DCIM,Electrical Ops,20
+RB-037-S02,RB-037,2,switching,Transfer load to peer path,Electrical Ops,20
+RB-037-S03,RB-037,3,switching,Isolate the affected component,Facility Mgmt,15
+RB-037-S04,RB-037,4,switching,Apply corrective action under supervision,NOC,10
+RB-037-S05,RB-037,5,hold_verify,Hold for stabilisation and verify load and temperature,NOC,20
+RB-037-S06,RB-037,6,hold_verify,Verify redundancy restored on all affected racks,Mechanical Ops,10
+RB-037-S07,RB-037,7,rollback,Restore original configuration,NOC,20
+RB-038-S01,RB-038,1,precheck,Confirm asset and peer status in DCIM,Mechanical Ops,20
+RB-038-S02,RB-038,2,switching,Transfer load to peer path,Electrical Ops,10
+RB-038-S03,RB-038,3,switching,Isolate the affected component,Electrical Ops,5
+RB-038-S04,RB-038,4,switching,Apply corrective action under supervision,Facility Mgmt,5
+RB-038-S05,RB-038,5,hold_verify,Hold for stabilisation and verify load and temperature,Mechanical Ops,15
+RB-038-S06,RB-038,6,rollback,Restore original configuration,Electrical Ops,10
+RB-038-S07,RB-038,7,rollback,Re-verify tenant loads and close change,Facility Mgmt,5
+RB-039-S01,RB-039,1,precheck,Confirm asset and peer status in DCIM,Facility Mgmt,15
+RB-039-S02,RB-039,2,precheck,Check open alerts on peer and upstream components,Facility Mgmt,10
+RB-039-S03,RB-039,3,precheck,Notify affected tenants per contract clause,Electrical Ops,20
+RB-039-S04,RB-039,4,switching,Transfer load to peer path,Mechanical Ops,20
+RB-039-S05,RB-039,5,switching,Isolate the affected component,Facility Mgmt,20
+RB-039-S06,RB-039,6,hold_verify,Hold for stabilisation and verify load and temperature,Electrical Ops,10
+RB-039-S07,RB-039,7,hold_verify,Verify redundancy restored on all affected racks,Mechanical Ops,5
+RB-039-S08,RB-039,8,rollback,Restore original configuration,NOC,15
+RB-040-S01,RB-040,1,precheck,Confirm asset and peer status in DCIM,Electrical Ops,15
+RB-040-S02,RB-040,2,precheck,Check open alerts on peer and upstream components,Mechanical Ops,15
+RB-040-S03,RB-040,3,precheck,Notify affected tenants per contract clause,Mechanical Ops,10
+RB-040-S04,RB-040,4,switching,Transfer load to peer path,NOC,10
+RB-040-S05,RB-040,5,switching,Isolate the affected component,NOC,15
+RB-040-S06,RB-040,6,switching,Apply corrective action under supervision,Electrical Ops,10
+RB-040-S07,RB-040,7,hold_verify,Hold for stabilisation and verify load and temperature,Facility Mgmt,10
+RB-040-S08,RB-040,8,hold_verify,Verify redundancy restored on all affected racks,Facility Mgmt,20
+RB-040-S09,RB-040,9,rollback,Restore original configuration,Electrical Ops,5
+RB-040-S10,RB-040,10,rollback,Re-verify tenant loads and close change,Mechanical Ops,10
+RB-041-S01,RB-041,1,precheck,Confirm asset and peer status in DCIM,Facility Mgmt,10
+RB-041-S02,RB-041,2,precheck,Check open alerts on peer and upstream components,Facility Mgmt,15
+RB-041-S03,RB-041,3,switching,Transfer load to peer path,Electrical Ops,5
+RB-041-S04,RB-041,4,hold_verify,Hold for stabilisation and verify load and temperature,Facility Mgmt,15
+RB-041-S05,RB-041,5,rollback,Restore original configuration,Electrical Ops,10
+RB-041-S06,RB-041,6,rollback,Re-verify tenant loads and close change,Electrical Ops,5

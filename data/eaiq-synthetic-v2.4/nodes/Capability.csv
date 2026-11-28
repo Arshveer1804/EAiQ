@@ -1,0 +1,57 @@
+id,enterprise_id,name,level,parent_id
+CAP-BANK-1,ENT-BANK,Retail Banking,1,
+CAP-BANK-11,ENT-BANK,Customer Onboarding,2,CAP-BANK-1
+CAP-BANK-12,ENT-BANK,Accounts and Deposits,2,CAP-BANK-1
+CAP-BANK-13,ENT-BANK,Lending,2,CAP-BANK-1
+CAP-BANK-2,ENT-BANK,Payments,1,
+CAP-BANK-21,ENT-BANK,Domestic Payments,2,CAP-BANK-2
+CAP-BANK-22,ENT-BANK,Cross-border Payments,2,CAP-BANK-2
+CAP-BANK-23,ENT-BANK,Card Processing,2,CAP-BANK-2
+CAP-BANK-3,ENT-BANK,Risk and Compliance,1,
+CAP-BANK-31,ENT-BANK,Regulatory Reporting,2,CAP-BANK-3
+CAP-BANK-32,ENT-BANK,Fraud Detection,2,CAP-BANK-3
+CAP-BANK-33,ENT-BANK,AML Screening,2,CAP-BANK-3
+CAP-BANK-4,ENT-BANK,Treasury and Markets,1,
+CAP-BANK-41,ENT-BANK,Treasury,2,CAP-BANK-4
+CAP-BANK-42,ENT-BANK,Trade Finance,2,CAP-BANK-4
+CAP-BANK-5,ENT-BANK,Corporate Functions,1,
+CAP-BANK-51,ENT-BANK,Finance and GL,2,CAP-BANK-5
+CAP-BANK-52,ENT-BANK,HR and Payroll,2,CAP-BANK-5
+CAP-BANK-53,ENT-BANK,Platform and Integration,2,CAP-BANK-5
+CAP-GCC-1,ENT-GCC,Finance Shared Services,1,
+CAP-GCC-11,ENT-GCC,General Ledger,2,CAP-GCC-1
+CAP-GCC-12,ENT-GCC,Accounts Payable,2,CAP-GCC-1
+CAP-GCC-13,ENT-GCC,Accounts Receivable,2,CAP-GCC-1
+CAP-GCC-14,ENT-GCC,Treasury Operations,2,CAP-GCC-1
+CAP-GCC-2,ENT-GCC,HR Shared Services,1,
+CAP-GCC-21,ENT-GCC,Payroll,2,CAP-GCC-2
+CAP-GCC-22,ENT-GCC,Talent Operations,2,CAP-GCC-2
+CAP-GCC-3,ENT-GCC,Engineering Services,1,
+CAP-GCC-31,ENT-GCC,Product Engineering,2,CAP-GCC-3
+CAP-GCC-32,ENT-GCC,QA and Test Factory,2,CAP-GCC-3
+CAP-GCC-33,ENT-GCC,DevOps Platform,2,CAP-GCC-3
+CAP-GCC-4,ENT-GCC,Analytics and AI CoE,1,
+CAP-GCC-41,ENT-GCC,Data Platform,2,CAP-GCC-4
+CAP-GCC-42,ENT-GCC,ML Workbench,2,CAP-GCC-4
+CAP-GCC-5,ENT-GCC,Security and Compliance,1,
+CAP-GCC-51,ENT-GCC,Identity and Access,2,CAP-GCC-5
+CAP-GCC-52,ENT-GCC,Security Operations,2,CAP-GCC-5
+CAP-GCC-53,ENT-GCC,Compliance Reporting,2,CAP-GCC-5
+CAP-ZEN-1,ENT-ZEN,Catalogue,1,
+CAP-ZEN-11,ENT-ZEN,Product Catalogue,2,CAP-ZEN-1
+CAP-ZEN-12,ENT-ZEN,Pricing,2,CAP-ZEN-1
+CAP-ZEN-2,ENT-ZEN,Order Management,1,
+CAP-ZEN-21,ENT-ZEN,Cart and Checkout,2,CAP-ZEN-2
+CAP-ZEN-22,ENT-ZEN,Fulfilment,2,CAP-ZEN-2
+CAP-ZEN-3,ENT-ZEN,Payments,1,
+CAP-ZEN-31,ENT-ZEN,Payment Orchestration,2,CAP-ZEN-3
+CAP-ZEN-4,ENT-ZEN,Logistics,1,
+CAP-ZEN-41,ENT-ZEN,Last Mile,2,CAP-ZEN-4
+CAP-ZEN-42,ENT-ZEN,Warehouse,2,CAP-ZEN-4
+CAP-ZEN-5,ENT-ZEN,Customer Experience,1,
+CAP-ZEN-51,ENT-ZEN,Search,2,CAP-ZEN-5
+CAP-ZEN-52,ENT-ZEN,Recommendations,2,CAP-ZEN-5
+CAP-ZEN-53,ENT-ZEN,Support,2,CAP-ZEN-5
+CAP-ZEN-6,ENT-ZEN,Data and ML,1,
+CAP-ZEN-61,ENT-ZEN,Data Lake,2,CAP-ZEN-6
+CAP-ZEN-62,ENT-ZEN,ML Platform,2,CAP-ZEN-6

@@ -1,0 +1,16 @@
+id,make,model,asset_type,design_life_years,replacement_cost_inr,lead_time_days
+MODEL-ATS,Arcflux,ATS-6000,ats,25,4200000,120
+MODEL-GEN,Kelvara,G2000-D,generator,25,38000000,180
+MODEL-TX,Arcflux,TX-3000,transformer,30,9500000,150
+MODEL-UPS,Voltaris,UPS-650,ups,15,6800000,90
+MODEL-BATT,Voltaris,VB-325 VRLA,battery_string,5,1900000,45
+MODEL-PDU,Arcflux,PDU-320,pdu,20,1200000,60
+MODEL-RPP,Arcflux,RPP-200,rpp,20,650000,45
+MODEL-MSB,Arcflux,MSB-2500,msb,25,3100000,90
+MODEL-CHILLER,Thermonix,CH-1200,chiller,20,21000000,150
+MODEL-TOWER,Thermonix,CT-1500,cooling_tower,20,7800000,120
+MODEL-PUMP,Thermonix,P-90,pump,15,900000,30
+MODEL-CRAH,Thermonix,CR-250,crah,12,2100000,60
+MODEL-FEED,Utility,HT feed,feed,40,0,0
+MODEL-TIE,Arcflux,TIE-6000,tie,20,2600000,90
+MODEL-LOOP,Thermonix,CHW loop,chw_loop,30,0,0

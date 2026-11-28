@@ -1,0 +1,38 @@
+{
+ "counts": {
+  "asset_state_hourly": 1166526,
+  "rack_power_hourly": 2102220,
+  "server_metrics_hourly": 1904364,
+  "weather_hourly": 8244,
+  "alert_events": 80902,
+  "work_orders": 4948,
+  "access_log": 232962,
+  "tenant_tickets": 38024,
+  "colo_billing_monthly": 28198,
+  "cloud_billing_daily": 406245,
+  "pipeline_runs_extra": 360000,
+  "service_calls_daily": 189435,
+  "itsm_tickets": 37632
+ },
+ "total": 6559700,
+ "outage_windows_applied": [
+  [
+   "INC-D-MUM1-3",
+   "MUM1-TX-H2-A",
+   "2026-10-18 04:00:00+00:00",
+   "2026-10-18 04:00:00+00:00"
+  ],
+  [
+   "INC-D-MUM1-4",
+   "MUM1-PDU-H1-B4",
+   "2026-10-10 20:00:00+00:00",
+   "2026-10-10 20:00:00+00:00"
+  ],
+  [
+   "INC-D-PUN1-3",
+   "PUN1-RPP-H2-R05-A",
+   "2026-10-14 20:00:00+00:00",
+   "2026-10-14 20:00:00+00:00"
+  ]
+ ]
+}

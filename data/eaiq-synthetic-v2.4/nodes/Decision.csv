@@ -1,0 +1,32 @@
+id,enterprise_id,app_id,forum,decided_on,decision,rationale,approver,evidence_ref,status
+DEC-001,ENT-BANK,APP-BANK-016,ARB,2025-02-09,retire,functionality moved to modern platform,ARB chair,EVD-001,not_executed
+DEC-002,ENT-BANK,APP-BANK-017,ARB,2025-04-05,retire,functionality moved to modern platform,ARB chair,EVD-002,not_executed
+DEC-003,ENT-BANK,APP-BANK-018,ARB,2025-01-24,retire,functionality moved to modern platform,ARB chair,EVD-003,not_executed
+DEC-004,ENT-BANK,APP-BANK-019,ARB,2025-04-21,retire,functionality moved to modern platform,ARB chair,EVD-004,not_executed
+DEC-005,ENT-GCC,APP-GCC-018,ARB,2025-02-19,retire,functionality moved to modern platform,ARB chair,EVD-005,not_executed
+DEC-006,ENT-GCC,APP-GCC-019,ARB,2025-04-06,retire,functionality moved to modern platform,ARB chair,EVD-006,not_executed
+DEC-007,ENT-ZEN,APP-ZEN-012,ARB,2025-04-03,retire,functionality moved to modern platform,ARB chair,EVD-007,not_executed
+DEC-008,ENT-BANK,APP-BANK-038,ARB,2025-06-23,rehost,portfolio review,ARB chair,EVD-008,executed
+DEC-009,ENT-BANK,APP-BANK-026,ARB,2025-10-07,replace,portfolio review,ARB chair,EVD-009,executed
+DEC-010,ENT-BANK,APP-BANK-007,ARB,2025-10-10,retain,portfolio review,ARB chair,EVD-010,executed
+DEC-011,ENT-BANK,APP-BANK-001,ARB,2025-08-24,replatform,portfolio review,ARB chair,EVD-011,in_progress
+DEC-012,ENT-BANK,APP-BANK-059,ARB,2025-06-12,refactor,portfolio review,ARB chair,EVD-012,executed
+DEC-013,ENT-BANK,APP-BANK-011,ARB,2025-05-13,refactor,portfolio review,ARB chair,EVD-013,executed
+DEC-014,ENT-BANK,APP-BANK-023,ARB,2025-07-03,rehost,portfolio review,ARB chair,EVD-014,executed
+DEC-015,ENT-BANK,APP-BANK-056,ARB,2025-09-22,replatform,portfolio review,ARB chair,EVD-015,in_progress
+DEC-016,ENT-GCC,APP-GCC-043,ARB,2025-05-26,retain,portfolio review,ARB chair,EVD-016,executed
+DEC-017,ENT-GCC,APP-GCC-006,ARB,2025-12-01,replatform,portfolio review,ARB chair,EVD-017,in_progress
+DEC-018,ENT-GCC,APP-GCC-033,ARB,2025-03-16,refactor,portfolio review,ARB chair,EVD-018,in_progress
+DEC-019,ENT-GCC,APP-GCC-044,ARB,2025-11-22,rehost,portfolio review,ARB chair,EVD-019,executed
+DEC-020,ENT-GCC,APP-GCC-003,ARB,2025-11-09,replace,portfolio review,ARB chair,EVD-020,executed
+DEC-021,ENT-GCC,APP-GCC-020,ARB,2025-11-28,replace,portfolio review,ARB chair,EVD-021,executed
+DEC-022,ENT-GCC,APP-GCC-029,ARB,2025-02-16,rehost,portfolio review,ARB chair,EVD-022,executed
+DEC-023,ENT-GCC,APP-GCC-004,ARB,2025-07-06,rehost,portfolio review,ARB chair,EVD-023,in_progress
+DEC-024,ENT-ZEN,APP-ZEN-042,ARB,2025-10-08,rehost,portfolio review,ARB chair,EVD-024,in_progress
+DEC-025,ENT-ZEN,APP-ZEN-021,ARB,2025-11-12,replatform,portfolio review,ARB chair,EVD-025,executed
+DEC-026,ENT-ZEN,APP-ZEN-052,ARB,2025-08-11,rehost,portfolio review,ARB chair,EVD-026,in_progress
+DEC-027,ENT-ZEN,APP-ZEN-019,ARB,2025-12-22,replatform,portfolio review,ARB chair,EVD-027,executed
+DEC-028,ENT-ZEN,APP-ZEN-018,ARB,2025-10-26,rehost,portfolio review,ARB chair,EVD-028,executed
+DEC-029,ENT-ZEN,APP-ZEN-017,ARB,2025-06-13,retain,portfolio review,ARB chair,EVD-029,executed
+DEC-030,ENT-ZEN,APP-ZEN-002,ARB,2025-10-04,rehost,portfolio review,ARB chair,EVD-030,executed
+DEC-031,ENT-ZEN,APP-ZEN-007,ARB,2025-03-27,refactor,portfolio review,ARB chair,EVD-031,executed

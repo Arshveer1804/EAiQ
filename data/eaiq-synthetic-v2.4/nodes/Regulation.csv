@@ -1,0 +1,7 @@
+id,name,requires_india_residency,note
+REG-RBI-DL,RBI payment-data localisation directive (2018),True,label only; confirm exact wording with compliance
+REG-RBI-OUT,RBI master direction on IT outsourcing (2023),False,label only; confirm exact wording with compliance
+REG-DPDP,Digital Personal Data Protection Act 2023,False,label only; confirm exact wording with compliance
+REG-CERTIN,CERT-In directions on incident reporting and log retention (2022),False,label only; confirm exact wording with compliance
+REG-CLIENT-IN,Client contract: process in India only,True,label only; confirm exact wording with compliance
+REG-PARENT,Parent group data-handling policy,False,label only; confirm exact wording with compliance

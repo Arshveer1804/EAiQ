@@ -1,0 +1,4 @@
+id,name,kind,hq_country,story
+ENT-BANK,Bharat Mercantile Bank,regulated large enterprise,India,"Regulated bank: primary systems in a colo, own DR centre, strict data localisation, heavy legacy"
+ENT-GCC,Halden Global Services India,global capability centre,India (parent in EU),GCC: own on-prem Pune DC because of parent data policy and client contracts; some parent-cloud workloads
+ENT-ZEN,Zenith Commerce,digital-native enterprise,India,"Digital commerce: mostly cloud, a few GPU and edge racks in colos, FinOps and pipeline sprawl"

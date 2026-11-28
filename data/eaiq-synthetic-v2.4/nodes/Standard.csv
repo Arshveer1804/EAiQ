@@ -1,0 +1,10 @@
+id,enterprise_id,name,framework,mandates_product
+STD-BANK-db,ENT-BANK,PostgreSQL or Oracle only for core data,Internal / TOGAF Technology Reference Model,oracle-database
+STD-BANK-os,ENT-BANK,Vendor-supported OS only,Internal / TOGAF Technology Reference Model,rhel
+STD-BANK-java,ENT-BANK,Java LTS only,Internal / TOGAF Technology Reference Model,eclipse-temurin
+STD-GCC-db,ENT-GCC,PostgreSQL as default RDBMS,Internal / TOGAF Technology Reference Model,postgresql
+STD-GCC-java,ENT-GCC,Java LTS only,Internal / TOGAF Technology Reference Model,eclipse-temurin
+STD-GCC-node,ENT-GCC,Node.js active LTS,Internal / TOGAF Technology Reference Model,nodejs
+STD-ZEN-db,ENT-ZEN,PostgreSQL as default RDBMS,Internal / TOGAF Technology Reference Model,postgresql
+STD-ZEN-node,ENT-ZEN,Node.js active LTS,Internal / TOGAF Technology Reference Model,nodejs
+STD-ZEN-k8s,ENT-ZEN,Supported Kubernetes only,Internal / TOGAF Technology Reference Model,kubernetes

@@ -1,0 +1,24 @@
+id,site_id,target_id,target_type,severity,message,alert_class,raised_at,status
+AL-001,MUM1,MUM1-PDU-H1-B2,Asset,critical,Input breaker tripped,outage,2026-11-27T07:42:00Z,open
+AL-002,MUM1,MUM1-RPP-H1-R03-B,Asset,major,Loss of input,outage,2026-11-27T07:43:00Z,open
+AL-003,MUM1,MUM1-RPP-H1-R04-B,Asset,major,Loss of input,outage,2026-11-27T07:44:00Z,open
+AL-004,MUM1,MUM1-RACK-H1-R03-04,Rack,major,B feed lost on rack PDU,redundancy,2026-11-27T07:45:00Z,open
+AL-005,MUM1,MUM1-RACK-H1-R03-05,Rack,major,B feed lost on rack PDU,redundancy,2026-11-27T07:46:00Z,open
+AL-006,MUM1,MUM1-RACK-H1-R03-06,Rack,major,B feed lost on rack PDU,redundancy,2026-11-27T07:47:00Z,open
+AL-007,MUM1,MUM1-RACK-H1-R04-04,Rack,major,B feed lost on rack PDU,redundancy,2026-11-27T07:48:00Z,open
+AL-008,MUM1,MUM1-RACK-H1-R04-05,Rack,major,B feed lost on rack PDU,redundancy,2026-11-27T07:49:00Z,open
+AL-009,MUM1,MUM1-RACK-H1-R04-06,Rack,major,B feed lost on rack PDU,redundancy,2026-11-27T07:41:00Z,open
+AL-010,MUM1,MUM1-UPS-H1-B2,Asset,warning,Output load imbalance,warning,2026-11-27T07:42:00Z,open
+AL-011,MUM1,MUM1-CRAH-H1-03,Asset,warning,Filter differential pressure high,warning,2026-11-27T07:43:00Z,open
+AL-012,MUM1,MUM1-CH-4,Asset,warning,Vibration above threshold,warning,2026-11-27T07:44:00Z,open
+AL-013,CHN1,CHN1-CHWP-H1-2,Asset,critical,Pump tripped on overload,outage,2026-11-27T07:45:00Z,open
+AL-014,CHN1,CHN1-CRAH-H1-01,Asset,major,Supply temperature high,thermal,2026-11-27T07:46:00Z,open
+AL-015,CHN1,CHN1-CRAH-H1-02,Asset,major,Supply temperature high,thermal,2026-11-27T07:47:00Z,open
+AL-016,CHN1,CHN1-CRAH-H1-03,Asset,major,Supply temperature high,thermal,2026-11-27T07:48:00Z,open
+AL-017,CHN1,CHN1-RACK-H1-R01-01,Rack,major,Inlet temperature high,thermal,2026-11-27T07:49:00Z,open
+AL-018,CHN1,CHN1-RACK-H1-R01-08,Rack,major,Inlet temperature high,thermal,2026-11-27T07:41:00Z,open
+AL-019,CHN1,CHN1-RACK-H1-R01-15,Rack,major,Inlet temperature high,thermal,2026-11-27T07:42:00Z,open
+AL-020,CHN1,CHN1-RACK-H1-R02-02,Rack,major,Inlet temperature high,thermal,2026-11-27T07:43:00Z,open
+AL-021,CHN1,CHN1-RACK-H1-R02-09,Rack,major,Inlet temperature high,thermal,2026-11-27T07:44:00Z,open
+AL-022,CHN1,CHN1-UPS-H2-A1,Asset,warning,Output load imbalance,warning,2026-11-27T07:45:00Z,open
+AL-023,PUN1,PUN1-GEN-2,Asset,warning,Fuel below 36 h autonomy,warning,2026-11-27T07:46:00Z,open

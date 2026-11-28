@@ -1,0 +1,372 @@
+id,enterprise_id,app_id,account_id,provider,region,service_category,service_name,kind,environment,tag_application,tag_owner,avg_cpu_pct,monthly_base_inr
+RES-0001,ENT-BANK,APP-BANK-004,ACCT-BANK-3,gcp,asia-southeast1,Storage,Cloud Storage,obj,prod,UPIGateway,,38.7,2928
+RES-0002,ENT-BANK,APP-BANK-004,ACCT-BANK-3,gcp,asia-southeast1,Storage,Cloud Storage,obj,prod,UPIGateway,Asha Menon,23.7,5252
+RES-0003,ENT-BANK,APP-BANK-006,ACCT-BANK-1,gcp,asia-south1,Compute,Cloud Functions,fn,prod,Onboard360,Neha Iyer,25.2,2821
+RES-0004,ENT-BANK,APP-BANK-006,ACCT-BANK-1,gcp,asia-south1,Networking,Cloud Load Balancing,lb,dev,Onboard360,Neha Iyer,28.2,19619
+RES-0005,ENT-BANK,APP-BANK-007,ACCT-BANK-2,gcp,asia-south2,Integration,Pub/Sub,queue,prod,KYCHub,Rohit Kulkarni,71.0,1966
+RES-0006,ENT-BANK,APP-BANK-007,ACCT-BANK-2,gcp,asia-south2,Compute,Compute Engine,vm,uat,KYCHub,Rohit Kulkarni,33.7,53621
+RES-0007,ENT-BANK,APP-BANK-007,ACCT-BANK-2,gcp,asia-south2,Integration,Pub/Sub,queue,prod,KYCHub,Rohit Kulkarni,56.5,961
+RES-0008,ENT-BANK,APP-BANK-007,ACCT-BANK-2,gcp,asia-south2,Databases,Cloud SQL,db,prod,KYCHub,Rohit Kulkarni,34.6,71448
+RES-0009,ENT-BANK,APP-BANK-007,ACCT-BANK-2,gcp,asia-south2,Compute,Compute Engine,vm,prod,KYCHub,Rohit Kulkarni,60.0,58333
+RES-0010,ENT-BANK,APP-BANK-007,ACCT-BANK-2,gcp,asia-south2,Storage,Cloud Storage,obj,prod,KYCHub,Rohit Kulkarni,60.7,9292
+RES-0011,ENT-BANK,APP-BANK-009,ACCT-BANK-1,gcp,asia-south1,Databases,Cloud SQL,db,prod,CreditScoreX,Rohit Kulkarni,23.9,107499
+RES-0012,ENT-BANK,APP-BANK-009,ACCT-BANK-1,gcp,asia-south1,Compute,Compute Engine,vm,uat,CreditScoreX,Rohit Kulkarni,41.4,72460
+RES-0013,ENT-BANK,APP-BANK-009,ACCT-BANK-1,gcp,asia-south1,Databases,Cloud SQL,db,prod,CreditScoreX,Rohit Kulkarni,40.3,61239
+RES-0014,ENT-BANK,APP-BANK-013,ACCT-BANK-1,gcp,asia-south1,Databases,Cloud SQL,db,uat,FraudSentinel,Vikram Shah,70.0,65984
+RES-0015,ENT-BANK,APP-BANK-013,ACCT-BANK-1,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,,,49.0,17445
+RES-0016,ENT-BANK,APP-BANK-013,ACCT-BANK-1,gcp,asia-south1,Networking,Cloud Load Balancing,lb,uat,FraudSentinel,Vikram Shah,36.2,12710
+RES-0017,ENT-BANK,APP-BANK-013,ACCT-BANK-1,gcp,asia-south1,Compute,Cloud Functions,fn,dev,FraudSentinel,Vikram Shah,53.3,3430
+RES-0018,ENT-BANK,APP-BANK-026,ACCT-BANK-2,gcp,asia-south2,Storage,Cloud Storage,obj,prod,IonGate,Vikram Shah,52.8,10760
+RES-0019,ENT-BANK,APP-BANK-026,ACCT-BANK-2,gcp,asia-south2,Integration,Pub/Sub,queue,prod,IonGate,Vikram Shah,54.9,1764
+RES-0020,ENT-BANK,APP-BANK-026,ACCT-BANK-2,gcp,asia-south2,Compute,Compute Engine,vm,prod,IonGate,Vikram Shah,23.9,56671
+RES-0021,ENT-BANK,APP-BANK-026,ACCT-BANK-2,gcp,asia-south2,Databases,Cloud SQL,db,dev,IonGate,Vikram Shah,2.4,50759
+RES-0022,ENT-BANK,APP-BANK-026,ACCT-BANK-2,gcp,asia-south2,Compute,Compute Engine,vm,uat,IonGate,Vikram Shah,1.2,32000
+RES-0023,ENT-BANK,APP-BANK-028,ACCT-BANK-1,gcp,asia-south1,Integration,Pub/Sub,queue,prod,UmbraEngine,Vikram Shah,22.6,667
+RES-0024,ENT-BANK,APP-BANK-028,ACCT-BANK-1,gcp,asia-south1,Compute,Cloud Functions,fn,uat,UmbraEngine,Vikram Shah,41.2,4069
+RES-0025,ENT-BANK,APP-BANK-028,ACCT-BANK-1,gcp,asia-south1,Databases,Cloud SQL,db,uat,UmbraEngine,Vikram Shah,32.4,138066
+RES-0026,ENT-BANK,APP-BANK-028,ACCT-BANK-1,gcp,asia-south1,Storage,Cloud Storage,obj,prod,UmbraEngine,Vikram Shah,40.8,9024
+RES-0027,ENT-BANK,APP-BANK-028,ACCT-BANK-1,gcp,asia-south1,Storage,Cloud Storage,obj,prod,UmbraEngine,Vikram Shah,60.4,7177
+RES-0028,ENT-BANK,APP-BANK-033,ACCT-BANK-2,gcp,asia-south2,Integration,Pub/Sub,queue,prod,SummitStudio,Karan Malhotra,39.5,1173
+RES-0029,ENT-BANK,APP-BANK-033,ACCT-BANK-2,gcp,asia-south2,Storage,Cloud Storage,obj,uat,SummitStudio,Karan Malhotra,50.6,9533
+RES-0030,ENT-BANK,APP-BANK-033,ACCT-BANK-2,gcp,asia-south2,Storage,Cloud Storage,obj,dev,SummitStudio,Karan Malhotra,68.0,7535
+RES-0031,ENT-BANK,APP-BANK-033,ACCT-BANK-2,gcp,asia-south2,Databases,Cloud SQL,db,dev,SummitStudio,,4.1,118218
+RES-0032,ENT-BANK,APP-BANK-033,ACCT-BANK-2,gcp,asia-south2,Networking,Cloud Load Balancing,lb,uat,SummitStudio,Karan Malhotra,65.1,7422
+RES-0033,ENT-BANK,APP-BANK-034,ACCT-BANK-2,gcp,asia-south2,Databases,Cloud SQL,db,dev,SummitSync,Sandeep Rao,2.9,63103
+RES-0034,ENT-BANK,APP-BANK-034,ACCT-BANK-2,gcp,asia-south2,Compute,Compute Engine,vm,prod,,,38.0,30587
+RES-0035,ENT-BANK,APP-BANK-034,ACCT-BANK-2,gcp,asia-south2,Compute,Cloud Functions,fn,dev,SummitSync,Sandeep Rao,40.2,5006
+RES-0036,ENT-BANK,APP-BANK-034,ACCT-BANK-2,gcp,asia-south2,Integration,Pub/Sub,queue,prod,SummitSync,Sandeep Rao,23.5,989
+RES-0037,ENT-BANK,APP-BANK-034,ACCT-BANK-2,gcp,asia-south2,Compute,Cloud Functions,fn,prod,SummitSync,Sandeep Rao,37.0,2811
+RES-0038,ENT-BANK,APP-BANK-034,ACCT-BANK-2,gcp,asia-south2,Databases,Cloud SQL,db,prod,SummitSync,Sandeep Rao,47.0,160394
+RES-0039,ENT-BANK,APP-BANK-038,ACCT-BANK-2,gcp,asia-south2,Compute,Cloud Functions,fn,prod,KeystoneHub,Rohit Kulkarni,40.1,4836
+RES-0040,ENT-BANK,APP-BANK-038,ACCT-BANK-2,gcp,asia-south2,Integration,Pub/Sub,queue,prod,KeystoneHub,Rohit Kulkarni,49.4,2074
+RES-0041,ENT-BANK,APP-BANK-038,ACCT-BANK-2,gcp,asia-south2,Databases,Cloud SQL,db,uat,KeystoneHub,Rohit Kulkarni,69.1,43623
+RES-0042,ENT-BANK,APP-BANK-039,ACCT-BANK-1,gcp,asia-south1,Compute,Cloud Functions,fn,dev,TesseraPortal,Sandeep Rao,50.1,3862
+RES-0043,ENT-BANK,APP-BANK-039,ACCT-BANK-1,gcp,asia-south1,Integration,Pub/Sub,queue,dev,TesseraPortal,Sandeep Rao,38.6,824
+RES-0044,ENT-BANK,APP-BANK-039,ACCT-BANK-1,gcp,asia-south1,Integration,Pub/Sub,queue,dev,TesseraPortal,Sandeep Rao,22.5,870
+RES-0045,ENT-BANK,APP-BANK-044,ACCT-BANK-1,gcp,asia-south1,Databases,Cloud SQL,db,dev,JuniperIQ,Rohit Kulkarni,32.4,50021
+RES-0046,ENT-BANK,APP-BANK-044,ACCT-BANK-1,gcp,asia-south1,Compute,Cloud Functions,fn,dev,JuniperIQ,Rohit Kulkarni,33.9,2243
+RES-0047,ENT-BANK,APP-BANK-044,ACCT-BANK-1,gcp,asia-south1,Storage,Cloud Storage,obj,uat,JuniperIQ,Rohit Kulkarni,31.2,4968
+RES-0048,ENT-BANK,APP-BANK-044,ACCT-BANK-1,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,JuniperIQ,Rohit Kulkarni,50.0,13770
+RES-0049,ENT-BANK,APP-BANK-045,ACCT-BANK-2,gcp,asia-south2,Databases,Cloud SQL,db,uat,LumenPortal,,5.6,125901
+RES-0050,ENT-BANK,APP-BANK-045,ACCT-BANK-2,gcp,asia-south2,Compute,Compute Engine,vm,prod,LumenPortal,Priya Nair,58.7,63370
+RES-0051,ENT-BANK,APP-BANK-045,ACCT-BANK-2,gcp,asia-south2,Storage,Cloud Storage,obj,uat,LumenPortal,Priya Nair,54.9,5047
+RES-0052,ENT-BANK,APP-BANK-047,ACCT-BANK-2,gcp,asia-south2,Compute,Compute Engine,vm,prod,ZephyrPortal,Asha Menon,29.8,68981
+RES-0053,ENT-BANK,APP-BANK-047,ACCT-BANK-2,gcp,asia-south2,Integration,Pub/Sub,queue,prod,ZephyrPortal,Asha Menon,47.9,1395
+RES-0054,ENT-BANK,APP-BANK-047,ACCT-BANK-2,gcp,asia-south2,Compute,Cloud Functions,fn,prod,ZephyrPortal,,35.4,2697
+RES-0055,ENT-BANK,APP-BANK-050,ACCT-BANK-1,gcp,asia-south1,Databases,Cloud SQL,db,prod,NovaPortal,Farah Khan,50.8,113844
+RES-0056,ENT-BANK,APP-BANK-050,ACCT-BANK-1,gcp,asia-south1,Storage,Cloud Storage,obj,prod,NovaPortal,Farah Khan,70.7,6981
+RES-0057,ENT-BANK,APP-BANK-051,ACCT-BANK-2,gcp,asia-south2,Compute,Cloud Functions,fn,prod,DeltaLink2,Rohit Kulkarni,65.3,1561
+RES-0058,ENT-BANK,APP-BANK-051,ACCT-BANK-2,gcp,asia-south2,Integration,Pub/Sub,queue,uat,DeltaLink2,Rohit Kulkarni,37.6,1583
+RES-0059,ENT-BANK,APP-BANK-051,ACCT-BANK-2,gcp,asia-south2,Compute,Cloud Functions,fn,dev,DeltaLink2,Rohit Kulkarni,34.1,2553
+RES-0060,ENT-BANK,APP-BANK-051,ACCT-BANK-2,gcp,asia-south2,Databases,Cloud SQL,db,dev,DeltaLink2,Rohit Kulkarni,51.2,130915
+RES-0061,ENT-BANK,APP-BANK-051,ACCT-BANK-2,gcp,asia-south2,Integration,Pub/Sub,queue,dev,DeltaLink2,Rohit Kulkarni,43.9,1336
+RES-0062,ENT-BANK,APP-BANK-052,ACCT-BANK-1,gcp,asia-south1,Storage,Cloud Storage,obj,uat,EmberIQ,Neha Iyer,29.0,10529
+RES-0063,ENT-BANK,APP-BANK-052,ACCT-BANK-1,gcp,asia-south1,Integration,Pub/Sub,queue,prod,EmberIQ,Neha Iyer,55.4,1906
+RES-0064,ENT-BANK,APP-BANK-055,ACCT-BANK-2,gcp,asia-south2,Compute,Compute Engine,vm,dev,FluxIQ,Vikram Shah,23.8,45481
+RES-0065,ENT-BANK,APP-BANK-055,ACCT-BANK-2,gcp,asia-south2,Networking,Cloud Load Balancing,lb,prod,FluxIQ,,58.4,8966
+RES-0066,ENT-BANK,APP-BANK-063,ACCT-BANK-2,gcp,asia-south2,Storage,Cloud Storage,obj,uat,HarborDesk,Asha Menon,57.1,9571
+RES-0067,ENT-BANK,APP-BANK-063,ACCT-BANK-2,gcp,asia-south2,Storage,Cloud Storage,obj,prod,HarborDesk,Asha Menon,35.0,8451
+RES-0068,ENT-BANK,APP-BANK-063,ACCT-BANK-2,gcp,asia-south2,Databases,Cloud SQL,db,prod,HarborDesk,Asha Menon,22.1,68847
+RES-0069,ENT-BANK,APP-BANK-064,ACCT-BANK-2,gcp,asia-south2,Integration,Pub/Sub,queue,prod,WillowDesk,Neha Iyer,47.6,504
+RES-0070,ENT-BANK,APP-BANK-064,ACCT-BANK-2,gcp,asia-south2,Storage,Cloud Storage,obj,prod,WillowDesk,Neha Iyer,30.0,5023
+RES-0071,ENT-BANK,APP-BANK-064,ACCT-BANK-2,gcp,asia-south2,Networking,Cloud Load Balancing,lb,prod,WillowDesk,Neha Iyer,68.5,13692
+RES-0072,ENT-BANK,APP-BANK-064,ACCT-BANK-2,gcp,asia-south2,Integration,Pub/Sub,queue,dev,WillowDesk,Neha Iyer,37.0,1060
+RES-0073,ENT-BANK,APP-BANK-064,ACCT-BANK-2,gcp,asia-south2,Compute,Cloud Functions,fn,prod,WillowDesk,Neha Iyer,34.7,2783
+RES-0074,ENT-BANK,APP-BANK-064,ACCT-BANK-2,gcp,asia-south2,Compute,Compute Engine,vm,uat,WillowDesk,Neha Iyer,5.5,55289
+RES-0075,ENT-GCC,APP-GCC-006,ACCT-GCC-1,azure,centralindia,Databases,Azure SQL Database,db,dev,TalentBridge,Neha Iyer,3.6,121123
+RES-0076,ENT-GCC,APP-GCC-006,ACCT-GCC-1,azure,centralindia,Databases,Azure SQL Database,db,dev,TalentBridge,Neha Iyer,29.6,49590
+RES-0077,ENT-GCC,APP-GCC-008,ACCT-GCC-2,azure,westeurope,Integration,Service Bus,queue,prod,ParentHRPortal,Priya Nair,49.5,1470
+RES-0078,ENT-GCC,APP-GCC-008,ACCT-GCC-2,azure,westeurope,Compute,Azure Functions,fn,prod,ParentHRPortal,Priya Nair,31.3,4728
+RES-0079,ENT-GCC,APP-GCC-008,ACCT-GCC-2,azure,westeurope,Storage,Storage Accounts,obj,prod,,,69.2,7597
+RES-0080,ENT-GCC,APP-GCC-008,ACCT-GCC-2,azure,westeurope,Databases,Azure SQL Database,db,prod,,,48.5,128535
+RES-0081,ENT-GCC,APP-GCC-008,ACCT-GCC-2,azure,westeurope,Databases,Azure SQL Database,db,prod,ParentHRPortal,Priya Nair,55.1,61726
+RES-0082,ENT-GCC,APP-GCC-008,ACCT-GCC-2,azure,westeurope,Networking,Load Balancer,lb,prod,ParentHRPortal,,60.8,17434
+RES-0083,ENT-GCC,APP-GCC-009,ACCT-GCC-2,azure,westeurope,Compute,Virtual Machines,vm,prod,GlobalPayrollEngine,Asha Menon,61.1,29756
+RES-0084,ENT-GCC,APP-GCC-009,ACCT-GCC-2,azure,westeurope,Storage,Storage Accounts,obj,prod,GlobalPayrollEngine,Asha Menon,29.6,8745
+RES-0085,ENT-GCC,APP-GCC-009,ACCT-GCC-2,azure,westeurope,Compute,Virtual Machines,vm,prod,GlobalPayrollEngine,Asha Menon,58.9,37285
+RES-0086,ENT-GCC,APP-GCC-009,ACCT-GCC-2,azure,westeurope,Databases,Azure SQL Database,db,dev,GlobalPayrollEngine,Asha Menon,39.1,83786
+RES-0087,ENT-GCC,APP-GCC-010,ACCT-GCC-2,azure,westeurope,Networking,Load Balancer,lb,uat,ClientDataMart,Asha Menon,42.9,20366
+RES-0088,ENT-GCC,APP-GCC-010,ACCT-GCC-2,azure,westeurope,Storage,Storage Accounts,obj,dev,ClientDataMart,,47.1,8302
+RES-0089,ENT-GCC,APP-GCC-023,ACCT-GCC-1,azure,centralindia,Compute,Virtual Machines,vm,prod,,,38.6,21206
+RES-0090,ENT-GCC,APP-GCC-023,ACCT-GCC-1,azure,centralindia,Storage,Storage Accounts,obj,prod,SummitEngine,Vikram Shah,47.8,6607
+RES-0091,ENT-GCC,APP-GCC-023,ACCT-GCC-1,azure,centralindia,Storage,Storage Accounts,obj,prod,SummitEngine,,55.7,9274
+RES-0092,ENT-GCC,APP-GCC-032,ACCT-GCC-1,azure,centralindia,Compute,Azure Functions,fn,prod,MosaicGate,Asha Menon,60.1,2587
+RES-0093,ENT-GCC,APP-GCC-032,ACCT-GCC-1,azure,centralindia,Integration,Service Bus,queue,prod,MosaicGate,Asha Menon,47.0,1721
+RES-0094,ENT-GCC,APP-GCC-032,ACCT-GCC-1,azure,centralindia,Storage,Storage Accounts,obj,prod,MosaicGate,Asha Menon,49.9,6843
+RES-0095,ENT-GCC,APP-GCC-034,ACCT-GCC-1,azure,centralindia,Compute,Virtual Machines,vm,uat,AtlasStudio,Rohit Kulkarni,5.6,56462
+RES-0096,ENT-GCC,APP-GCC-034,ACCT-GCC-1,azure,centralindia,Networking,Load Balancer,lb,dev,AtlasStudio,,54.0,8296
+RES-0097,ENT-GCC,APP-GCC-034,ACCT-GCC-1,azure,centralindia,Databases,Azure SQL Database,db,prod,AtlasStudio,,41.8,86339
+RES-0098,ENT-GCC,APP-GCC-034,ACCT-GCC-1,azure,centralindia,Compute,Azure Functions,fn,uat,AtlasStudio,,55.4,3016
+RES-0099,ENT-GCC,APP-GCC-034,ACCT-GCC-1,azure,centralindia,Storage,Storage Accounts,obj,dev,,,47.4,5164
+RES-0100,ENT-GCC,APP-GCC-038,ACCT-GCC-1,azure,centralindia,Storage,Storage Accounts,obj,prod,WillowDesk,,57.3,3034
+RES-0101,ENT-GCC,APP-GCC-038,ACCT-GCC-1,azure,centralindia,Compute,Virtual Machines,vm,uat,,,47.9,23958
+RES-0102,ENT-GCC,APP-GCC-038,ACCT-GCC-1,azure,centralindia,Compute,Azure Functions,fn,uat,WillowDesk,Asha Menon,31.5,5231
+RES-0103,ENT-GCC,APP-GCC-039,ACCT-GCC-1,azure,centralindia,Compute,Azure Functions,fn,prod,,,45.8,2635
+RES-0104,ENT-GCC,APP-GCC-039,ACCT-GCC-1,azure,centralindia,Compute,Virtual Machines,vm,uat,DeltaGate,Sandeep Rao,1.6,34903
+RES-0105,ENT-GCC,APP-GCC-039,ACCT-GCC-1,azure,centralindia,Compute,Azure Functions,fn,prod,DeltaGate,,39.3,3033
+RES-0106,ENT-GCC,APP-GCC-039,ACCT-GCC-1,azure,centralindia,Compute,Virtual Machines,vm,uat,DeltaGate,Sandeep Rao,41.4,32267
+RES-0107,ENT-GCC,APP-GCC-039,ACCT-GCC-1,azure,centralindia,Storage,Storage Accounts,obj,uat,DeltaGate,,23.3,6689
+RES-0108,ENT-GCC,APP-GCC-039,ACCT-GCC-1,azure,centralindia,Networking,Load Balancer,lb,prod,DeltaGate,Sandeep Rao,69.8,22430
+RES-0109,ENT-GCC,APP-GCC-040,ACCT-GCC-1,azure,centralindia,Databases,Azure SQL Database,db,prod,QuartzIQ,Karan Malhotra,55.9,112285
+RES-0110,ENT-GCC,APP-GCC-040,ACCT-GCC-1,azure,centralindia,Integration,Service Bus,queue,dev,QuartzIQ,Karan Malhotra,63.2,1228
+RES-0111,ENT-GCC,APP-GCC-040,ACCT-GCC-1,azure,centralindia,Networking,Load Balancer,lb,prod,QuartzIQ,Karan Malhotra,56.7,23390
+RES-0112,ENT-GCC,APP-GCC-040,ACCT-GCC-1,azure,centralindia,Databases,Azure SQL Database,db,dev,QuartzIQ,Karan Malhotra,5.1,82273
+RES-0113,ENT-GCC,APP-GCC-040,ACCT-GCC-1,azure,centralindia,Compute,Virtual Machines,vm,prod,QuartzIQ,Karan Malhotra,60.1,68387
+RES-0114,ENT-GCC,APP-GCC-040,ACCT-GCC-1,azure,centralindia,Compute,Virtual Machines,vm,uat,QuartzIQ,Karan Malhotra,53.6,53166
+RES-0115,ENT-GCC,APP-GCC-044,ACCT-GCC-1,azure,centralindia,Storage,Storage Accounts,obj,uat,,,27.1,8783
+RES-0116,ENT-GCC,APP-GCC-044,ACCT-GCC-1,azure,centralindia,Storage,Storage Accounts,obj,prod,HarborGate,Asha Menon,29.9,5356
+RES-0117,ENT-GCC,APP-GCC-044,ACCT-GCC-1,azure,centralindia,Compute,Azure Functions,fn,prod,HarborGate,Asha Menon,28.0,3139
+RES-0118,ENT-GCC,APP-GCC-048,ACCT-GCC-1,azure,centralindia,Networking,Load Balancer,lb,uat,,,69.2,18274
+RES-0119,ENT-GCC,APP-GCC-048,ACCT-GCC-1,azure,centralindia,Storage,Storage Accounts,obj,prod,,,40.5,3533
+RES-0120,ENT-ZEN,APP-ZEN-001,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,uat,CheckoutSvc,Asha Menon,46.5,1921
+RES-0121,ENT-ZEN,APP-ZEN-001,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,dev,CheckoutSvc,,5.4,125063
+RES-0122,ENT-ZEN,APP-ZEN-001,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,prod,CheckoutSvc,Asha Menon,56.0,1909
+RES-0123,ENT-ZEN,APP-ZEN-001,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,prod,CheckoutSvc,,68.8,3516
+RES-0124,ENT-ZEN,APP-ZEN-002,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,uat,PayOrchestrator,Farah Khan,45.7,2820
+RES-0125,ENT-ZEN,APP-ZEN-002,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,uat,,,69.5,2401
+RES-0126,ENT-ZEN,APP-ZEN-002,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,dev,PayOrchestrator,,1.4,129238
+RES-0127,ENT-ZEN,APP-ZEN-002,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,dev,PayOrchestrator,,26.6,7399
+RES-0128,ENT-ZEN,APP-ZEN-002,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,PayOrchestrator,Farah Khan,35.5,7945
+RES-0129,ENT-ZEN,APP-ZEN-002,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,dev,PayOrchestrator,Farah Khan,42.2,9170
+RES-0130,ENT-ZEN,APP-ZEN-002,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,prod,,,50.8,1868
+RES-0131,ENT-ZEN,APP-ZEN-002,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,prod,PayOrchestrator,Farah Khan,58.9,12667
+RES-0132,ENT-ZEN,APP-ZEN-002,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,uat,PayOrchestrator,,40.4,45292
+RES-0133,ENT-ZEN,APP-ZEN-002,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,dev,PayOrchestrator,Farah Khan,43.6,1431
+RES-0134,ENT-ZEN,APP-ZEN-003,ACCT-ZEN-2,aws,ap-southeast-1,Integration,Amazon Simple Queue Service,queue,dev,PaymentTokenVault,Vikram Shah,53.4,1164
+RES-0135,ENT-ZEN,APP-ZEN-003,ACCT-ZEN-2,aws,ap-southeast-1,Integration,Amazon Simple Queue Service,queue,prod,,,39.2,1633
+RES-0136,ENT-ZEN,APP-ZEN-003,ACCT-ZEN-2,aws,ap-southeast-1,Integration,Amazon Simple Queue Service,queue,prod,,,33.8,1236
+RES-0137,ENT-ZEN,APP-ZEN-003,ACCT-ZEN-2,aws,ap-southeast-1,Compute,Amazon Elastic Compute Cloud,vm,uat,PaymentTokenVault,,4.9,66134
+RES-0138,ENT-ZEN,APP-ZEN-003,ACCT-ZEN-2,aws,ap-southeast-1,Storage,Amazon Simple Storage Service,obj,prod,PaymentTokenVault,Vikram Shah,59.0,3553
+RES-0139,ENT-ZEN,APP-ZEN-003,ACCT-ZEN-2,aws,ap-southeast-1,Integration,Amazon Simple Queue Service,queue,prod,PaymentTokenVault,Vikram Shah,69.4,1936
+RES-0140,ENT-ZEN,APP-ZEN-003,ACCT-ZEN-2,aws,ap-southeast-1,Integration,Amazon Simple Queue Service,queue,prod,PaymentTokenVault,,22.5,1370
+RES-0141,ENT-ZEN,APP-ZEN-004,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,prod,SearchRelevance,Rohit Kulkarni,42.2,3781
+RES-0142,ENT-ZEN,APP-ZEN-004,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,uat,,,42.6,1300
+RES-0143,ENT-ZEN,APP-ZEN-004,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,dev,,,56.9,1793
+RES-0144,ENT-ZEN,APP-ZEN-004,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,SearchRelevance,,49.0,73057
+RES-0145,ENT-ZEN,APP-ZEN-008,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,LastMileRouter,Vikram Shah,36.0,9790
+RES-0146,ENT-ZEN,APP-ZEN-008,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,dev,LastMileRouter,Vikram Shah,60.6,1317
+RES-0147,ENT-ZEN,APP-ZEN-008,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,prod,,,44.3,18687
+RES-0148,ENT-ZEN,APP-ZEN-008,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,uat,,,2.0,88998
+RES-0149,ENT-ZEN,APP-ZEN-008,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,dev,,,49.2,3562
+RES-0150,ENT-ZEN,APP-ZEN-008,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,dev,,,5.4,52337
+RES-0151,ENT-ZEN,APP-ZEN-008,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,prod,LastMileRouter,,51.5,4935
+RES-0152,ENT-ZEN,APP-ZEN-008,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,dev,,,25.8,54372
+RES-0153,ENT-ZEN,APP-ZEN-010,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,dev,,,52.9,1194
+RES-0154,ENT-ZEN,APP-ZEN-010,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,DataLake,,26.0,152361
+RES-0155,ENT-ZEN,APP-ZEN-010,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,uat,,,27.3,13173
+RES-0156,ENT-ZEN,APP-ZEN-010,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,uat,DataLake,Farah Khan,41.3,16394
+RES-0157,ENT-ZEN,APP-ZEN-010,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,prod,DataLake,Farah Khan,60.9,2581
+RES-0158,ENT-ZEN,APP-ZEN-011,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,dev,MLPlatform,Priya Nair,23.9,3526
+RES-0159,ENT-ZEN,APP-ZEN-011,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,prod,MLPlatform,,70.5,2240
+RES-0160,ENT-ZEN,APP-ZEN-011,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,MLPlatform,Priya Nair,28.1,54370
+RES-0161,ENT-ZEN,APP-ZEN-011,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,,,53.9,22114
+RES-0162,ENT-ZEN,APP-ZEN-011,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,prod,,,49.4,2973
+RES-0163,ENT-ZEN,APP-ZEN-011,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,,,23.4,20425
+RES-0164,ENT-ZEN,APP-ZEN-013,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,prod,KeystoneStudio,Farah Khan,25.0,1267
+RES-0165,ENT-ZEN,APP-ZEN-013,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,,,22.0,45271
+RES-0166,ENT-ZEN,APP-ZEN-013,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,prod,,,55.3,1274
+RES-0167,ENT-ZEN,APP-ZEN-013,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,dev,,,68.6,2533
+RES-0168,ENT-ZEN,APP-ZEN-013,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,uat,KeystoneStudio,Farah Khan,28.9,1355
+RES-0169,ENT-ZEN,APP-ZEN-013,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,,,65.1,83171
+RES-0170,ENT-ZEN,APP-ZEN-013,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,,,50.2,15629
+RES-0171,ENT-ZEN,APP-ZEN-015,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,prod,,,36.6,5315
+RES-0172,ENT-ZEN,APP-ZEN-015,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,dev,,,68.9,16886
+RES-0173,ENT-ZEN,APP-ZEN-015,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,prod,BeaconHub,,62.3,1716
+RES-0174,ENT-ZEN,APP-ZEN-015,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,BeaconHub,Sandeep Rao,52.2,86233
+RES-0175,ENT-ZEN,APP-ZEN-015,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,uat,,,30.2,24844
+RES-0176,ENT-ZEN,APP-ZEN-015,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,dev,,,43.7,50002
+RES-0177,ENT-ZEN,APP-ZEN-015,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,BeaconHub,Sandeep Rao,30.8,12850
+RES-0178,ENT-ZEN,APP-ZEN-016,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,dev,SummitCore,Karan Malhotra,26.9,3977
+RES-0179,ENT-ZEN,APP-ZEN-016,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,prod,SummitCore,Karan Malhotra,53.0,1380
+RES-0180,ENT-ZEN,APP-ZEN-016,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,dev,SummitCore,Karan Malhotra,52.4,54015
+RES-0181,ENT-ZEN,APP-ZEN-016,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,uat,SummitCore,Karan Malhotra,44.1,50457
+RES-0182,ENT-ZEN,APP-ZEN-016,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,SummitCore,Karan Malhotra,50.7,113189
+RES-0183,ENT-ZEN,APP-ZEN-016,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,SummitCore,,37.2,9245
+RES-0184,ENT-ZEN,APP-ZEN-016,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,prod,,,27.7,1974
+RES-0185,ENT-ZEN,APP-ZEN-016,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,uat,,,3.7,126586
+RES-0186,ENT-ZEN,APP-ZEN-017,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,dev,BeaconIQ,Sandeep Rao,35.5,25849
+RES-0187,ENT-ZEN,APP-ZEN-017,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,uat,BeaconIQ,,37.8,17819
+RES-0188,ENT-ZEN,APP-ZEN-017,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,dev,,,24.8,7290
+RES-0189,ENT-ZEN,APP-ZEN-017,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,dev,,,29.0,1179
+RES-0190,ENT-ZEN,APP-ZEN-019,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,prod,MosaicGate,Asha Menon,40.0,6044
+RES-0191,ENT-ZEN,APP-ZEN-019,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,prod,MosaicGate,,61.3,7209
+RES-0192,ENT-ZEN,APP-ZEN-019,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,prod,MosaicGate,,46.0,7168
+RES-0193,ENT-ZEN,APP-ZEN-019,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,MosaicGate,Asha Menon,56.3,145775
+RES-0194,ENT-ZEN,APP-ZEN-019,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,uat,MosaicGate,Asha Menon,33.3,111219
+RES-0195,ENT-ZEN,APP-ZEN-019,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,MosaicGate,Asha Menon,33.3,60755
+RES-0196,ENT-ZEN,APP-ZEN-020,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,prod,TesseraHub,Sandeep Rao,33.5,9507
+RES-0197,ENT-ZEN,APP-ZEN-020,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,uat,TesseraHub,Sandeep Rao,41.7,4189
+RES-0198,ENT-ZEN,APP-ZEN-020,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,TesseraHub,,43.5,6002
+RES-0199,ENT-ZEN,APP-ZEN-020,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,dev,,,66.7,2015
+RES-0200,ENT-ZEN,APP-ZEN-020,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,uat,,,60.6,7116
+RES-0201,ENT-ZEN,APP-ZEN-020,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,dev,,,26.4,3366
+RES-0202,ENT-ZEN,APP-ZEN-020,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,prod,,,60.2,29140
+RES-0203,ENT-ZEN,APP-ZEN-020,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,uat,TesseraHub,,44.7,8213
+RES-0204,ENT-ZEN,APP-ZEN-020,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,uat,TesseraHub,Sandeep Rao,5.4,36012
+RES-0205,ENT-ZEN,APP-ZEN-021,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,dev,VertexCore,,66.1,53933
+RES-0206,ENT-ZEN,APP-ZEN-021,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,uat,,,61.0,123578
+RES-0207,ENT-ZEN,APP-ZEN-021,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,prod,,,31.9,1231
+RES-0208,ENT-ZEN,APP-ZEN-021,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,prod,,,37.9,47947
+RES-0209,ENT-ZEN,APP-ZEN-021,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,prod,,,63.0,30874
+RES-0210,ENT-ZEN,APP-ZEN-022,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,JuniperIQ,,51.3,74954
+RES-0211,ENT-ZEN,APP-ZEN-022,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,JuniperIQ,,63.4,54219
+RES-0212,ENT-ZEN,APP-ZEN-022,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,dev,,,5.1,112003
+RES-0213,ENT-ZEN,APP-ZEN-022,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,uat,,,53.0,4844
+RES-0214,ENT-ZEN,APP-ZEN-022,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,uat,JuniperIQ,,5.4,21605
+RES-0215,ENT-ZEN,APP-ZEN-023,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,dev,,,2.4,47385
+RES-0216,ENT-ZEN,APP-ZEN-023,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,uat,AtlasGate,,38.5,2104
+RES-0217,ENT-ZEN,APP-ZEN-023,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,uat,AtlasGate,,2.9,122280
+RES-0218,ENT-ZEN,APP-ZEN-023,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,uat,AtlasGate,,63.6,25533
+RES-0219,ENT-ZEN,APP-ZEN-023,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,prod,AtlasGate,Neha Iyer,61.5,19036
+RES-0220,ENT-ZEN,APP-ZEN-023,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,prod,AtlasGate,,37.2,5230
+RES-0221,ENT-ZEN,APP-ZEN-024,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,uat,,,26.4,34979
+RES-0222,ENT-ZEN,APP-ZEN-024,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,,,44.4,70412
+RES-0223,ENT-ZEN,APP-ZEN-024,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,dev,,,29.7,3596
+RES-0224,ENT-ZEN,APP-ZEN-024,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,,,56.5,136907
+RES-0225,ENT-ZEN,APP-ZEN-024,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,UmbraLink,Priya Nair,66.1,68229
+RES-0226,ENT-ZEN,APP-ZEN-024,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,uat,,,48.6,1818
+RES-0227,ENT-ZEN,APP-ZEN-024,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,uat,,,39.9,5965
+RES-0228,ENT-ZEN,APP-ZEN-024,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,,,42.5,45901
+RES-0229,ENT-ZEN,APP-ZEN-025,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,prod,,,70.6,71650
+RES-0230,ENT-ZEN,APP-ZEN-025,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,uat,,,4.4,126959
+RES-0231,ENT-ZEN,APP-ZEN-025,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,dev,UmbraStudio,Asha Menon,67.0,1999
+RES-0232,ENT-ZEN,APP-ZEN-025,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,prod,UmbraStudio,Asha Menon,29.5,135291
+RES-0233,ENT-ZEN,APP-ZEN-025,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,uat,UmbraStudio,,36.1,24709
+RES-0234,ENT-ZEN,APP-ZEN-025,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,dev,,,22.9,17833
+RES-0235,ENT-ZEN,APP-ZEN-025,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,prod,,,27.3,29112
+RES-0236,ENT-ZEN,APP-ZEN-027,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,uat,,,56.8,614
+RES-0237,ENT-ZEN,APP-ZEN-027,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,MosaicPortal,Priya Nair,59.3,9754
+RES-0238,ENT-ZEN,APP-ZEN-027,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,dev,MosaicPortal,Priya Nair,49.3,6950
+RES-0239,ENT-ZEN,APP-ZEN-027,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,uat,MosaicPortal,,40.3,4559
+RES-0240,ENT-ZEN,APP-ZEN-027,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,,,40.6,8148
+RES-0241,ENT-ZEN,APP-ZEN-027,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,prod,,,27.6,2342
+RES-0242,ENT-ZEN,APP-ZEN-027,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,prod,MosaicPortal,Priya Nair,50.7,2619
+RES-0243,ENT-ZEN,APP-ZEN-030,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,prod,EmberSync,,25.0,6059
+RES-0244,ENT-ZEN,APP-ZEN-030,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,uat,,,32.7,23684
+RES-0245,ENT-ZEN,APP-ZEN-030,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,dev,EmberSync,,2.4,46022
+RES-0246,ENT-ZEN,APP-ZEN-030,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,prod,EmberSync,Priya Nair,60.8,4330
+RES-0247,ENT-ZEN,APP-ZEN-030,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,prod,EmberSync,,30.0,10595
+RES-0248,ENT-ZEN,APP-ZEN-030,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,EmberSync,,26.8,3621
+RES-0249,ENT-ZEN,APP-ZEN-030,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,dev,EmberSync,,67.7,5490
+RES-0250,ENT-ZEN,APP-ZEN-031,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,prod,,,34.5,44533
+RES-0251,ENT-ZEN,APP-ZEN-031,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,prod,TesseraHub2,,39.5,70044
+RES-0252,ENT-ZEN,APP-ZEN-031,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,uat,,,45.7,4122
+RES-0253,ENT-ZEN,APP-ZEN-031,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,prod,TesseraHub2,,48.4,112497
+RES-0254,ENT-ZEN,APP-ZEN-031,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,uat,TesseraHub2,,29.5,3528
+RES-0255,ENT-ZEN,APP-ZEN-031,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,uat,TesseraHub2,Rohit Kulkarni,34.6,4194
+RES-0256,ENT-ZEN,APP-ZEN-033,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,prod,TesseraGate,Vikram Shah,32.8,3749
+RES-0257,ENT-ZEN,APP-ZEN-033,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,uat,TesseraGate,Vikram Shah,55.0,42870
+RES-0258,ENT-ZEN,APP-ZEN-033,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,prod,TesseraGate,,48.8,161982
+RES-0259,ENT-ZEN,APP-ZEN-033,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,uat,TesseraGate,Vikram Shah,1.7,16986
+RES-0260,ENT-ZEN,APP-ZEN-033,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,uat,TesseraGate,Vikram Shah,5.2,73272
+RES-0261,ENT-ZEN,APP-ZEN-033,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,prod,TesseraGate,Vikram Shah,66.2,44003
+RES-0262,ENT-ZEN,APP-ZEN-033,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,prod,TesseraGate,,61.1,2491
+RES-0263,ENT-ZEN,APP-ZEN-033,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,TesseraGate,Vikram Shah,48.2,8220
+RES-0264,ENT-ZEN,APP-ZEN-034,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,KeystoneLink,,23.1,6392
+RES-0265,ENT-ZEN,APP-ZEN-034,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,uat,,,45.5,2042
+RES-0266,ENT-ZEN,APP-ZEN-034,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,uat,,,60.7,5189
+RES-0267,ENT-ZEN,APP-ZEN-034,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,dev,KeystoneLink,,30.7,8093
+RES-0268,ENT-ZEN,APP-ZEN-034,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,prod,,,59.3,1402
+RES-0269,ENT-ZEN,APP-ZEN-034,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,prod,,,42.7,8482
+RES-0270,ENT-ZEN,APP-ZEN-034,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,dev,KeystoneLink,Karan Malhotra,69.5,1052
+RES-0271,ENT-ZEN,APP-ZEN-035,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,QuartzSync,,25.5,18805
+RES-0272,ENT-ZEN,APP-ZEN-035,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,uat,QuartzSync,Vikram Shah,32.2,1703
+RES-0273,ENT-ZEN,APP-ZEN-035,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,QuartzSync,Vikram Shah,24.0,148600
+RES-0274,ENT-ZEN,APP-ZEN-035,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,,,29.6,66386
+RES-0275,ENT-ZEN,APP-ZEN-035,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,prod,QuartzSync,Vikram Shah,59.5,1017
+RES-0276,ENT-ZEN,APP-ZEN-035,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,dev,,,52.2,1245
+RES-0277,ENT-ZEN,APP-ZEN-035,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,,,32.4,64490
+RES-0278,ENT-ZEN,APP-ZEN-035,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,uat,QuartzSync,,51.9,51948
+RES-0279,ENT-ZEN,APP-ZEN-037,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,FluxLink,,34.5,33945
+RES-0280,ENT-ZEN,APP-ZEN-037,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,FluxLink,,62.1,32077
+RES-0281,ENT-ZEN,APP-ZEN-037,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,dev,,,33.8,645
+RES-0282,ENT-ZEN,APP-ZEN-037,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,prod,FluxLink,Karan Malhotra,27.5,3078
+RES-0283,ENT-ZEN,APP-ZEN-037,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,uat,FluxLink,Karan Malhotra,31.5,1494
+RES-0284,ENT-ZEN,APP-ZEN-037,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,prod,,,56.0,4223
+RES-0285,ENT-ZEN,APP-ZEN-038,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,LumenCore,,70.3,14783
+RES-0286,ENT-ZEN,APP-ZEN-038,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,dev,,,36.9,1694
+RES-0287,ENT-ZEN,APP-ZEN-038,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,prod,,,57.8,3040
+RES-0288,ENT-ZEN,APP-ZEN-038,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,uat,LumenCore,Karan Malhotra,52.4,6712
+RES-0289,ENT-ZEN,APP-ZEN-038,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,dev,LumenCore,,59.6,902
+RES-0290,ENT-ZEN,APP-ZEN-038,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,dev,LumenCore,Karan Malhotra,43.0,78422
+RES-0291,ENT-ZEN,APP-ZEN-038,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,LumenCore,Karan Malhotra,65.3,36281
+RES-0292,ENT-ZEN,APP-ZEN-038,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,uat,LumenCore,Karan Malhotra,42.0,2137
+RES-0293,ENT-ZEN,APP-ZEN-038,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,uat,LumenCore,,2.3,62636
+RES-0294,ENT-ZEN,APP-ZEN-039,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,dev,NovaDesk,,2.5,24113
+RES-0295,ENT-ZEN,APP-ZEN-039,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,uat,NovaDesk,,43.7,1268
+RES-0296,ENT-ZEN,APP-ZEN-039,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,dev,NovaDesk,,24.1,19620
+RES-0297,ENT-ZEN,APP-ZEN-039,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,NovaDesk,Sandeep Rao,36.9,6699
+RES-0298,ENT-ZEN,APP-ZEN-039,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,uat,NovaDesk,,5.0,102879
+RES-0299,ENT-ZEN,APP-ZEN-039,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,uat,,,32.3,3503
+RES-0300,ENT-ZEN,APP-ZEN-039,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,prod,,,61.3,46607
+RES-0301,ENT-ZEN,APP-ZEN-039,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,dev,NovaDesk,,37.8,2807
+RES-0302,ENT-ZEN,APP-ZEN-039,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,NovaDesk,Sandeep Rao,35.3,10088
+RES-0303,ENT-ZEN,APP-ZEN-040,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,prod,GarnetIQ,,58.5,1912
+RES-0304,ENT-ZEN,APP-ZEN-040,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,GarnetIQ,Farah Khan,51.9,22735
+RES-0305,ENT-ZEN,APP-ZEN-040,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,dev,GarnetIQ,,32.9,21264
+RES-0306,ENT-ZEN,APP-ZEN-040,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,prod,,,23.4,4763
+RES-0307,ENT-ZEN,APP-ZEN-040,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,,,43.4,84853
+RES-0308,ENT-ZEN,APP-ZEN-041,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,dev,UmbraStudio2,,5.3,45868
+RES-0309,ENT-ZEN,APP-ZEN-041,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,dev,UmbraStudio2,,41.2,19918
+RES-0310,ENT-ZEN,APP-ZEN-041,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,uat,UmbraStudio2,Rohit Kulkarni,62.6,4445
+RES-0311,ENT-ZEN,APP-ZEN-041,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,uat,,,63.5,9752
+RES-0312,ENT-ZEN,APP-ZEN-041,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,uat,,,39.9,1849
+RES-0313,ENT-ZEN,APP-ZEN-041,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,prod,,,56.2,1854
+RES-0314,ENT-ZEN,APP-ZEN-041,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,dev,,,67.9,7965
+RES-0315,ENT-ZEN,APP-ZEN-043,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,uat,,,41.2,1381
+RES-0316,ENT-ZEN,APP-ZEN-043,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,uat,NovaIQ,Vikram Shah,30.4,3728
+RES-0317,ENT-ZEN,APP-ZEN-043,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,,,30.3,5304
+RES-0318,ENT-ZEN,APP-ZEN-043,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,dev,NovaIQ,Vikram Shah,47.4,1122
+RES-0319,ENT-ZEN,APP-ZEN-044,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,prod,,,38.6,33654
+RES-0320,ENT-ZEN,APP-ZEN-044,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,uat,,,60.8,5609
+RES-0321,ENT-ZEN,APP-ZEN-044,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,prod,SummitHub,Sandeep Rao,51.4,1260
+RES-0322,ENT-ZEN,APP-ZEN-044,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,dev,SummitHub,,37.5,4747
+RES-0323,ENT-ZEN,APP-ZEN-044,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,dev,SummitHub,Sandeep Rao,50.0,7818
+RES-0324,ENT-ZEN,APP-ZEN-044,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,SummitHub,,22.2,9752
+RES-0325,ENT-ZEN,APP-ZEN-045,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,dev,,,31.7,1792
+RES-0326,ENT-ZEN,APP-ZEN-045,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,prod,WillowGate,Priya Nair,25.4,2067
+RES-0327,ENT-ZEN,APP-ZEN-045,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,WillowGate,Priya Nair,40.3,22865
+RES-0328,ENT-ZEN,APP-ZEN-045,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,WillowGate,Priya Nair,45.4,51268
+RES-0329,ENT-ZEN,APP-ZEN-045,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,dev,,,4.0,51749
+RES-0330,ENT-ZEN,APP-ZEN-045,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,WillowGate,,55.0,70682
+RES-0331,ENT-ZEN,APP-ZEN-045,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,,,26.7,61102
+RES-0332,ENT-ZEN,APP-ZEN-045,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,dev,WillowGate,Priya Nair,38.5,10076
+RES-0333,ENT-ZEN,APP-ZEN-045,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,,,70.6,44783
+RES-0334,ENT-ZEN,APP-ZEN-046,ACCT-ZEN-3,gcp,asia-south1,Storage,Cloud Storage,obj,uat,VertexDesk,,31.6,9744
+RES-0335,ENT-ZEN,APP-ZEN-046,ACCT-ZEN-3,gcp,asia-south1,Integration,Pub/Sub,queue,prod,VertexDesk,,33.1,2089
+RES-0336,ENT-ZEN,APP-ZEN-046,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,VertexDesk,,60.8,23473
+RES-0337,ENT-ZEN,APP-ZEN-046,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,,,28.3,22799
+RES-0338,ENT-ZEN,APP-ZEN-048,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,prod,PylonDesk,,36.3,150332
+RES-0339,ENT-ZEN,APP-ZEN-048,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,prod,PylonDesk,Priya Nair,27.9,4941
+RES-0340,ENT-ZEN,APP-ZEN-048,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,PylonDesk,Priya Nair,35.8,3142
+RES-0341,ENT-ZEN,APP-ZEN-048,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,dev,PylonDesk,,3.2,55225
+RES-0342,ENT-ZEN,APP-ZEN-048,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,uat,,,48.9,5120
+RES-0343,ENT-ZEN,APP-ZEN-048,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,dev,,,62.4,3095
+RES-0344,ENT-ZEN,APP-ZEN-048,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,,,28.5,5556
+RES-0345,ENT-ZEN,APP-ZEN-048,ACCT-ZEN-1,aws,ap-south-1,Networking,Elastic Load Balancing,lb,prod,PylonDesk,,33.8,22500
+RES-0346,ENT-ZEN,APP-ZEN-049,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,dev,LumenEngine,Neha Iyer,24.5,9023
+RES-0347,ENT-ZEN,APP-ZEN-049,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,prod,LumenEngine,Neha Iyer,30.7,2458
+RES-0348,ENT-ZEN,APP-ZEN-049,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,dev,,,51.6,157079
+RES-0349,ENT-ZEN,APP-ZEN-049,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,dev,LumenEngine,,65.0,5942
+RES-0350,ENT-ZEN,APP-ZEN-049,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,uat,,,60.6,3237
+RES-0351,ENT-ZEN,APP-ZEN-049,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,prod,,,36.4,1015
+RES-0352,ENT-ZEN,APP-ZEN-049,ACCT-ZEN-1,aws,ap-south-1,Databases,Amazon Relational Database Service,db,prod,LumenEngine,,44.5,152901
+RES-0353,ENT-ZEN,APP-ZEN-051,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,uat,NovaEngine,,37.1,1066
+RES-0354,ENT-ZEN,APP-ZEN-051,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,dev,NovaEngine,Priya Nair,68.9,6299
+RES-0355,ENT-ZEN,APP-ZEN-051,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,prod,,,66.6,25706
+RES-0356,ENT-ZEN,APP-ZEN-051,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,uat,NovaEngine,Priya Nair,4.7,60237
+RES-0357,ENT-ZEN,APP-ZEN-051,ACCT-ZEN-1,aws,ap-south-1,Compute,Amazon Elastic Compute Cloud,vm,uat,,,1.7,17778
+RES-0358,ENT-ZEN,APP-ZEN-051,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,uat,NovaEngine,,58.0,4175
+RES-0359,ENT-ZEN,APP-ZEN-051,ACCT-ZEN-1,aws,ap-south-1,Compute,AWS Lambda,fn,dev,NovaEngine,,33.9,1338
+RES-0360,ENT-ZEN,APP-ZEN-051,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,dev,NovaEngine,,49.1,9037
+RES-0361,ENT-ZEN,APP-ZEN-051,ACCT-ZEN-1,aws,ap-south-1,Storage,Amazon Simple Storage Service,obj,prod,NovaEngine,Priya Nair,33.2,7109
+RES-0362,ENT-ZEN,APP-ZEN-051,ACCT-ZEN-1,aws,ap-south-1,Integration,Amazon Simple Queue Service,queue,uat,,,66.3,775
+RES-0363,ENT-ZEN,APP-ZEN-052,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,GarnetIQ2,Karan Malhotra,51.9,58218
+RES-0364,ENT-ZEN,APP-ZEN-052,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,prod,GarnetIQ2,Karan Malhotra,26.2,50421
+RES-0365,ENT-ZEN,APP-ZEN-052,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,GarnetIQ2,,34.2,30310
+RES-0366,ENT-ZEN,APP-ZEN-052,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,GarnetIQ2,Karan Malhotra,35.8,19919
+RES-0367,ENT-ZEN,APP-ZEN-052,ACCT-ZEN-3,gcp,asia-south1,Databases,Cloud SQL,db,dev,GarnetIQ2,,3.0,64944
+RES-0368,ENT-ZEN,APP-ZEN-052,ACCT-ZEN-3,gcp,asia-south1,Networking,Cloud Load Balancing,lb,prod,GarnetIQ2,,52.6,12223
+RES-0369,ENT-ZEN,APP-ZEN-052,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,uat,GarnetIQ2,Karan Malhotra,54.9,57453
+RES-0370,ENT-ZEN,APP-ZEN-052,ACCT-ZEN-3,gcp,asia-south1,Compute,Compute Engine,vm,prod,GarnetIQ2,,50.8,74068
+RES-0371,ENT-ZEN,APP-ZEN-052,ACCT-ZEN-3,gcp,asia-south1,Compute,Cloud Functions,fn,dev,,,34.9,5140

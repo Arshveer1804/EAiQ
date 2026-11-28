@@ -1,0 +1,138 @@
+{
+ "rules": 22,
+ "failed": [],
+ "results": [
+  {
+   "rule": "R1",
+   "name": "rack kW equals sum of its servers every hour",
+   "passed": true,
+   "detail": "634,788 rack-hours, max rel err 0.0004"
+  },
+  {
+   "rule": "R2",
+   "name": "mean rack kW within 5% of Rack.current_load_kw",
+   "passed": true,
+   "detail": "1.000 within 5%, max 0.010"
+  },
+  {
+   "rule": "R3",
+   "name": "rack kW <= rated",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "rule": "R4",
+   "name": "site UPS input x efficiency vs sum of rack kW (loss chain, 1.00-1.03)",
+   "passed": true,
+   "detail": "median 1.0152 min 1.0151 max 1.0153"
+  },
+  {
+   "rule": "R5",
+   "name": "asset load is ~0 while its incident is open (outage applied)",
+   "passed": true,
+   "detail": "3/3 outage windows in range"
+  },
+  {
+   "rule": "R6",
+   "name": "sibling assets pick up load during an outage",
+   "passed": true,
+   "detail": "MUM1-TX-H2-A: siblings 636.7 kW in-window vs 331.5 normal"
+  },
+  {
+   "rule": "R7",
+   "name": "site CRAH heat removed equals site IT kW",
+   "passed": true,
+   "detail": "median 1.0000"
+  },
+  {
+   "rule": "R8",
+   "name": "chiller COP falls as ambient rises (physics link to weather)",
+   "passed": true,
+   "detail": "corr -1.00"
+  },
+  {
+   "rule": "R9",
+   "name": "no asset above 100% except explainable (planted MUM2 under-builds or outage failover)",
+   "passed": true,
+   "detail": "0 assets ever >100%: []"
+  },
+  {
+   "rule": "R10",
+   "name": "PUE from telemetry (feed kW / IT kW) matches pue_monthly for Oct 2026 within 0.15",
+   "passed": true,
+   "detail": "{'CHN1': (np.float64(1.473), np.float64(1.473)), 'HYD1': (np.float64(1.375), np.float64(1.375)), 'MUM1': (np.float64(1.404), np.float64(1.404)), 'MUM2': (np.float64(1.304), np.float64(1.304)), 'NOI1': (np.float64(1.879), np.float64(1.879)), 'PUN1': (np.float64(1.755), np.float64(1.755))}"
+  },
+  {
+   "rule": "R11",
+   "name": "cascade alerts: root asset and incident match an incident root and start no earlier than the root alert",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "rule": "R11",
+   "name": "every cascade alert has a root alert and is raised after it",
+   "passed": true,
+   "detail": "508 cascade alerts"
+  },
+  {
+   "rule": "R12",
+   "name": "every DC incident with a root asset has a root alert",
+   "passed": true,
+   "detail": "24 incidents"
+  },
+  {
+   "rule": "R13",
+   "name": "billed Oct kWh equals telemetry kWh",
+   "passed": true,
+   "detail": "max diff 0.51 kWh"
+  },
+  {
+   "rule": "R14",
+   "name": "cloud billing x1.25 reconciles to Application.infra_cost_inr (cloud apps, within 15%)",
+   "passed": true,
+   "detail": "1.000 within 15%, median err 0.011"
+  },
+  {
+   "rule": "R15",
+   "name": "every deployment has a change ticket and every enterprise incident an incident ticket",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "rule": "R16",
+   "name": "incident after deployment",
+   "passed": true,
+   "detail": "1.000"
+  },
+  {
+   "rule": "R17",
+   "name": "failed_stage is a stage of that pipeline; run ids do not collide with main runs",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "rule": "R18",
+   "name": "error rate is higher on days an incident hit the callee component",
+   "passed": true,
+   "detail": "median uplift 5.7x over 91 incidents"
+  },
+  {
+   "rule": "R19",
+   "name": "every work order on a hall has an engineer entry and exit",
+   "passed": true,
+   "detail": "3,743 work orders"
+  },
+  {
+   "rule": "R20",
+   "name": "every remote-hands/access ticket has a matching entry for that tenant",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "rule": "R21",
+   "name": "battery temp history continues the original planted window (hourly vs 4-hourly agree within 0.5 C at shared stamps)",
+   "passed": true,
+   "detail": "15,120 shared points, mean abs diff 0.10"
+  }
+ ]
+}

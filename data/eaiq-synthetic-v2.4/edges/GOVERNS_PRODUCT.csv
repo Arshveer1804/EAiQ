@@ -1,0 +1,10 @@
+src_id,dst_id
+STD-BANK-db,TECH-oracle-database-23
+STD-BANK-os,TECH-rhel-10
+STD-BANK-java,TECH-eclipse-temurin-27
+STD-GCC-db,TECH-postgresql-19
+STD-GCC-java,TECH-eclipse-temurin-27
+STD-GCC-node,TECH-nodejs-26
+STD-ZEN-db,TECH-postgresql-19
+STD-ZEN-node,TECH-nodejs-26
+STD-ZEN-k8s,TECH-kubernetes-1.37

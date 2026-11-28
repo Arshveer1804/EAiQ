@@ -1,0 +1,7 @@
+id,name,city,state,country,kind,operator,owner_enterprise_id,tier_design,year_commissioned,utility_grid,seismic_zone,dual_feed
+MUM1,Nexus Mumbai-1,Mumbai,Maharashtra,IN,colo,Nexus DC,,Tier III,2019,MH-WEST-1,III,True
+MUM2,Nexus Navi Mumbai-2,Navi Mumbai,Maharashtra,IN,colo,Nexus DC,,Tier III,2023,MH-WEST-1,III,True
+CHN1,SouthGrid Chennai-1,Chennai,Tamil Nadu,IN,colo,SouthGrid DC,,Tier III,2017,TN-1,III,True
+HYD1,SouthGrid Hyderabad-1,Hyderabad,Telangana,IN,colo,SouthGrid DC,,Tier III,2021,TS-1,II,True
+PUN1,Halden GCC Pune Data Centre,Pune,Maharashtra,IN,captive,Halden GCC,ENT-GCC,Tier III,2014,MH-PUNE-1,III,True
+NOI1,Bharat Mercantile Bank DR Centre Noida,Noida,Uttar Pradesh,IN,captive,Bharat Mercantile Bank,ENT-BANK,Tier II,2009,UP-NCR-1,IV,False

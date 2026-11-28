@@ -1,0 +1,42 @@
+id,title,applies_to_asset_type,owner_team,time_limit_min,keywords
+RB-001,UPS output overload,ups,Facility Mgmt,30,ups ups output overload
+RB-002,UPS on battery,ups,NOC,60,ups ups on battery
+RB-003,UPS module fault,ups,Electrical Ops,45,ups ups module fault
+RB-004,UPS bypass transfer,ups,Facility Mgmt,45,ups ups bypass transfer
+RB-005,UPS fan failure,ups,Electrical Ops,20,ups ups fan failure
+RB-006,UPS maintenance bypass,ups,Mechanical Ops,30,ups ups maintenance bypass
+RB-007,Battery string overheating thermal alarm,battery_string,Facility Mgmt,45,battery string battery string overheating thermal alarm
+RB-008,Battery string low voltage,battery_string,NOC,45,battery string battery string low voltage
+RB-009,Battery string internal resistance high,battery_string,Mechanical Ops,20,battery string battery string internal resistance high
+RB-010,Battery string replacement,battery_string,Facility Mgmt,45,battery string battery string replacement
+RB-011,Battery string ground fault,battery_string,Electrical Ops,15,battery string battery string ground fault
+RB-012,PDU breaker trip,pdu,Facility Mgmt,20,pdu pdu breaker trip
+RB-013,PDU overload warning,pdu,Facility Mgmt,90,pdu pdu overload warning
+RB-014,PDU maintenance isolation,pdu,Electrical Ops,20,pdu pdu maintenance isolation
+RB-015,RPP loss of input,rpp,Electrical Ops,15,rpp rpp loss of input
+RB-016,RPP branch breaker trip,rpp,Mechanical Ops,45,rpp rpp branch breaker trip
+RB-017,Generator failed to start,generator,Electrical Ops,60,generator generator failed to start
+RB-018,Generator low fuel,generator,Electrical Ops,60,generator generator low fuel
+RB-019,Generator load test,generator,Facility Mgmt,90,generator generator load test
+RB-020,Generator overheating,generator,NOC,15,generator generator overheating
+RB-021,Generator paralleling fault,generator,Electrical Ops,45,generator generator paralleling fault
+RB-022,ATS failed to transfer,ats,Mechanical Ops,15,ats ats failed to transfer
+RB-023,ATS manual bypass,ats,Facility Mgmt,15,ats ats manual bypass
+RB-024,ATS test transfer,ats,Electrical Ops,20,ats ats test transfer
+RB-025,Chiller trip,chiller,NOC,45,chiller chiller trip
+RB-026,Chiller high condenser pressure,chiller,Mechanical Ops,15,chiller chiller high condenser pressure
+RB-027,Chiller vibration high,chiller,Electrical Ops,90,chiller chiller vibration high
+RB-028,Chiller changeover,chiller,Mechanical Ops,15,chiller chiller changeover
+RB-029,CRAH fan failure,crah,Mechanical Ops,15,crah crah fan failure
+RB-030,CRAH filter differential pressure high,crah,Facility Mgmt,20,crah crah filter differential pressure high
+RB-031,CRAH supply temperature high,crah,Facility Mgmt,45,crah crah supply temperature high
+RB-032,Cooling tower fan VFD fault,cooling_tower,Facility Mgmt,20,cooling tower cooling tower fan vfd fault
+RB-033,Cooling tower basin level low,cooling_tower,NOC,45,cooling tower cooling tower basin level low
+RB-034,Chilled water pump trip,pump,NOC,45,pump chilled water pump trip
+RB-035,Pump changeover,pump,Mechanical Ops,20,pump pump changeover
+RB-036,Utility voltage sag,feed,NOC,90,feed utility voltage sag
+RB-037,Utility feed loss,feed,Facility Mgmt,60,feed utility feed loss
+RB-038,Planned feed transfer,feed,Mechanical Ops,45,feed planned feed transfer
+RB-039,Tenant notification procedure,process,Electrical Ops,45,process tenant notification procedure
+RB-040,Change freeze and approval,process,NOC,15,process change freeze and approval
+RB-041,Switchover pre-check list,process,Mechanical Ops,45,process switchover pre-check list

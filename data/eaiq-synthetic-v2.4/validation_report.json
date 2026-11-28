@@ -1,0 +1,704 @@
+[
+ {
+  "id": "S1",
+  "area": "power chain",
+  "rule": "every rack has one power path per side its site is built with",
+  "violations": 0,
+  "checked": 2048,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S2",
+  "area": "power chain",
+  "rule": "every RPP is reachable from a utility feed",
+  "violations": 0,
+  "checked": 224,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S3",
+  "area": "power chain",
+  "rule": "A-side RPPs are fed only from feed A, B-side only from feed B (no cross-side leakage)",
+  "violations": 0,
+  "checked": 224,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S4",
+  "area": "cooling chain",
+  "rule": "every CRAH has an upstream pump and chiller",
+  "violations": 0,
+  "checked": 96,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S5",
+  "area": "cooling chain",
+  "rule": "every row is cooled by at least 2 CRAHs",
+  "violations": 0,
+  "checked": 118,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S6",
+  "area": "tenancy",
+  "rule": "every tenant with racks at a site has a contract there, and every contract has racks",
+  "violations": 0,
+  "checked": 34,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S7",
+  "area": "bridge",
+  "rule": "every on-prem application has each component placed on a server",
+  "violations": 0,
+  "checked": 80,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S8",
+  "area": "bridge",
+  "rule": "application runs only on servers at its primary site, owned by its own enterprise",
+  "violations": 0,
+  "checked": 1093,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S9",
+  "area": "DR",
+  "rule": "DR site holds racks of the same enterprise (recovery capacity exists)",
+  "violations": 0,
+  "checked": 32,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S10",
+  "area": "DR",
+  "rule": "every application with a DR site has its components placed on DR servers",
+  "violations": 0,
+  "checked": 32,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S11",
+  "area": "estate",
+  "rule": "SaaS applications carry no components, repos or pipelines",
+  "violations": 0,
+  "checked": 19,
+  "severity": "medium",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S12",
+  "area": "estate",
+  "rule": "every capability has at least one application",
+  "violations": 0,
+  "checked": 40,
+  "severity": "low",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S13",
+  "area": "estate",
+  "rule": "applications support only capabilities of their own enterprise",
+  "violations": 0,
+  "checked": 168,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "S14",
+  "area": "estate",
+  "rule": "application names are unique within an enterprise and readable",
+  "violations": 0,
+  "checked": 168,
+  "severity": "low",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "P1",
+  "area": "load",
+  "rule": "servers in a rack draw what the rack reports",
+  "violations": 0,
+  "checked": 462,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "P2",
+  "area": "load",
+  "rule": "no rack draws more than its rating",
+  "violations": 0,
+  "checked": 2048,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "P3",
+  "area": "telemetry",
+  "rule": "UPS load telemetry agrees with the rack load behind it (within 10 points)",
+  "violations": 0,
+  "checked": 90,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": "UPS load_pct should be derived from downstream rack load, not random"
+ },
+ {
+  "id": "P4",
+  "area": "asset",
+  "rule": "battery strings are within 1.3x of design life (replacement cycle keeps them in service)",
+  "violations": 0,
+  "checked": 180,
+  "severity": "medium",
+  "status": "PASS",
+  "examples": [],
+  "detail": "5 of 180 past design life"
+ },
+ {
+  "id": "P5",
+  "area": "asset",
+  "rule": "no asset installed before its site was commissioned or after the as-of date",
+  "violations": 0,
+  "checked": 887,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "P6",
+  "area": "power chain",
+  "rule": "UPS N+1 holds the hall design load on one side",
+  "violations": 0,
+  "checked": 16,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "P7",
+  "area": "cooling chain",
+  "rule": "CRAH N+1 holds the hall design load (MUM2 underbuild is planted and excluded)",
+  "violations": 0,
+  "checked": 16,
+  "severity": "medium",
+  "status": "PASS",
+  "examples": [],
+  "detail": "planted exceptions seen: ['MUM2-HALL-H1', 'MUM2-HALL-H2', 'MUM2-HALL-H3', 'MUM2-HALL-H4']"
+ },
+ {
+  "id": "P8",
+  "area": "capacity",
+  "rule": "rated kW sold per hall does not exceed 1.15x hall design load (MUM2 H2 oversold is planted and excluded)",
+  "violations": 0,
+  "checked": 16,
+  "severity": "medium",
+  "status": "PASS",
+  "examples": [],
+  "detail": {
+   "MUM2-HALL-H2": 1.28
+  }
+ },
+ {
+  "id": "P9",
+  "area": "capacity",
+  "rule": "measured hall load stays under hall design load",
+  "violations": 0,
+  "checked": 16,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "P10",
+  "area": "telemetry",
+  "rule": "latest PUE-table IT load matches summed rack load (within 15%)",
+  "violations": 0,
+  "checked": 6,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": {
+   "CHN1": [
+    970,
+    970
+   ],
+   "HYD1": [
+    1142,
+    1154
+   ],
+   "MUM2": [
+    2289,
+    2297
+   ],
+   "MUM1": [
+    1664,
+    1669
+   ],
+   "PUN1": [
+    803,
+    813
+   ],
+   "NOI1": [
+    410,
+    393
+   ]
+  }
+ },
+ {
+  "id": "P11",
+  "area": "telemetry",
+  "rule": "PUE between 1.2 and 2.2",
+  "violations": 0,
+  "checked": 144,
+  "severity": "low",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "T1",
+  "area": "time",
+  "rule": "no pipeline run, deployment or incident is dated after the as-of time",
+  "violations": 0,
+  "checked": 8847,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "T2",
+  "area": "time",
+  "rule": "incident resolved after opened; contract end after start; booking end after start",
+  "violations": 0,
+  "checked": 219,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "T3",
+  "area": "time",
+  "rule": "a component is pinned to a technology version no earlier than that version was released",
+  "violations": 0,
+  "checked": 511,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "T4",
+  "area": "time",
+  "rule": "repos with commits in the last 90 days have a last commit inside 90 days (and the reverse)",
+  "violations": 0,
+  "checked": 244,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "T5",
+  "area": "time",
+  "rule": "EOL status equals the dated rule as of 27 Nov 2026",
+  "violations": 0,
+  "checked": 447,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D1",
+  "area": "cloud",
+  "rule": "cloud service names belong to the account provider",
+  "violations": 0,
+  "checked": 371,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D2",
+  "area": "cloud",
+  "rule": "billing table carries the FOCUS columns EAiQ relies on",
+  "violations": 0,
+  "checked": 9,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D3",
+  "area": "cost",
+  "rule": "a cloud application costs at least its annualised cloud bill to run",
+  "violations": 0,
+  "checked": 69,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": "application run cost must include its cloud spend"
+ },
+ {
+  "id": "D4",
+  "area": "compliance",
+  "rule": "payment-data apps of the bank and Zenith are subject to the RBI localisation rule; client-confidential apps to the client rule",
+  "violations": 0,
+  "checked": 168,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D5",
+  "area": "compliance",
+  "rule": "every in-India-only application is hosted in India or an Indian data centre",
+  "violations": 0,
+  "checked": 0,
+  "severity": "info",
+  "status": "PASS",
+  "examples": [],
+  "detail": "see Q21 for the planted breaches"
+ },
+ {
+  "id": "D6",
+  "area": "incidents",
+  "rule": "a deployment-caused incident is on the deployed application and opens after the deployment",
+  "violations": 0,
+  "checked": 153,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D7",
+  "area": "servers",
+  "rule": "servers hosting no component (idle capacity) are under 25% of enterprise servers",
+  "violations": 0,
+  "checked": 3,
+  "severity": "medium",
+  "status": "PASS",
+  "examples": [],
+  "detail": {
+   "ENT-BANK": 0.15,
+   "ENT-GCC": 0.15,
+   "ENT-ZEN": 0.14
+  }
+ },
+ {
+  "id": "D8",
+  "area": "alerts",
+  "rule": "alert targets exist and are not raised after the as-of time",
+  "violations": 0,
+  "checked": 23,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D9",
+  "area": "maintenance",
+  "rule": "drifting battery strings have an elevated internal-resistance reading on record",
+  "violations": 0,
+  "checked": 4,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D10",
+  "area": "cost",
+  "rule": "colo price per kW-month stays within 5,000 to 15,000 INR (illustrative range)",
+  "violations": 0,
+  "checked": 32,
+  "severity": "low",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D11",
+  "area": "bridge",
+  "rule": "cloud applications are not placed on on-prem servers",
+  "violations": 0,
+  "checked": 1093,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D12",
+  "area": "tenancy",
+  "rule": "every site an application runs or recovers at has a contract or ownership for that enterprise",
+  "violations": 0,
+  "checked": 168,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "X1",
+  "area": "tenancy",
+  "rule": "captive sites hold racks of their owner only",
+  "violations": 0,
+  "checked": 2,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "X2",
+  "area": "design",
+  "rule": "every Tier III site is dual-fed; Tier II is single path",
+  "violations": 0,
+  "checked": 6,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "X3",
+  "area": "DR",
+  "rule": "DR site differs from primary and from the primary city",
+  "violations": 0,
+  "checked": 32,
+  "severity": "medium",
+  "status": "PASS",
+  "examples": [],
+  "detail": "same-metro DR (Mumbai to Navi Mumbai) is reported by Q22, not blocked here"
+ },
+ {
+  "id": "D13",
+  "area": "alerts",
+  "rule": "every thermal alert is backed by out-of-range telemetry on its target (CRAH above 24 C, rack inlet above 27 C)",
+  "violations": 0,
+  "checked": 8,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D14",
+  "area": "alerts",
+  "rule": "low-fuel alerts exist exactly for generators below 36 h autonomy",
+  "violations": 0,
+  "checked": 33,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D15",
+  "area": "telemetry",
+  "rule": "after the PDU B2 trip its load is zero and the surviving peer A2 carries about double",
+  "violations": 0,
+  "checked": 1,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "D16",
+  "area": "incidents",
+  "rule": "every critical live alert root has an open incident",
+  "violations": 0,
+  "checked": 2,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "F1",
+  "area": "power chain",
+  "rule": "after losing one side and one UPS unit on the other, the remaining units carry the measured hall load with 10% headroom",
+  "violations": 0,
+  "checked": 16,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "F2",
+  "area": "power chain",
+  "rule": "battery strings behind each UPS add up to at least the UPS rating (ride-through can be met)",
+  "violations": 0,
+  "checked": 90,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "F3",
+  "area": "power chain",
+  "rule": "every RPP can carry 80% of the rated kW of the racks behind it (MUM2 H2 and H4 are planted exceptions)",
+  "violations": 0,
+  "checked": 224,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "F4",
+  "area": "cooling chain",
+  "rule": "chillers with one unit out still remove 1.1 x the design IT load (heat of losses included; MUM2 planted)",
+  "violations": 0,
+  "checked": 6,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "F7",
+  "area": "power chain",
+  "rule": "generators on each side with one unit out carry 1.3 x design IT load (IT plus cooling)",
+  "violations": 0,
+  "checked": 12,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "F8",
+  "area": "power chain",
+  "rule": "every N+1 group has more units than it needs",
+  "violations": 0,
+  "checked": 887,
+  "severity": "medium",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "F5",
+  "area": "power chain",
+  "rule": "at dual-fed sites no single electrical asset failure drops a rack",
+  "violations": 0,
+  "checked": 5,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "F6",
+  "area": "cooling chain",
+  "rule": "at dual-fed sites no single power or cooling failure leaves a row without cooling (power-to-cooling dependency included)",
+  "violations": 0,
+  "checked": 5,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "F6b",
+  "area": "cooling chain",
+  "rule": "after any single failure the live chillers still cover the design IT load (MUM2 planted)",
+  "violations": 0,
+  "checked": 5,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "F6c",
+  "area": "cooling chain",
+  "rule": "after any single failure each hall still has CRAH capacity for its design IT load (MUM2 planted)",
+  "violations": 0,
+  "checked": 16,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ },
+ {
+  "id": "C1",
+  "area": "lineage",
+  "rule": "every on-prem application traces component > server > rack > RPP > feed on every power side",
+  "violations": 0,
+  "checked": 80,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": "interdependency completeness"
+ },
+ {
+  "id": "C2",
+  "area": "lineage",
+  "rule": "every cloud application traces to an account and to billed resources",
+  "violations": 0,
+  "checked": 69,
+  "severity": "high",
+  "status": "PASS",
+  "examples": [],
+  "detail": null
+ }
+]

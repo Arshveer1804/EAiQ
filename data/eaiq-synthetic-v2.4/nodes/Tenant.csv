@@ -1,0 +1,20 @@
+id,name,kind,tier,base_util,enterprise_id
+T-BANK,Bharat Mercantile Bank,enterprise,gold,0.62,ENT-BANK
+T-GCC,Halden Global Services India,enterprise,gold,0.52,ENT-GCC
+T-ZEN,Zenith Commerce,enterprise,silver,0.7,ENT-ZEN
+T-AARAV,Aarav Cloud Systems,cloud,gold,0.74,
+T-BRIGHT,Brightpath Telecom,telco,gold,0.66,
+T-INDUS,Indus Payments,fintech,gold,0.6,
+T-EVEREST,Everest Insurance,insurance,gold,0.5,
+T-COBALT,Cobalt Retail Group,retail,silver,0.45,
+T-FALCON,Falcon Media Networks,media,silver,0.55,
+T-NIMBUS,Nimbus Analytics,analytics,bronze,0.48,
+T-DHRUV,Dhruv Logistics,logistics,bronze,0.4,
+T-LOTUS,Lotus Hospitality,hospitality,bronze,0.35,
+T-GANDIVA,Gandiva AI Labs,ai,silver,0.86,
+T-HELIX,Helix Pharma IT,pharma,silver,0.5,
+T-MANDALA,Mandala Gaming,gaming,bronze,0.58,
+T-JALADHI,Jaladhi Energy,energy,silver,0.5,
+T-KAVERI,Kaveri Education Trust,education,bronze,0.3,
+T-PRAGATI,Pragati State e-Gov,government,gold,0.55,
+T-ORBIT,Orbit Satellite Ground Services,telco,silver,0.5,

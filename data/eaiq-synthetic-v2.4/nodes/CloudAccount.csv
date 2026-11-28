@@ -1,0 +1,9 @@
+id,enterprise_id,provider,region,country
+ACCT-BANK-1,ENT-BANK,gcp,asia-south1,IN
+ACCT-BANK-2,ENT-BANK,gcp,asia-south2,IN
+ACCT-BANK-3,ENT-BANK,gcp,asia-southeast1,SG
+ACCT-GCC-1,ENT-GCC,azure,centralindia,IN
+ACCT-GCC-2,ENT-GCC,azure,westeurope,NL
+ACCT-ZEN-1,ENT-ZEN,aws,ap-south-1,IN
+ACCT-ZEN-2,ENT-ZEN,aws,ap-southeast-1,SG
+ACCT-ZEN-3,ENT-ZEN,gcp,asia-south1,IN
