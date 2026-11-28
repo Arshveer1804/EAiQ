@@ -75,7 +75,7 @@ export const AGENT_EXTRAS: Record<string, AgentExtras> = {
       },
     ],
     reads: [
-      { title: "Alarms and telemetry", items: ["BMS and EMS alarms", "EPMS power chain", "NMS network health", "Rack PDU sensors", "Wired and wireless environmental sensors"] },
+      { title: "Alarms and telemetry", items: ["BMS and EMS alarms", "EPMS power chain", "NMS network health", "Rack PDU sensors", "Wired and wireless environmental sensors", "Open protocols: BACnet, Modbus, SNMP"] },
       { title: "Context", items: ["DCIM asset register and connections", "Tenant contracts and SLA terms", "Runbook library"] },
       { title: "Writes, only after approval", items: ["ITSM incident"] },
     ],
@@ -119,6 +119,7 @@ export const AGENT_EXTRAS: Record<string, AgentExtras> = {
         title: "Count capacity honestly",
         blurb: "Four resources, counted on what the equipment really does, not what the label says.",
         items: [
+          { t: "Load-shift watch", d: "Flags a rack whose load drifts from one power side to the other, so redundancy is not quietly eroded between reviews.", kind: "engine", term: "Power redundancy" },
           { t: "Faceplate, de-rated, measured", d: "Budgets come from measured peaks and de-rating, so a rack is not held back by a number nobody ever reaches.", kind: "engine", term: "De-rated capacity" },
           { t: "Stranded capacity", d: "Finds power, cooling or space you have paid for but cannot use because another resource runs out first.", kind: "engine", term: "Stranded capacity" },
           { t: "Power, cooling, space, weight", d: "Each is counted on its own. The first to run out sets the limit, and the planner says which.", kind: "engine", term: "Capacity planning" },
@@ -202,7 +203,7 @@ export const AGENT_EXTRAS: Record<string, AgentExtras> = {
       },
     ],
     reads: [
-      { title: "Condition signals", items: ["UPS and battery monitoring", "BMS and EMS", "EPMS power chain", "Rack and floor sensors"] },
+      { title: "Condition signals", items: ["UPS and battery monitoring", "BMS and EMS", "EPMS power chain", "Rack and floor sensors", "Open protocols: BACnet, Modbus, SNMP"] },
       { title: "History", items: ["Maintenance and work-order records", "Past incidents and root causes"] },
       { title: "Asset facts", items: ["Make and model", "Design life", "Replacement cost and lead time"] },
     ],
@@ -245,6 +246,7 @@ export const AGENT_EXTRAS: Record<string, AgentExtras> = {
         title: "Pick the safest time",
         blurb: "A date chosen by evidence, not by whoever is free.",
         items: [
+          { t: "Change-window control", d: "Checks a proposed change against approved windows, freeze periods and tenant notice before it can be scheduled.", kind: "engine", term: "Change management" },
           { t: "Ranked windows over 14 days", d: "Each window scored on load, tenants affected and SLA clocks.", kind: "engine" },
           { t: "Calendar clashes", d: "Spots other bookings on the same asset or its neighbours.", kind: "engine" },
           { t: "SLA exposure per window", d: "The money at risk if something goes wrong in that window.", kind: "engine" },
@@ -397,6 +399,7 @@ export const AGENT_EXTRAS: Record<string, AgentExtras> = {
         title: "Know every application",
         blurb: "A portfolio view built from the graph, not from a survey.",
         items: [
+          { t: "SaaS and licence overlap", d: "Finds subscriptions that overlap or sit unused, so they can be consolidated or retired as part of the same portfolio decision.", kind: "engine", term: "SaaS rationalisation" },
           { t: "Stack profile", d: "Languages, frameworks, runtimes and hosting for each application, read from the code and the cloud account.", kind: "engine", term: "Application portfolio" },
           { t: "Debt in hours", d: "Technical debt counted as the hours to fix it, so it can be compared with the cost of a change.", kind: "engine", term: "Technical debt" },
           { t: "Cloud readiness", d: "How far each application is from running well on the target platform, and what stands in the way.", kind: "engine", term: "Cloud readiness" },
@@ -425,7 +428,7 @@ export const AGENT_EXTRAS: Record<string, AgentExtras> = {
       },
     ],
     reads: [
-      { title: "Application facts", items: ["Code and dependency graph", "CMDB and application inventory", "Cloud accounts and billing", "Architecture standards"] },
+      { title: "Application facts", items: ["Code and dependency graph", "CMDB and application inventory", "Cloud accounts and billing", "SaaS and licence records", "Architecture standards"] },
       { title: "Decision records", items: ["Past architecture decisions", "Waivers and exceptions", "Capability map"] },
     ],
     terms: [
