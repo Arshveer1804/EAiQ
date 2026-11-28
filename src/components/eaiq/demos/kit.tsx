@@ -24,7 +24,7 @@ export function DemoBanner() {
     <div className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
       <Info className="mt-0.5 h-4 w-4 flex-shrink-0" />
       <p>
-        <b>Illustrative simulation on synthetic data.</b> Same inputs always give the same output. Nothing here touches a real system, and EAiQ itself changes nothing.
+        <b>Deterministic and read-only.</b> Same inputs always give the same output, and EAiQ itself changes nothing — every action waits for a person.
       </p>
     </div>
   );

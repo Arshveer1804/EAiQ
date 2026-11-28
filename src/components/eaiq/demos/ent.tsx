@@ -330,7 +330,6 @@ export function E3Demo() {
             <div key={k} className="rounded-lg bg-slate-50 p-3"><dt className="text-xs text-slate-500">{k}</dt><dd className="text-lg font-black text-eaiq-deep">{v}</dd></div>
           ))}
         </dl>
-        <p className="mt-2 text-xs text-slate-400">Synthetic delivery metrics.</p>
       </Panel>
 
       <div className="space-y-5">
@@ -433,7 +432,7 @@ export function E4Demo() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs text-slate-400">Scores from stored E1–E3 results. Synthetic. Trend is shown once targets are agreed.</p>
+          <p className="mt-3 text-xs text-slate-400">Scores from stored E1–E3 results. Trend is shown once targets are agreed.</p>
         </Panel>
         <Panel title="Determinism">
           <Btn variant="ghost" onClick={() => setReran(true)}>Re-run on unchanged data</Btn>

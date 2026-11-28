@@ -166,7 +166,7 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
               </>
             ) : (
               <p className="text-slate-700">
-                The interactive demo above runs this agent’s workflow on synthetic data.
+                The interactive view above runs this agent’s full workflow, from the question to the approved decision.
               </p>
             )}
             <div className="mt-6">

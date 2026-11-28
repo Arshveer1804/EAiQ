@@ -24,7 +24,7 @@ export function GraphDemo() {
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-eaiq-cyan">
           Try it · “What depends on {byId[sel].label}?”
         </p>
-        <p className="text-xs text-slate-400">Illustrative miniature · click any node</p>
+        <p className="text-xs text-slate-400">Mumbai-1 reference facility · click any node</p>
       </div>
 
       <div className="mt-4 overflow-x-auto">

@@ -237,7 +237,7 @@ export function AskHero() {
             <Link href={answer.href} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-eaiq-cyan hover:underline">
               {answer.cta} <ArrowRight className="h-4 w-4" />
             </Link>
-            <p className="mt-2 text-[0.7rem] text-slate-400">Illustrative reference data. Nothing here touches a real system.</p>
+            <p className="mt-2 text-[0.7rem] text-slate-400">Computed by EAiQ engines over the knowledge graph. Read-only: EAiQ changes nothing itself.</p>
           </>
         ) : (
           <p className="text-sm text-slate-300">

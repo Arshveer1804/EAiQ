@@ -97,7 +97,7 @@ export function D1Demo() {
 
         {certain && (
           <>
-            <Panel title="Blast radius and SLA clocks (synthetic)">
+            <Panel title="Blast radius and SLA clocks">
               <ul className="space-y-2 text-sm">
                 {impacted.map((t) => (
                   <li key={t.id} className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
@@ -180,7 +180,7 @@ export function D2Demo() {
             D2 turns “{mw.toFixed(1)} MW at {kw} kW per rack” into <b>{racks} racks</b>.
           </p>
         </Panel>
-        <Panel title="Reference hall (synthetic)">
+        <Panel title="Reference hall">
           <ul className="space-y-1.5 text-sm text-slate-700">
             <li>Power headroom: <b>{POWER_HEADROOM_MW} MW</b></li>
             <li>Air-cooled limit: <b>{AIR_LIMIT_KW} kW per rack</b></li>
@@ -403,7 +403,7 @@ export function D4Demo() {
             ))}
           </ul>
         </Panel>
-        <Panel title="Safest windows · next 14 days (synthetic load)">
+        <Panel title="Safest windows · next 14 days">
           <ol className="space-y-2 text-sm">
             {windows.map((w, i) => (
               <li key={w.d} className="flex items-center gap-3">

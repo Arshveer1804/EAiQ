@@ -71,9 +71,9 @@ export const AGENTS: EaiqAgent[] = [
       { t: "Human gate", d: "The on-call engineer takes uncertain causes. An ITSM incident goes out only after confirmation." },
       { t: "Outcome", d: "One incident with ranked causes, blast radius and a per-tenant SLA clock. Every action is written to the audit log." },
     ],
-    scenario: { label: "Seeded alert storm", text: "The storm resolves to one root cause, with the right tenants and their SLA clocks." },
+    scenario: { label: "Reference alert storm", text: "The storm resolves to one root cause, with the right tenants and their SLA clocks." },
     features: ["Event correlation", "Incident command", "AI briefing and copilot"],
-    proof: "The seeded alert storm resolves to one root cause with the right tenants and SLA clocks.",
+    proof: "The reference alert storm resolves to one root cause with the right tenants and SLA clocks.",
     live: [{ label: "AIOps Sentry · correlation console", href: "/agents/aiops-sentry/console/correlation" }],
   },
   {
