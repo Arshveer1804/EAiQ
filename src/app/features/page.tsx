@@ -7,7 +7,7 @@ import { CtaLink, Heading, Kicker, PageHero } from "@/components/eaiq/ui";
 import { FEATURES, type FeaturePack } from "@/data/eaiqFeatures";
 
 export const metadata: Metadata = {
-  title: "EAiQ Features — 24 features, each one proven",
+  title: `EAiQ Features — ${FEATURES.length} features, each one proven`,
   description: "Every EAiQ feature states what the user gets and how it is proven.",
 };
 
@@ -23,7 +23,7 @@ export default function FeaturesPage() {
       <PageHero
         crumbs={[{ label: "EAiQ", href: "/" }, { label: "Features" }]}
         kicker="What you get"
-        title={<>24 features. <span className="text-eaiq-cyan">Each one proven.</span></>}
+        title={<>{FEATURES.length} features. <span className="text-eaiq-cyan">Each one proven.</span></>}
         lead="Every feature states what the user gets and how it is proven, so nothing ships on a promise. Open any feature to see the agents behind it and try it."
       >
         <CtaLink href="#dc">Data center</CtaLink>

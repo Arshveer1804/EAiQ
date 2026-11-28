@@ -26,6 +26,7 @@ export const FEATURES: EaiqFeature[] = [
   f("dc", "Incident command", ["D1"], "Acknowledge and assign; an SLA clock per tenant with time to threshold and penalty exposure; an analyst brief.", "Every action is written to the audit log."),
   f("dc", "AI briefing and copilot", [], "Daily, incident, risk and switchover briefs, and a question box such as “What depends on UPS-1?”.", "A template answer appears with Gemini off; any stray number is rejected."),
   f("dc", "Platform, access and audit", [], "Email and Microsoft sign-in, four roles enforced on every server route, and an audit log exportable to CSV.", "Each role sees and does only what it should."),
+  f("dc", "Quality and handover", [], "Commissioning tracked from L1 factory tests to the L5 integrated systems test; every asset checked for test records, serials, drawings and manuals; snags tracked by contractor; a TCCC readiness score before the hall is accepted.", "The hall is not accepted until data accuracy passes."),
   f("dc", "Semantic search", ["S1"], "“Battery getting hot” returns ranked runbooks and incidents, each with a reason and a link.", "The right runbooks come back, with reasons."),
   f("dc", "Advisory grounding", ["S1"], "Public advisories for a component’s make and model, with source link and date, labelled external.", "Built only after every Must item passes acceptance."),
 

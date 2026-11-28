@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { CtaLink } from "./ui";
 import { agentPath, agentsByPack, type EaiqAgent } from "@/data/eaiq";
+import { FEATURES } from "@/data/eaiqFeatures";
 import { FeatureShowcase } from "./FeatureShowcase";
 
 function Kicker({ n, children, dark }: { n: string; children: React.ReactNode; dark?: boolean }) {
@@ -259,7 +260,7 @@ export function Features() {
     <section id="features" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
         <Kicker n="07">What you get</Kicker>
-        <Heading>From the CEO command view to the release gate: 24 features, each one proven.</Heading>
+        <Heading>From the CEO command view to the release gate: {FEATURES.length} features, each one proven.</Heading>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">
           Every feature states what the user gets and how it is proven, so nothing ships on a promise.
         </p>

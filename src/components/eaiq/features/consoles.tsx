@@ -8,6 +8,10 @@ import { SwitchoverConsole } from "./SwitchoverConsole";
 import { IncidentCommandConsole } from "./IncidentCommandConsole";
 import { CopilotConsole } from "./CopilotConsole";
 
+import { TrustConsole } from "./TrustConsole";
+import { HandoverConsole } from "./HandoverConsole";
+import { SearchConsole } from "./SearchConsole";
+import { AdvisoryConsole } from "./AdvisoryConsole";
 /** Working console per feature, keyed by FeatureDetail.console. */
 export const CONSOLES: Record<string, ComponentType> = {
   "command-view": CommandViewConsole,
@@ -18,4 +22,8 @@ export const CONSOLES: Record<string, ComponentType> = {
   "switchover": SwitchoverConsole,
   "incident-command": IncidentCommandConsole,
   "copilot": CopilotConsole,
+  "trust": TrustConsole,
+  "handover": HandoverConsole,
+  "search": SearchConsole,
+  "advisory": AdvisoryConsole,
 };
