@@ -56,6 +56,9 @@ export default function PlatformPage() {
           <div className="mt-10">
             <GraphDemo />
           </div>
+          <div className="mt-6">
+            <CtaLink href="/knowledge-graph">See the full ontology and traversal paths</CtaLink>
+          </div>
           <Takeaway dark>
             The reference facility graph holds 148 components and 220 links, so the same question
             works at real scale: upstream, downstream, path, tenant and redundancy-peer.

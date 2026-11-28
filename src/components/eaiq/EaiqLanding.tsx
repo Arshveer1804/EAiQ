@@ -882,7 +882,10 @@ function Watch() {
           <GraphDemo />
         </div>
         <div className="mt-8">
-          <Link href="/platform" className="inline-flex items-center gap-2 font-bold text-eaiq-cyan hover:underline">
+          <Link href="/knowledge-graph" className="inline-flex items-center gap-2 font-bold text-eaiq-cyan hover:underline">
+            Explore the full ontology: 28 types, 41 relationships <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link href="/platform" className="ml-6 inline-flex items-center gap-2 font-bold text-slate-300 hover:text-white hover:underline">
             More on the intelligence layer <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -964,6 +967,7 @@ export function EaiqFooter() {
           </div>
           <FooterCol title="Platform" links={[
             { href: "/platform", label: "The intelligence layer" },
+            { href: "/knowledge-graph", label: "Knowledge graph" },
             { href: "/platform/knowledge", label: "S1 Knowledge" },
             { href: "/platform/graph-curator", label: "S2 Graph curator" },
             { href: "/features", label: "All features" },
@@ -972,6 +976,7 @@ export function EaiqFooter() {
           <FooterCol title="Data Center Suite" links={[{ href: "/data-center", label: "Overview" }, ...dc]} />
           <FooterCol title="Enterprise Suite" links={[{ href: "/enterprise", label: "Overview" }, ...ent]} />
           <FooterCol title="Try it" links={[
+            { href: "/knowledge-graph/traversal/feed-failure", label: "Feed-failure traversal" },
             { href: "/data-center/change-switchover/demo", label: "Switchover planner" },
             { href: "/data-center/capacity-twin/demo", label: "Capacity fit check" },
             { href: "/enterprise/portfolio-architecture/demo", label: "7R portfolio" },

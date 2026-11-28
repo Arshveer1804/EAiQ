@@ -6,6 +6,7 @@ const LINKS = [
   { href: "/platform", label: "The platform" },
   { href: "/data-center", label: "Data center" },
   { href: "/enterprise", label: "Enterprise" },
+  { href: "/knowledge-graph", label: "Knowledge graph" },
   { href: "/features", label: "Features" },
   { href: "/marketplace", label: "Agent Library" },
 ];
@@ -30,7 +31,7 @@ export function EaiqHeader() {
       <div className="flex items-center justify-between gap-6 py-3 pl-4 pr-6 sm:pl-6">
         <BrandLockup />
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="text-sm font-semibold text-slate-300 transition-colors hover:text-white">
               {l.label}
@@ -46,7 +47,7 @@ export function EaiqHeader() {
             Meet the agents
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
-          <details className="relative md:hidden">
+          <details className="relative lg:hidden">
             <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg text-white hover:bg-white/10 [&::-webkit-details-marker]:hidden">
               <Menu className="h-5 w-5" />
               <span className="sr-only">Menu</span>
