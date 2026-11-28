@@ -119,7 +119,7 @@ export function PackPage({
                     <p className="flex items-start gap-2"><UserCheck className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-orange-500" />{a.person}</p>
                   </div>
                   <p className="mt-auto flex items-center gap-1.5 pt-5 text-sm font-bold text-eaiq-bright">
-                    See the workflow and demo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    See the live workflow <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </p>
                 </Link>
               </Reveal>

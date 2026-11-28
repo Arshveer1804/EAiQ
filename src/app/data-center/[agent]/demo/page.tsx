@@ -10,7 +10,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ agent: string }> }): Promise<Metadata> {
   const a = findAgent("dc", (await params).agent);
-  return a ? { title: `EAiQ ${a.code} interactive demo — ${a.name}`, description: a.scenario.text } : {};
+  return a ? { title: `EAiQ ${a.code} live workflow — ${a.name}`, description: a.scenario.text } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ agent: string }> }) {

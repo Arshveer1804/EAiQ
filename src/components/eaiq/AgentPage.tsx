@@ -24,7 +24,7 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
         title={agent.headline}
         lead={agent.does}
       >
-        <CtaLink href={`${agentPath(agent)}/demo`}>Try the interactive demo</CtaLink>
+        <CtaLink href={`${agentPath(agent)}/demo`}>Open the live workflow</CtaLink>
         <span className={`rounded-full px-4 py-1.5 text-sm font-black text-white ${pack.chip}`}>{agent.code}</span>
         <span className="rounded-full border border-white/25 px-4 py-1.5 text-sm font-semibold">{agent.name}</span>
         {agent.note && (
@@ -143,7 +143,7 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
               href={`${agentPath(agent)}/demo`}
               className="mb-4 flex items-center justify-between rounded-xl bg-eaiq-bright px-5 py-4 font-bold text-white transition-colors hover:bg-eaiq-blue"
             >
-              Try the {agent.code} interactive demo
+              Open the {agent.code} live workflow
               <ArrowRight className="h-4 w-4" />
             </Link>
             {agent.live?.length ? (

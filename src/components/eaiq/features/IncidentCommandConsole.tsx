@@ -85,9 +85,9 @@ export function IncidentCommandConsole() {
         </div>
 
         <div className="cx-panel">
-          <p className="cx-label mb-3">Timeline · what, and why</p>
+          <p className="cx-label mb-3">Timeline · newest first · what, and why</p>
           <div className="max-h-72 space-y-2 overflow-y-auto">
-            {log.map((e, i) => (
+            {[...log].reverse().map((e, i) => (
               <div key={i} className="border-l-2 border-eaiq-cyan/50 pl-3 text-xs">
                 <p><span className="font-mono text-slate-400">{e.t}</span> <b>{e.a}</b></p>
                 <p className="text-slate-400">Why: {e.why}</p>

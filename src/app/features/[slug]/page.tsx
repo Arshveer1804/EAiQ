@@ -37,7 +37,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         lead={detail?.oneLine ?? f.gets}
       >
         {first ? (
-          <CtaLink href={`${agentPath(first)}/demo`}>Try it: {first.code} interactive demo</CtaLink>
+          <CtaLink href={`${agentPath(first)}/demo`}>Open the {first.code} live workflow</CtaLink>
         ) : (
           <CtaLink href="/platform">See how the platform delivers it</CtaLink>
         )}
@@ -79,7 +79,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
                   <p className="mt-3 text-slate-600">{a.does}</p>
                   <div className="mt-5 flex flex-wrap gap-4 text-sm font-bold">
                     <Link href={agentPath(a)} className="inline-flex items-center gap-1.5 text-eaiq-bright hover:underline">Workflow <ArrowRight className="h-4 w-4" /></Link>
-                    <Link href={`${agentPath(a)}/demo`} className="inline-flex items-center gap-1.5 text-eaiq-bright hover:underline">Interactive demo <ArrowRight className="h-4 w-4" /></Link>
+                    <Link href={`${agentPath(a)}/demo`} className="inline-flex items-center gap-1.5 text-eaiq-bright hover:underline">Live workflow <ArrowRight className="h-4 w-4" /></Link>
                   </div>
                 </div>
               ))}
