@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
 import { NODES, blastRadius } from "@/lib/eaiq/graph";
-import { ApprovalGate, AuditLog, Bar, Btn, Panel, Pill, Slider, Sparkline, useAudit } from "./kit";
+import { ApprovalGate, AuditLog, Bar, Btn, Panel, Pill, Slider, Sparkline, useAudit, useQueryParam } from "./kit";
 
 /* ───────────────────────── D1 · Correlation and incident ───────────────────────── */
 
@@ -133,11 +133,13 @@ export function D1Demo() {
 export const POWER_HEADROOM_MW = 1.2;
 export const AIR_LIMIT_KW = 40;
 export const HALL_SLOTS = 48;
-const UPS_MODULE_MW = 0.4;
+export const UPS_MODULE_MW = 0.4;
 
 export function D2Demo() {
-  const [mw, setMw] = useState(2.0);
-  const [kw, setKw] = useState(60);
+  const qMw = Number(useQueryParam("mw"));
+  const qKw = Number(useQueryParam("kw"));
+  const [mw, setMw] = useState(qMw >= 0.2 && qMw <= 4 ? qMw : 2.0);
+  const [kw, setKw] = useState(qKw >= 10 && qKw <= 120 ? qKw : 60);
 
   const racks = Math.ceil((mw * 1000) / kw);
   const checks = {
@@ -273,7 +275,8 @@ export function drift(data: number[]) {
 
 export function D3Demo() {
   const { log, add } = useAudit();
-  const [sel, setSel] = useState("b07");
+  const qAsset = useQueryParam("asset");
+  const [sel, setSel] = useState(ASSETS.some((a) => a.id === qAsset) ? (qAsset as string) : "b07");
 
   const rows = ASSETS.map((a) => {
     const d = drift(a.data);
@@ -350,7 +353,8 @@ const OPTIONS = ["fa", "fb", "u1", "u2", "pa", "pb"].map((id) => NODES.find((n) 
 
 export function D4Demo() {
   const { log, add } = useAudit();
-  const [asset, setAsset] = useState("fa");
+  const qAsset = useQueryParam("asset");
+  const [asset, setAsset] = useState(OPTIONS.some((o) => o.id === qAsset) ? (qAsset as string) : "fa");
   const { status, affected } = useMemo(() => blastRadius(asset), [asset]);
 
   const lost = affected.filter((n) => status[n.id] === "lost");

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Check, Info, ScrollText, UserCheck } from "lucide-react";
 
 export interface AuditEntry {
@@ -223,4 +224,9 @@ export function Slider({
       />
     </label>
   );
+}
+
+/** A query-string value (for deep links like ?asset=pb), or null. Needs a Suspense boundary above it. */
+export function useQueryParam(name: string): string | null {
+  return useSearchParams().get(name);
 }

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Reveal } from "./Reveal";
 import { CtaLink, Crumbs } from "./ui";
 import { DemoBanner } from "./demos/kit";
@@ -27,7 +28,7 @@ export function DemoPage({ agent }: { agent: EaiqAgent }) {
       <section className="bg-slate-50 py-10">
         <div className="mx-auto max-w-7xl space-y-5 px-6">
           <DemoBanner />
-          <Reveal>{Demo ? <Demo /> : null}</Reveal>
+          <Reveal>{Demo ? <Suspense fallback={null}><Demo /></Suspense> : null}</Reveal>
           <div className="flex flex-wrap gap-3 pt-4">
             <CtaLink href={agentPath(agent)} variant="solid">Back to the {agent.code} workflow</CtaLink>
             <CtaLink href="/platform" variant="solid">See the intelligence layer</CtaLink>

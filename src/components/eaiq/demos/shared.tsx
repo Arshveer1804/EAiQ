@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { ApprovalGate, AuditLog, Bar, Panel, Pill, useAudit } from "./kit";
+import { ApprovalGate, AuditLog, Bar, Panel, Pill, useAudit, useQueryParam } from "./kit";
 
 /* ───────────────────────── S1 · Knowledge ───────────────────────── */
 
@@ -47,7 +47,8 @@ function tokens(s: string) {
 }
 
 export function S1Demo() {
-  const [q, setQ] = useState("Battery getting hot");
+  const qText = useQueryParam("q");
+  const [q, setQ] = useState(qText && qText.length <= 80 ? qText : "Battery getting hot");
   const [mode, setMode] = useState<"dc" | "ent">("dc");
   const THRESH = 0.34;
 

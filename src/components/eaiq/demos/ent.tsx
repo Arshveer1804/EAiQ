@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
-import { ApprovalGate, AuditLog, Bar, Btn, Panel, Pill, Slider, useAudit } from "./kit";
+import { ApprovalGate, AuditLog, Bar, Btn, Panel, Pill, Slider, useAudit, useQueryParam } from "./kit";
 
 /* ───────────────────────── E1 · Portfolio and architecture ───────────────────────── */
 
@@ -60,7 +60,8 @@ export function score7R(a: App): Record<RPath, number> {
 
 export function E1Demo() {
   const { log, add } = useAudit();
-  const [sel, setSel] = useState("crm");
+  const qApp = useQueryParam("app");
+  const [sel, setSel] = useState(APPS.some((a) => a.id === qApp) ? (qApp as string) : "crm");
   const [approved, setApproved] = useState<Record<string, RPath>>({});
   const app = APPS.find((a) => a.id === sel)!;
   const scores = score7R(app);
@@ -200,7 +201,8 @@ export const THRESH = 0.8;
 
 export function E2Demo() {
   const { log, add } = useAudit();
-  const [sel, setSel] = useState("inv");
+  const qComp = useQueryParam("component");
+  const [sel, setSel] = useState(COMP.some((c) => c.id === qComp) ? (qComp as string) : "inv");
   const [decided, setDecided] = useState<Record<string, "approved" | "rejected">>({});
   const lab = (id: string) => COMP.find((c) => c.id === id)!.label;
 

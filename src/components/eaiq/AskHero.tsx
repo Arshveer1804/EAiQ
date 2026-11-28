@@ -2,208 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Cog, Search, Sparkles, UserCheck } from "lucide-react";
-import { blastRadius } from "@/lib/eaiq/graph";
-import { AIR_LIMIT_KW, ASSETS, HALL_SLOTS, POWER_HEADROOM_MW, drift } from "./demos/dc";
-import { APPS, COMP, LINKS, MEASURES, THRESH, score7R } from "./demos/ent";
-
-type Tone = "red" | "amber" | "green" | "info";
-
-interface Answer {
-  headline: string;
-  lines: { tone: Tone; text: string }[];
-  how: string[];
-  href: string;
-  cta: string;
-}
-
-interface Question {
-  q: string;
-  /** Which pack the question belongs to: facility (dc) or IT estate (ent). */
-  pack: "dc" | "ent";
-  /** Any of these words in a typed question selects this answer. */
-  keys: string[];
-  build: () => Answer;
-}
-
-const names = (ids: string[]) => ids.join(", ");
-
-const RAW: Question[] = [
-  {
-    q: "What depends on UPS-1?",
-    pack: "dc",
-    keys: ["depend", "ups", "blast", "rack", "affect"],
-    build: () => {
-      const { status, affected } = blastRadius("u1");
-      const lost = affected.filter((n) => status[n.id] === "lost").map((n) => n.label);
-      const degraded = affected.filter((n) => status[n.id] === "degraded").map((n) => n.label);
-      return {
-        headline: `${affected.length} components are affected if UPS-1 goes down.`,
-        lines: [
-          { tone: "red", text: `Lose power: ${names(lost)}` },
-          { tone: "amber", text: `Stay powered but lose redundancy: ${names(degraded)}` },
-        ],
-        how: ["Queried the facility knowledge graph", "Engine computed the blast radius"],
-        href: "/platform#graph",
-        cta: "Try it on the live graph",
-      };
-    },
-  },
-  {
-    q: "Battery getting hot",
-    pack: "dc",
-    keys: ["battery", "hot", "heat", "temperature", "drift", "replace", "watchlist"],
-    build: () => {
-      const b = ASSETS.find((a) => a.id === "b07")!;
-      const d = drift(b.data) ?? 0;
-      const score = Math.min(100, Math.round(d * 3));
-      const actBy = Math.max(3, Math.round(45 - score * 0.45));
-      return {
-        headline: `${b.name} is drifting. Act within ${actBy} days.`,
-        lines: [
-          { tone: "red", text: `Cell temperature is up ${Math.round(d)}% across ${b.data.length} readings, with no alarm yet` },
-          { tone: "info", text: "Matching runbook: “Battery string overheating”, with the reason it matched" },
-        ],
-        how: ["Risk agent scored the drift", "Knowledge agent found the runbook"],
-        href: "/data-center/risk/demo",
-        cta: "See the watchlist",
-      };
-    },
-  },
-  {
-    q: "Which change caused this incident?",
-    pack: "ent",
-    keys: ["incident", "caused", "cause", "release", "rollback"],
-    build: () => ({
-      headline: "Most likely: release 2026.11.3 on Orders.",
-      lines: [
-        { tone: "red", text: "Deployed 14 minutes before the latency alert; nothing else changed in that window" },
-        { tone: "amber", text: "Blast radius: Customer Portal, API Gateway, Billing" },
-        { tone: "info", text: "A rollback is proposed. It waits for the on-call engineer" },
-      ],
-      how: ["Pipeline engine traced the change", "Dependency graph sized the impact"],
-      href: "/enterprise/pipeline-support/demo",
-      cta: "See the production-support flow",
-    }),
-  },
-  {
-    q: "Stranded capacity",
-    pack: "dc",
-    keys: ["stranded", "capacity", "headroom", "load", "kw", "fit"],
-    build: () => {
-      const powered = Math.floor((POWER_HEADROOM_MW * 1000) / AIR_LIMIT_KW);
-      const stranded = HALL_SLOTS - powered;
-      return {
-        headline: `${stranded} of ${HALL_SLOTS} rack slots are stranded.`,
-        lines: [
-          { tone: "amber", text: `${POWER_HEADROOM_MW} MW of headroom powers only ${powered} racks at ${AIR_LIMIT_KW} kW each` },
-          { tone: "red", text: `The other ${stranded} slots sit empty until power is added` },
-          { tone: "info", text: "Next step: one more UPS module, then re-run the fit check" },
-        ],
-        how: ["Capacity engine checked power, cooling and space", "Compared against the reference hall"],
-        href: "/data-center/capacity-twin/demo",
-        cta: "Run your own fit check",
-      };
-    },
-  },
-  {
-    q: "Feed A to Feed B",
-    pack: "dc",
-    keys: ["feed", "switch", "tenant", "sla", "penalty", "window", "safe"],
-    build: () => {
-      const { status, affected } = blastRadius("fa");
-      const lost = affected.filter((n) => status[n.id] === "lost").map((n) => n.label);
-      const degraded = affected.filter((n) => status[n.id] === "degraded").map((n) => n.label);
-      return {
-        headline: "NO-GO: Rack R12 would lose power.",
-        lines: [
-          { tone: "red", text: `Lost: ${names(lost)}` },
-          { tone: "amber", text: `Degraded: ${names(degraded)}` },
-          { tone: "info", text: "Simulated only. Nothing runs on the facility" },
-        ],
-        how: ["Switchover engine set the verdict", "Same input always gives the same answer"],
-        href: "/data-center/change-switchover/demo",
-        cta: "Plan the switchover",
-      };
-    },
-  },
-  {
-    q: "What should we fix first?",
-    pack: "ent",
-    keys: ["fix", "first", "priorit", "optimi", "estate", "cost", "cloud"],
-    build: () => {
-      const ranked = MEASURES.map((m) => ({ ...m, ratio: ((100 - m.score) * m.weight) / m.effort }))
-        .sort((a, b) => b.ratio - a.ratio)
-        .slice(0, 3);
-      return {
-        headline: `Start with “${ranked[0].name}”.`,
-        lines: ranked.map((m, i) => ({
-          tone: (i === 0 ? "red" : i === 1 ? "amber" : "info") as Tone,
-          text: `${i + 1}. ${m.name} · ${m.area} · value over effort ${Math.round(m.ratio)}`,
-        })),
-        how: ["Scan engine scored 12 measures", "Ranked by value over effort"],
-        href: "/enterprise/estate-scan/demo",
-        cta: "See the scorecard",
-      };
-    },
-  },
-  {
-    q: "Which applications should we modernize?",
-    pack: "ent",
-    keys: ["application", "apps", "modernize", "modernise", "retire", "legacy", "7r", "portfolio"],
-    build: () => {
-      const rows = APPS.map((a) => {
-        const best = Object.entries(score7R(a)).sort((x, y) => y[1] - x[1])[0][0];
-        return { a, path: best, urgency: a.risk + a.debt, failed: a.togaf.filter((t) => !t.ok).length };
-      }).sort((x, y) => y.urgency - x.urgency);
-      return {
-        headline: `${rows[0].path} ${rows[0].a.name} first.`,
-        lines: rows.slice(0, 3).map((r, i) => ({
-          tone: (i === 0 ? "red" : i === 1 ? "amber" : "info") as Tone,
-          text: `${r.a.name}: ${r.path.toLowerCase()} · ${r.failed} TOGAF issue${r.failed === 1 ? "" : "s"}`,
-        })),
-        how: ["7R engine scored fit, cost, risk and debt", "TOGAF rules checked each stack"],
-        href: "/enterprise/portfolio-architecture/demo",
-        cta: "Open the 7R portfolio",
-      };
-    },
-  },
-  {
-    q: "What breaks if we change Inventory?",
-    pack: "ent",
-    keys: ["inventory", "breaks", "break", "dependenc"],
-    build: () => {
-      const reach = (links: typeof LINKS) => {
-        const out = new Set<string>();
-        const stack = ["inv"];
-        while (stack.length) {
-          const cur = stack.pop()!;
-          for (const l of links) if (l.to === cur && !out.has(l.from)) { out.add(l.from); stack.push(l.from); }
-        }
-        return out;
-      };
-      const label = (id: string) => COMP.find((c) => c.id === id)!.label;
-      const verified = reach(LINKS.filter((l) => l.conf >= THRESH));
-      const maybe = [...reach(LINKS)].filter((x) => !verified.has(x));
-      const queue = LINKS.filter((l) => l.conf < THRESH).length;
-      const lines: { tone: Tone; text: string }[] = [
-        { tone: "red", text: `Verified: ${[...verified].map(label).join(", ")}` },
-      ];
-      if (maybe.length) lines.push({ tone: "amber", text: `Possibly also ${maybe.map(label).join(", ")}, once low-confidence links are reviewed` });
-      lines.push({ tone: "info", text: `${queue} low-confidence links wait for an architect to confirm them` });
-      return {
-        headline: `${verified.size} services depend on Inventory.`,
-        lines,
-        how: ["Dependency engine traced calls and data flows", "Every link carries a confidence rating"],
-        href: "/enterprise/code-dependency/demo",
-        cta: "Explore the dependency map",
-      };
-    },
-  },
-];
-
-// Facility questions first, then IT-estate ones (stable sort keeps the order within each).
-const QUESTIONS: Question[] = [...RAW].sort((a, b) => (a.pack === b.pack ? 0 : a.pack === "dc" ? -1 : 1));
+import { ArrowRight, ChevronRight, Cog, Search, Sparkles, UserCheck } from "lucide-react";
+import { QUESTIONS, type Detail, type Ref, type Tone } from "./askAnswers";
 
 const DOT: Record<Tone, string> = {
   red: "bg-red-400",
@@ -212,16 +12,51 @@ const DOT: Record<Tone, string> = {
   info: "bg-eaiq-cyan",
 };
 
+function RefChip({ r, onClick, active }: { r: Ref; onClick: () => void; active?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={`Details: ${r.label}`}
+      className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-bold transition-colors ${
+        active
+          ? "border-eaiq-cyan bg-eaiq-cyan/25 text-white"
+          : "border-eaiq-cyan/40 bg-eaiq-cyan/10 text-eaiq-cyan hover:bg-eaiq-cyan/20"
+      }`}
+    >
+      {r.label}
+      <ChevronRight className="h-3 w-3" />
+    </button>
+  );
+}
+
 export function AskHero() {
   const [text, setText] = useState(QUESTIONS[0].q);
   const [active, setActive] = useState<number | null>(0);
+  // The drill-down path below the answer: [] = Level 1, [a] = Level 2, [a, b] = Level 3.
+  const [trail, setTrail] = useState<Ref[]>([]);
 
   const answer = useMemo(() => (active === null ? null : QUESTIONS[active].build()), [active]);
+  const details = useMemo(
+    () => (answer ? trail.map((r) => answer.detail(r.id)) : []),
+    [answer, trail],
+  );
+  const detail: Detail | null = details.length ? details[details.length - 1] : null;
+
+  function choose(i: number | null) {
+    setActive(i);
+    setTrail([]);
+  }
+
+  /** Open an item: from the answer it becomes Level 2; from a detail it becomes (or replaces) Level 3. */
+  function open(ref: Ref, from: "answer" | "detail") {
+    setTrail((t) => (from === "answer" ? [ref] : [t[0], ref]));
+  }
 
   function run(value: string) {
     const v = value.toLowerCase();
     const i = QUESTIONS.findIndex((q) => q.q.toLowerCase() === v);
-    if (i >= 0) return setActive(i);
+    if (i >= 0) return choose(i);
     let hit = -1;
     let best = 0;
     QUESTIONS.forEach((q, idx) => {
@@ -231,7 +66,7 @@ export function AskHero() {
         hit = idx;
       }
     });
-    setActive(hit >= 0 ? hit : null);
+    choose(hit >= 0 ? hit : null);
   }
 
   return (
@@ -270,7 +105,7 @@ export function AskHero() {
             type="button"
             onClick={() => {
               setText(q.q);
-              setActive(i);
+              choose(i);
             }}
             className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors ${
               active === i
@@ -295,10 +130,66 @@ export function AskHero() {
               {answer.lines.map((l) => (
                 <li key={l.text} className="flex items-start gap-2.5 text-sm text-slate-200">
                   <i className={`mt-1.5 h-2 w-2 flex-shrink-0 rounded-full ${DOT[l.tone]}`} />
-                  {l.text}
+                  <span>
+                    {l.text}
+                    {l.refs && (
+                      <span className="ml-1.5 inline-flex flex-wrap gap-1.5 align-middle">
+                        {l.refs.map((r) => (
+                          <RefChip key={r.id} r={r} active={trail[0]?.id === r.id} onClick={() => open(r, "answer")} />
+                        ))}
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
+            {!detail && answer.lines.some((l) => l.refs) && (
+              <p className="mt-3 text-[0.7rem] font-semibold text-slate-400">Click any highlighted item to go one level deeper.</p>
+            )}
+            {detail && (
+              <div className="mt-4 rounded-xl border border-eaiq-cyan/30 bg-eaiq-navy/70 p-4">
+                <nav aria-label="Drill-down path" className="flex flex-wrap items-center gap-1 text-[0.62rem] font-bold uppercase tracking-wider text-slate-400">
+                  <button type="button" onClick={() => setTrail([])} className="hover:text-white">Answer</button>
+                  {trail.map((r, i) => (
+                    <span key={r.id + i} className="flex items-center gap-1">
+                      <ChevronRight className="h-3 w-3" />
+                      {i < trail.length - 1 ? (
+                        <button type="button" onClick={() => setTrail(trail.slice(0, i + 1))} className="hover:text-white">
+                          Level {i + 2} · {r.label}
+                        </button>
+                      ) : (
+                        <span className="text-eaiq-cyan">Level {i + 2} · {r.label}</span>
+                      )}
+                    </span>
+                  ))}
+                </nav>
+                <p className="mt-3 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-eaiq-cyan">{detail.kicker}</p>
+                <p className="text-lg font-black text-white">{detail.title}</p>
+                <dl className="mt-3 space-y-1.5">
+                  {detail.facts.map((f) => (
+                    <div key={f.k} className="grid gap-x-3 text-sm sm:grid-cols-[11rem_1fr]">
+                      <dt className="font-semibold text-slate-400">{f.k}</dt>
+                      <dd className="text-slate-100">{f.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {detail.related && (
+                  <div className="mt-3">
+                    <p className="mb-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">
+                      {trail.length < 2 ? "Go deeper" : "Related"} · {detail.related.title}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {detail.related.refs.map((r) => (
+                        <RefChip key={r.id} r={r} active={trail[1]?.id === r.id} onClick={() => open(r, "detail")} />
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <Link href={detail.href} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-eaiq-cyan hover:underline">
+                  {detail.cta} <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            )}
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-3 text-xs text-slate-300">
               <span className="font-bold uppercase tracking-wider text-slate-400">How it got there</span>
               {answer.how.map((h) => (
@@ -317,7 +208,7 @@ export function AskHero() {
           </>
         ) : (
           <p className="text-sm text-slate-300">
-            Each answer is computed by an engine and grounded in the knowledge graph — not guessed. Pick a question above, or try “tenant”, “battery”, “stranded”, “fix first”, “applications” or “inventory”.
+            Each answer is computed by an engine and grounded in the knowledge graph — not guessed. Pick a question above, or try “tenant”, “battery”, “stranded”, “fix first”, “applications”, “inventory” or “compliance”.
           </p>
         )}
       </div>
