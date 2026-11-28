@@ -137,7 +137,6 @@ function Cinematic() {
     if (stage >= a && stage <= b) return "active";
     return "todo";
   };
-  const examples = steps.map((s) => s.example).filter((e): e is [string, string] => Boolean(e)).slice(0, 2);
   const cur = hop >= 0 ? steps[hop] : null;
 
   return (
@@ -167,7 +166,7 @@ function Cinematic() {
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
-        <div className="relative">
+        <div className="relative self-start" style={{ height: 500 }}>
           <OntologyGraph highlightNodes={lit} highlightEdges={litEdges} height={500} />
           {cur && (
             <div key={cur.index} className="pointer-events-none absolute bottom-9 left-3 right-3 rounded-xl border border-eaiq-cyan/40 bg-eaiq-navy/90 px-4 py-2.5 text-sm text-white shadow-lg backdrop-blur [animation:eaiq-rise_.4s_ease-out]">
@@ -217,32 +216,36 @@ function Cinematic() {
             </div>
           </dl>
 
-          {/* the answer card */}
-          <div className={`rounded-2xl border p-4 transition-all duration-500 ${stage >= LAST ? "border-emerald-400/50 bg-emerald-400/10 opacity-100" : "border-white/10 bg-white/5 opacity-40"}`}>
+          {/* the answer, in the shape of the question */}
+          <div className={`rounded-2xl border p-4 transition-colors duration-500 ${stage >= LAST ? "border-emerald-400/50 bg-emerald-400/10" : "border-white/10 bg-white/5"}`}>
             <p className="flex items-center gap-2 text-[0.65rem] font-black uppercase tracking-[0.2em] text-emerald-300">
-              <ShieldCheck className="h-4 w-4" /> {stage >= LAST ? "Grounded answer" : "Answer pending"}
+              <ShieldCheck className="h-4 w-4" /> {stage >= LAST ? "Grounded answer" : "Answering your question"}
             </p>
-            {stage >= LAST ? (
+            <ul className="mt-3 space-y-2.5">
+              {t.parts.map((part) => {
+                const done = part.steps.length === 0 ? hopsDone || hop >= 0 : hopsDone || (hop >= 0 && Math.max(...part.steps) <= hop);
+                return (
+                  <li key={part.ask} className={`flex gap-2.5 transition-opacity duration-500 ${done ? "opacity-100" : "opacity-40"}`}>
+                    {done ? <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-300" /> : <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-slate-600" />}
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold leading-snug text-white">{part.ask}</p>
+                      <p className="text-xs leading-snug text-slate-300">{part.gives}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            {stage >= LAST && (
               <>
-                <p className="mt-2 text-sm text-slate-100">
-                  Assembled from {sc.nodeTypes} node types over {n(sc.rows)} relationships. Every figure cites a node ID, and a person approves any action.
+                <p className="mt-3 border-t border-white/10 pt-3 text-xs text-slate-300">
+                  Computed over {n(sc.rows)} relationships. Every figure cites a node ID, and a person approves any action.
                 </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {t.returns.map((r) => (
-                    <span key={r.node} className="rounded-md bg-white/10 px-2 py-1 text-xs font-bold text-white">{r.node}</span>
-                  ))}
-                </div>
-                {examples.length > 0 && (
-                  <p className="mt-3 font-mono text-[0.65rem] leading-relaxed text-slate-300">
-                    {examples.map((e) => `${e[0]} → ${e[1]}`).join("  ·  ")}
-                  </p>
-                )}
+                <p className="mt-2 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">A real fragment from the dataset</p>
+                <p className="font-mono text-[0.68rem] leading-relaxed text-slate-200">{t.fragment.text}</p>
                 <Link href={`/knowledge-graph/traversal/${t.slug}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-eaiq-cyan hover:underline">
                   Open this traversal <ArrowRight className="h-4 w-4" />
                 </Link>
               </>
-            ) : (
-              <p className="mt-2 text-sm text-slate-400">The engine computes the figures, the critic checks the evidence, and the validator cites every node.</p>
             )}
           </div>
         </div>

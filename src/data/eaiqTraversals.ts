@@ -26,6 +26,17 @@ export interface Traversal {
   startNote: string;
   steps: Step[];
   returns: { node: string; fields: string }[];
+  /**
+   * The answer, in the shape of the question: each part of the question, the
+   * hops that answer it (indexes into `steps`; empty = the starting node) and
+   * what that part gives back.
+   */
+  parts: { ask: string; steps: number[]; gives: string }[];
+  /**
+   * One real, coherent fragment from the dataset: every ID is taken from the
+   * example column of the ontology file and describes the same entity.
+   */
+  fragment: { text: string; ids: string[] };
   gql: string;
   /** EAiQ agent codes that run this question. */
   agents: string[];
@@ -63,6 +74,13 @@ MATCH (k)<-[:INSTALLED_IN]-(:Server)<-[:RUNS_ON]-(:Component)-[:PART_OF]->(a:App
 MATCH (k)<-[:LEASES]-(t:Tenant)-[:HAS_CONTRACT]->(c:Contract)
 RETURN DISTINCT a.name, a.criticality, a.rto_hours,
                 t.name, t.tier, c.penalty_inr_per_hour, c.penalty_threshold_hours`,
+    parts: [
+      { ask: "What does Feed A power?", steps: [0, 1], gives: "Every rack downstream of the feed, and which side (A or B) each one is fed from" },
+      { ask: "Which applications are hit?", steps: [2, 3, 4], gives: "Applications whose components run on servers in those racks, with criticality and recovery target" },
+      { ask: "Which tenants are hit?", steps: [5], gives: "The tenants who lease those racks" },
+      { ask: "What is the penalty exposure?", steps: [6], gives: "Each tenant's contract: penalty per hour and the hours before it applies. The engine does the multiplication" },
+    ],
+    fragment: { text: "MUM1-RPP-H1-R01-A powers rack MUM1-RACK-H1-R01-01, which tenant T-AARAV leases", ids: ["MUM1-RPP-H1-R01-A", "MUM1-RACK-H1-R01-01", "T-AARAV"] },
     agents: ["D4", "D1"],
     engine: "Switchover engine and correlation engine compute the blast radius and penalty exposure",
   },
@@ -96,13 +114,19 @@ OPTIONAL MATCH (m:MaintenanceRecord)-[:MAINTAINS]->(a)
 MATCH (a)-[:OF_MODEL]->(mod:AssetModel)
 MATCH (a)-[:POWERS_RACK]->(k:Rack)<-[:LEASES]-(t:Tenant)
 RETURN a.id, a.asset_type, i.root_cause, m.reading_value, mod.design_life_years, t.name`,
+    parts: [
+      { ask: "Which asset is the root cause?", steps: [0, 1], gives: "The asset the alert was raised on, and any incident that names it as the root cause" },
+      { ask: "What is its history?", steps: [2, 3], gives: "Its maintenance records (date, outcome, reading taken) and its make and model's design life" },
+      { ask: "Which tenants does it touch?", steps: [4, 5], gives: "The racks it powers, and the tenants who lease them" },
+    ],
+    fragment: { text: "Alert AL-001 was raised on asset MUM1-PDU-H1-B2", ids: ["AL-001", "MUM1-PDU-H1-B2"] },
     agents: ["D1", "S1"],
     engine: "Correlation engine ranks causes, the knowledge agent fetches the runbook named on the incident",
   },
   {
     slug: "bad-release",
     pack: "ent",
-    question: "Which release caused this incident, what does that service call, and which pipeline built it?",
+    question: "Which release caused this incident, what does that service call, which applications are hit, and which pipeline built it?",
     title: "Bad release: from an incident to the deployment",
     why: "Incidents carry the deployment that caused them. The graph follows it to the component, to everything that component calls, to the application it belongs to, and back to the repo and pipeline that shipped it.",
     start: "Incident",
@@ -127,13 +151,20 @@ MATCH (c)-[:PART_OF]->(a:Application)
 OPTIONAL MATCH (c)-[k:CALLS]->{1,3}(dep:Component)
 MATCH (c)-[:HAS_REPO]->(r:Repo)<-[:BUILDS]-(p:Pipeline)
 RETURN c.name, d.deployment_id, a.name, a.criticality, dep.name, r.test_coverage_pct, p.stages`,
+    parts: [
+      { ask: "Which release caused this incident?", steps: [0], gives: "The component whose deployment caused it, and the deployment ID" },
+      { ask: "What does that service call?", steps: [1], gives: "The components it calls, each with a confidence rating" },
+      { ask: "Which applications are hit?", steps: [2, 3], gives: "The application the component belongs to, and every application the incident is recorded as affecting" },
+      { ask: "Which pipeline built it?", steps: [4, 5], gives: "The repo for that component and the pipeline that builds it, with its stages" },
+    ],
+    fragment: { text: "Incident INC-E-0001 was caused by a deployment on component COMP-BANK-0002 and affects application APP-BANK-001", ids: ["INC-E-0001", "COMP-BANK-0002", "APP-BANK-001"] },
     agents: ["E3", "E2"],
     engine: "Gate and metrics engines trace the change, the dependency engine sizes the blast radius",
   },
   {
     slug: "data-residency",
     pack: "ent",
-    question: "Which applications are subject to India data-residency rules but hosted or recovered outside India?",
+    question: "Which applications are subject to India data-residency rules but hosted or recovered outside India, and who owns them?",
     title: "Data residency: from a regulation to where the data lives",
     why: "A regulation node says which rule applies. The graph walks to every application subject to it, then to the cloud account, primary site and disaster-recovery site, so a breach is a query result and not an audit surprise.",
     start: "Regulation",
@@ -158,6 +189,13 @@ OPTIONAL MATCH (a)-[:PRIMARY_AT]->(p:Site)
 OPTIONAL MATCH (a)-[:DR_AT]->(dr:Site)
 FILTER acct.country <> 'IN' OR p.country <> 'IN' OR dr.country <> 'IN'
 RETURN a.name, a.data_class, acct.country, p.country, dr.country`,
+    parts: [
+      { ask: "Which applications are subject to the rule?", steps: [0], gives: "Every application linked to the regulation" },
+      { ask: "Which are hosted outside India?", steps: [1, 2], gives: "The cloud account's country and the primary site's country for each" },
+      { ask: "Which are recovered outside India?", steps: [3], gives: "The disaster-recovery site and its country" },
+      { ask: "Who owns them?", steps: [4], gives: "The enterprise that owns each application" },
+    ],
+    fragment: { text: "Application APP-BANK-001 is subject to REG-RBI-OUT, runs at site MUM1 and recovers at NOI1", ids: ["APP-BANK-001", "REG-RBI-OUT", "MUM1", "NOI1"] },
     agents: ["E1"],
     engine: "Portfolio engine applies the rule and lists each breach with the node IDs behind it",
     note: "Regulation nodes are labels to confirm with a compliance owner before use with a client.",
@@ -165,7 +203,7 @@ RETURN a.name, a.data_class, acct.country, p.country, dr.country`,
   {
     slug: "end-of-life",
     pack: "ent",
-    question: "Which applications run on end-of-life technology or vulnerable libraries, and which standard governs them?",
+    question: "Which applications run on end-of-life technology or vulnerable libraries, which standard governs them, and who owns them?",
     title: "End of life: from a technology release to the applications it puts at risk",
     why: "Technology nodes carry real end-of-life dates. The graph walks from a release to every component built with it, up to the applications and enterprises, and across to vulnerable libraries and the standard that governs the product.",
     start: "Technology",
@@ -189,13 +227,20 @@ WHERE t.status = 'eol'
 OPTIONAL MATCH (c)-[:USES_LIBRARY]->(l:Library {vulnerable: true})
 OPTIONAL MATCH (s:Standard)-[:GOVERNS_PRODUCT]->(t)
 RETURN t.product, t.cycle, t.eol_date, a.name, a.criticality, l.name, s.name`,
+    parts: [
+      { ask: "Which applications run on end-of-life technology?", steps: [0, 1], gives: "Components built with the release past its end-of-life date, rolled up to their applications" },
+      { ask: "Or on vulnerable libraries?", steps: [2], gives: "The same components' libraries, flagged where a vulnerability is on record" },
+      { ask: "Which standard governs them?", steps: [3], gives: "The architecture standard that governs the product" },
+      { ask: "Who owns them?", steps: [4], gives: "The enterprise that owns each application" },
+    ],
+    fragment: { text: "Component COMP-BANK-0001 is built with TECH-nginx-1.20, uses library LIB-logcore and belongs to APP-BANK-001", ids: ["COMP-BANK-0001", "TECH-nginx-1.20", "LIB-logcore", "APP-BANK-001"] },
     agents: ["E1", "E4"],
     engine: "Scan engine scores the exposure, the portfolio engine proposes a 7R path for each application",
   },
   {
     slug: "cloud-cost",
     pack: "ent",
-    question: "Which cloud resources are idle or untagged, which application pays for them, and who decided on it?",
+    question: "Which cloud resources are idle or untagged, which application pays for them, what capability does it support, and who decided on it?",
     title: "Cloud cost: from a billed resource to the owner and the decision",
     why: "Cloud bills only reconcile when each resource is tied to an application. The graph walks from a resource to the application that deploys it, its enterprise, the capability it supports and the architecture decision on record.",
     start: "CloudResource",
@@ -218,6 +263,13 @@ WHERE r.avg_cpu_pct < 10 OR r.tag_application IS NULL
 OPTIONAL MATCH (a)-[:SUPPORTS_CAPABILITY]->(cap:Capability)
 OPTIONAL MATCH (d:Decision)-[:DECIDES_ON]->(a)
 RETURN r.id, r.avg_cpu_pct, r.monthly_base_inr, a.name, e.name, cap.name, d.decision`,
+    parts: [
+      { ask: "Which cloud resources are idle or untagged?", steps: [], gives: "Resources with low average CPU or a missing application or owner tag, with their monthly cost" },
+      { ask: "Which application pays for them?", steps: [0, 1], gives: "The application deployed as each resource, and the enterprise that owns it" },
+      { ask: "What capability does it support?", steps: [2], gives: "The business capability the application supports" },
+      { ask: "Who decided on it?", steps: [3], gives: "Any architecture decision on record: forum, decision and approver" },
+    ],
+    fragment: { text: "Resource RES-0001 is deployed as application APP-BANK-004, which is hosted in cloud account ACCT-BANK-3", ids: ["RES-0001", "APP-BANK-004", "ACCT-BANK-3"] },
     agents: ["E4"],
     engine: "Scan engine ranks idle and untagged spend by value over effort",
   },
@@ -266,4 +318,19 @@ export function scale(t: Traversal) {
 
 // Fail loudly in development and at build time if any path stops matching the ontology.
 TRAVERSALS.forEach(resolve);
+
+const REAL_IDS = new Set(EDGE_TYPES.flatMap((e) => (e.example ? e.example : [])));
+TRAVERSALS.forEach((t) => {
+  const covered = new Set(t.parts.flatMap((p) => p.steps));
+  t.steps.forEach((_, i) => {
+    if (!covered.has(i)) throw new Error(`${t.slug}: hop ${i + 1} is not part of any answer`);
+  });
+  t.parts.forEach((p) => p.steps.forEach((i) => {
+    if (i < 0 || i >= t.steps.length) throw new Error(`${t.slug}: "${p.ask}" points at a hop that does not exist`);
+  }));
+  t.fragment.ids.forEach((id) => {
+    if (!REAL_IDS.has(id)) throw new Error(`${t.slug}: fragment ID ${id} is not an example in the ontology file`);
+    if (!t.fragment.text.includes(id)) throw new Error(`${t.slug}: fragment text does not mention ${id}`);
+  });
+});
 void NODE_TYPES;

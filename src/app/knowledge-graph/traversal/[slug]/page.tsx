@@ -73,6 +73,40 @@ export default async function TraversalPage({ params }: { params: Promise<{ slug
         </div>
       </section>
 
+      {/* the answer, part by part */}
+      <section className="bg-white py-16">
+        <div className="mx-auto max-w-7xl px-6">
+          <Kicker>Reading the question</Kicker>
+          <Heading>The question, part by part.</Heading>
+          <p className="mt-4 max-w-3xl text-slate-600">Each part of the question is answered by specific hops through the graph. Nothing in the answer comes from anywhere else.</p>
+          <ol className="mt-10 grid gap-4 md:grid-cols-2">
+            {t.parts.map((part, i) => (
+              <li key={part.ask} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <p className="flex items-start gap-3 text-lg font-black text-eaiq-deep">
+                  <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-eaiq-bright text-sm font-black text-white">{i + 1}</span>
+                  {part.ask}
+                </p>
+                <p className="mt-2 text-sm text-slate-700">{part.gives}</p>
+                <p className="mt-3 flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-500">
+                  {part.steps.length === 0 ? (
+                    <span className="rounded bg-white px-2 py-1 ring-1 ring-slate-200">Starting node: {t.start}</span>
+                  ) : (
+                    part.steps.map((k) => (
+                      <span key={k} className="rounded bg-white px-2 py-1 ring-1 ring-slate-200">
+                        Hop {k + 1}: {steps[k].from} {steps[k].dir === "out" ? "→" : "←"} <code>{steps[k].edge}</code> {steps[k].dir === "out" ? "→" : "←"} {steps[k].to}
+                      </span>
+                    ))
+                  )}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-800">
+            <b className="text-emerald-800">A real fragment from the dataset:</b> <span className="font-mono text-xs">{t.fragment.text}</span>
+          </p>
+        </div>
+      </section>
+
       {/* player */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-6">
