@@ -7,6 +7,7 @@ import {
   Check,
   ClipboardCheck,
   Fan,
+  FileCheck2,
   FlaskConical,
   GitBranch,
   Layers,
@@ -83,16 +84,21 @@ interface Pill {
   icon: LucideIcon;
   label: string;
   tone: Tone;
+  /** Short frameworks line shown under the label. */
+  sub?: string;
+  /** Full list, shown on hover. */
+  full?: string;
 }
 
 const SOURCES: Pill[] = [
   { icon: Server, label: "DCIM", tone: "dc" },
   { icon: Fan, label: "BMS / EMS", tone: "dc" },
   { icon: Activity, label: "Telemetry", tone: "dc" },
+  { icon: FileCheck2, label: "Standards & audits", tone: "dc", sub: "ISO · TIA-942", full: "ISO 27001, ISO 22301, ISO 50001, TIA-942" },
   { icon: AppWindow, label: "Applications", tone: "ent" },
   { icon: Layers, label: "IT stack", tone: "ent" },
   { icon: Workflow, label: "Business processes", tone: "ent" },
-  { icon: Scale, label: "Compliance & policy", tone: "ent" },
+  { icon: Scale, label: "Compliance & policy", tone: "ent", sub: "TOGAF · DPDPA · ISO · SOC 2", full: "TOGAF, DPDPA, ISO 27001, SOC 2, PCI DSS and more" },
   { icon: GitBranch, label: "Code & CI/CD", tone: "ent" },
   { icon: Coins, label: "Cloud & cost", tone: "ent" },
 ];
@@ -102,7 +108,8 @@ const DECISIONS: Pill[] = [
   { icon: FlaskConical, label: "What-if", tone: "dc" },
   { icon: TrafficCone, label: "Go / No-go", tone: "dc" },
   { icon: ClipboardCheck, label: "Change plan", tone: "dc" },
-  { icon: Scale, label: "Compliance gaps", tone: "ent" },
+  { icon: FileCheck2, label: "Audit readiness", tone: "dc", sub: "ISO · TIA-942", full: "Audit readiness against ISO 27001, ISO 22301, ISO 50001 and TIA-942" },
+  { icon: Scale, label: "Compliance gaps", tone: "ent", sub: "TOGAF · DPDPA · ISO", full: "Gaps against TOGAF, DPDPA, ISO 27001, SOC 2, PCI DSS and more" },
   { icon: Coins, label: "Cost & value", tone: "ent" },
   { icon: Route, label: "7R modernization", tone: "ent" },
 ];
@@ -120,9 +127,12 @@ const TONE: Record<Tone, string> = {
 
 function PillRow({ p }: { p: Pill }) {
   return (
-    <div className={`flex min-w-0 items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[0.68rem] font-semibold leading-tight backdrop-blur ${TONE[p.tone]}`}>
+    <div title={p.full} className={`flex min-w-0 items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[0.68rem] font-semibold leading-tight backdrop-blur ${TONE[p.tone]}`}>
       <p.icon className="h-3.5 w-3.5 flex-shrink-0" strokeWidth={1.8} />
-      <span className="truncate text-slate-100">{p.label}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-slate-100">{p.label}</span>
+        {p.sub && <span className="block truncate text-[0.56rem] font-medium opacity-80">{p.sub}</span>}
+      </span>
     </div>
   );
 }
@@ -133,7 +143,7 @@ const rowY = (i: number, n: number) => ((i + 0.5) / n) * 100;
 function HeroGraph() {
   const cx = 50;
   const cy = 50;
-  const H = 420; // px: nine source rows at ~46px each
+  const H = 470; // px: ten source rows at ~47px each
   return (
     <div className="mx-auto w-full max-w-xl">
       <div className="mb-2 flex items-end justify-between text-[0.6rem] font-bold uppercase tracking-[0.18em] text-eaiq-cyan/80">
@@ -153,7 +163,7 @@ function HeroGraph() {
           {SOURCES.map((n, i) => (
             <path
               key={n.label}
-              d={`M 35 ${rowY(i, SOURCES.length)} C 43 ${rowY(i, SOURCES.length)}, 42 ${cy}, ${cx - 9} ${cy}`}
+              d={`M 37 ${rowY(i, SOURCES.length)} C 44 ${rowY(i, SOURCES.length)}, 43 ${cy}, ${cx - 8} ${cy}`}
               fill="none"
               stroke={n.tone === "dc" ? "#22c7ff" : "#6ee7b7"}
               strokeOpacity="0.8"
@@ -165,7 +175,7 @@ function HeroGraph() {
           {DECISIONS.map((n, i) => (
             <path
               key={n.label}
-              d={`M ${cx + 9} ${cy} C 58 ${cy}, 57 ${rowY(i, DECISIONS.length)}, 65 ${rowY(i, DECISIONS.length)}`}
+              d={`M ${cx + 8} ${cy} C 57 ${cy}, 56 ${rowY(i, DECISIONS.length)}, 63 ${rowY(i, DECISIONS.length)}`}
               fill="none"
               stroke={n.tone === "dc" ? "#22c7ff" : "#6ee7b7"}
               strokeOpacity="0.8"
@@ -177,21 +187,21 @@ function HeroGraph() {
         </svg>
 
         {/* sources */}
-        <div className="absolute left-0 top-0 grid h-full w-[35%] items-center" style={{ gridTemplateRows: `repeat(${SOURCES.length}, 1fr)` }}>
+        <div className="absolute left-0 top-0 grid h-full w-[37%] items-center" style={{ gridTemplateRows: `repeat(${SOURCES.length}, 1fr)` }}>
           {SOURCES.map((p) => (
             <PillRow key={p.label} p={p} />
           ))}
         </div>
 
         {/* decisions */}
-        <div className="absolute right-0 top-0 grid h-full w-[35%] items-center" style={{ gridTemplateRows: `repeat(${DECISIONS.length}, 1fr)` }}>
+        <div className="absolute right-0 top-0 grid h-full w-[37%] items-center" style={{ gridTemplateRows: `repeat(${DECISIONS.length}, 1fr)` }}>
           {DECISIONS.map((p) => (
             <PillRow key={p.label} p={p} />
           ))}
         </div>
 
         {/* the brain */}
-        <div className="absolute left-1/2 top-1/2 flex w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
+        <div className="absolute left-1/2 top-1/2 flex w-[26%] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
           <div className="flex h-20 w-20 items-center justify-center rounded-full border border-eaiq-cyan bg-eaiq-deep text-eaiq-cyan shadow-[0_0_40px_rgba(34,199,255,0.35)]">
             <BrainCircuit className="h-10 w-10" strokeWidth={1.4} />
           </div>
