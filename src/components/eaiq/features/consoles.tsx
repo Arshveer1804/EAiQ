@@ -3,6 +3,10 @@ import { CommandViewConsole } from "./CommandViewConsole";
 import { CapacityPlannerConsole } from "./CapacityPlannerConsole";
 import { PredictiveMaintenanceConsole } from "./PredictiveMaintenanceConsole";
 import { KnowledgeGraphConsole } from "./KnowledgeGraphConsole";
+import { CorrelationConsole } from "./CorrelationConsole";
+import { SwitchoverConsole } from "./SwitchoverConsole";
+import { IncidentCommandConsole } from "./IncidentCommandConsole";
+import { CopilotConsole } from "./CopilotConsole";
 
 /** Working console per feature, keyed by FeatureDetail.console. */
 export const CONSOLES: Record<string, ComponentType> = {
@@ -10,4 +14,8 @@ export const CONSOLES: Record<string, ComponentType> = {
   "capacity-planner": CapacityPlannerConsole,
   "predictive-maintenance": PredictiveMaintenanceConsole,
   "knowledge-graph": KnowledgeGraphConsole,
+  "correlation": CorrelationConsole,
+  "switchover": SwitchoverConsole,
+  "incident-command": IncidentCommandConsole,
+  "copilot": CopilotConsole,
 };
