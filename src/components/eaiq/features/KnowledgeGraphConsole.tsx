@@ -122,7 +122,7 @@ export function KnowledgeGraphConsole() {
                 <li>2 customers exposed · about ₹ 38 lakh a day</li>
                 <li>Tenant Kappa (BFSI) requires 2N — this change breaks its required backup level</li>
               </ul>
-              <p className="mt-2 text-xs text-slate-400">Links used: UPS-2 → PDU-3B → single-corded servers → Tenant Alpha; PDU-3B → 38 racks → Tenant Kappa. Each checked within 6 days.</p>
+              <p className="mt-2 text-xs text-slate-400">Links used: UPS-2 → PDU-3B → single-corded servers → Tenant Alpha, PDU-3B → 38 racks → Tenant Kappa. Each checked within 6 days.</p>
             </div>
           )}
           {maint && n.id === "ups1" && (

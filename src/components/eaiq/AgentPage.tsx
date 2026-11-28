@@ -133,7 +133,7 @@ export function AgentPage({ agent }: { agent: EaiqAgent }) {
               })}
             </ul>
             <p className="mt-6 border-t border-slate-100 pt-4 text-sm text-slate-600">
-              <b className="text-slate-800">Proven when:</b> {agent.proof}
+              <b className="text-slate-800">Outcome:</b> {agent.proof}
             </p>
           </div>
 

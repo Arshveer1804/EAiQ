@@ -38,6 +38,7 @@ export default function PlatformPage() {
         crumbs={[{ label: "EAiQ", href: "/" }, { label: "The platform" }]}
         kicker="The intelligence layer"
         title={<>The layer in the middle that <span className="text-eaiq-cyan">turns data into decisions.</span></>}
+        keywords={["Observability", "AIOps", "Knowledge graph", "Ontology", "Root cause analysis", "Digital twin"]}
         lead="One knowledge graph grounds every answer. One orchestrator is the only door. The Gemini stack reasons over it, and a person approves every action."
       >
         <CtaLink href="#graph">See the graph think</CtaLink>
@@ -89,7 +90,7 @@ export default function PlatformPage() {
       <section className="bg-slate-50 py-24">
         <div className="mx-auto max-w-7xl px-6">
           <Kicker n="03">Powered by the Gemini stack</Kicker>
-          <Heading>Google’s stack turns EAiQ into operational intelligence.</Heading>
+          <Heading>Five layers, from the experience to the trust controls.</Heading>
 
           <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {GEMINI.map(([a, b]) => (

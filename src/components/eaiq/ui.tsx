@@ -50,6 +50,7 @@ export function PageHero({
   kicker,
   title,
   lead,
+  keywords,
   children,
   aside,
 }: {
@@ -57,6 +58,8 @@ export function PageHero({
   kicker?: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
+  /** Industry terms shown as a strip under the lead. */
+  keywords?: string[];
   children?: React.ReactNode;
   aside?: React.ReactNode;
 }) {
@@ -69,6 +72,7 @@ export function PageHero({
           {kicker && <Kicker dark>{kicker}</Kicker>}
           <h1 className="max-w-4xl text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
           {lead && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{lead}</p>}
+          {keywords && <KeywordStrip items={keywords} className="mt-5" />}
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
         {aside}
@@ -110,5 +114,18 @@ export function Bridge({ text, href, depth, label }: { text: string; href: strin
         </a>
       </div>
     </div>
+  );
+}
+
+/** The industry terms this page speaks to: observability, AIOps, SRE and so on. */
+export function KeywordStrip({ items, className = "" }: { items: string[]; className?: string }) {
+  return (
+    <ul className={`flex flex-wrap gap-2 ${className}`} aria-label="Topics">
+      {items.map((k) => (
+        <li key={k} className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-wider text-slate-200">
+          {k}
+        </li>
+      ))}
+    </ul>
   );
 }

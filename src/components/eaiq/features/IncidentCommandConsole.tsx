@@ -18,7 +18,7 @@ const QUICK = [
 
 const DRAFTS = {
   Customer: "Dear Tenant Alpha, at 02:14 a chiller in Hall 3 tripped. Your racks in row F warmed but stayed within limits. A backup chiller is now carrying the load. Next update by 03:30.",
-  Executive: "Incident 2214 · Chiller 2 trip, Hall 3. 2 customers near penalty; ₹ 15 lakh/hour at risk. Backup chiller online; temperatures falling. No reportable data impact so far.",
+  Executive: "Incident 2214 · Chiller 2 trip, Hall 3. 2 customers near penalty, ₹ 15 lakh/hour at risk. Backup chiller online, temperatures falling. No reportable data impact so far.",
   Regulator: "CERT-In report draft · Incident 2214. Detected 02:14 IST. Nature: facility cooling failure. No unauthorised access identified. Systems affected: none confirmed. Report due by 08:14 IST.",
 } as const;
 

@@ -950,13 +950,13 @@ export const FACT_TABLES: FactTable[] = [
   "name": "rack_power_hourly",
   "rows": 2102220,
   "columns": "rack_id, ts, kw",
-  "links": "rack_id>Rack; kw = sum(server power)"
+  "links": "rack_id>Rack, kw = sum(server power)"
  },
  {
   "name": "asset_state_hourly",
   "rows": 1166526,
   "columns": "asset_id, ts, load_kw, load_pct, temp_c",
-  "links": "asset_id>Asset; rolled up via FEEDS / POWERS_RACK / COOLS_ROW"
+  "links": "asset_id>Asset, rolled up via FEEDS / POWERS_RACK / COOLS_ROW"
  },
  {
   "name": "server_metrics_hourly",
@@ -974,55 +974,55 @@ export const FACT_TABLES: FactTable[] = [
   "name": "alert_events",
   "rows": 80902,
   "columns": "id, site_id, target_id, target_type, alert_class, severity, raised_at, cleared_at, origin, root_asset_id, incident_id",
-  "links": "target_id>Asset|Rack; root_asset_id>Asset; incident_id>Incident"
+  "links": "target_id>Asset|Rack, root_asset_id>Asset, incident_id>Incident"
  },
  {
   "name": "work_orders",
   "rows": 4948,
   "columns": "id, site_id, asset_id, kind, opened_at, hours_spent, team, incident_id, maintenance_record_id, hall_id",
-  "links": "asset_id>Asset; incident_id>Incident; maintenance_record_id>MaintenanceRecord"
+  "links": "asset_id>Asset, incident_id>Incident, maintenance_record_id>MaintenanceRecord"
  },
  {
   "name": "access_log",
   "rows": 232962,
   "columns": "ts, site_id, tenant_id, hall_id, person_type, event, ticket_id, work_order_id",
-  "links": "tenant_id>Tenant; hall_id>Hall; ticket_id>tenant_tickets; work_order_id>work_orders"
+  "links": "tenant_id>Tenant, hall_id>Hall, ticket_id>tenant_tickets, work_order_id>work_orders"
  },
  {
   "name": "tenant_tickets",
   "rows": 38024,
   "columns": "id, tenant_id, category, opened_at, priority, resolution_hours, incident_id",
-  "links": "tenant_id>Tenant; incident_id>Incident"
+  "links": "tenant_id>Tenant, incident_id>Incident"
  },
  {
   "name": "colo_billing_monthly",
   "rows": 28198,
   "columns": "month, tenant_id, site_id, rack_id, metered_kwh, avg_kw, billed_inr",
-  "links": "tenant_id>Tenant; rack_id>Rack; metered_kwh = sum(rack_power_hourly)"
+  "links": "tenant_id>Tenant, rack_id>Rack, metered_kwh = sum(rack_power_hourly)"
  },
  {
   "name": "cloud_billing_daily",
   "rows": 406245,
   "columns": "ChargePeriodStart, ProviderName, RegionId, SubAccountId, ResourceId, ServiceCategory, ServiceName, SkuDescription, BilledCost, BillingCurrency, ChargeCategory, x_tag_application, x_tag_owner",
-  "links": "ResourceId>CloudResource; follows deployments and incidents"
+  "links": "ResourceId>CloudResource, follows deployments and incidents"
  },
  {
   "name": "pipeline_runs_extra",
   "rows": 360000,
   "columns": "id, enterprise_id, pipeline_id, started_at, trigger, duration_min, result, failed_stage",
-  "links": "pipeline_id>Pipeline; failed_stage in Pipeline.stages"
+  "links": "pipeline_id>Pipeline, failed_stage in Pipeline.stages"
  },
  {
   "name": "service_calls_daily",
   "rows": 189435,
   "columns": "day, src_id, dst_id, calls, p95_ms, error_rate",
-  "links": "(src_id,dst_id)>CALLS; errors rise on incident days"
+  "links": "(src_id,dst_id)>CALLS, errors rise on incident days"
  },
  {
   "name": "itsm_tickets",
   "rows": 37632,
   "columns": "id, enterprise_id, app_id, type, opened_at, priority, resolution_hours, incident_id, deployment_id",
-  "links": "app_id>Application; incident_id>Incident; deployment_id>deployments"
+  "links": "app_id>Application, incident_id>Incident, deployment_id>deployments"
  }
 ];
 

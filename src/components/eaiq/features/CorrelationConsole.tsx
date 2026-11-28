@@ -28,7 +28,7 @@ const INCIDENTS: Incident[] = [
   {
     id: "INC-2214", title: "Chiller 2 tripped in Hall 3", cause: "Chiller 2 compressor trip at 02:14", count: 312, rupees: "₹ 15 lakh / hour if not fixed in 40 min", rupeesN: 15,
     customers: ["Tenant Alpha", "Tenant Kappa (BFSI)"], equipment: ["CH-2", "CRAH-5", "CRAH-6", "22 racks in rows E–G"],
-    why: "Every alarm sits downstream of CH-2 on the cooling map, all within 02:14–02:19. CH-2 fired first; rack and server temperatures followed.",
+    why: "Every alarm sits downstream of CH-2 on the cooling map, all within 02:14–02:19. CH-2 fired first, rack and server temperatures followed.",
     alarms: [
       { t: "02:14:03", src: "BMS", text: "CH-2 compressor trip" },
       { t: "02:14:40", src: "BMS", text: "Chilled water supply temp high · loop 2" },

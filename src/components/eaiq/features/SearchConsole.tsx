@@ -26,7 +26,7 @@ const QUERIES: Query[] = [
     hits: [
       { doc: "Runbook RB-112 · Cooling unit fan fault", passage: "…on a cooling unit fan fault, raise adjacent CRAH units to 100% and isolate the faulted unit at its local isolator…", version: "v4", date: "12 Aug 2026", kind: "Runbook" },
       { doc: "Runbook RB-112 · Cooling unit fan fault", passage: "…set adjacent units to 80%…", version: "v3", date: "02 Feb 2025", kind: "Runbook", superseded: true },
-      { doc: "INC-1987 · CRAH-7 fan failure, Hall 3", passage: "Restored in 34 min after EC drive reset; fan bearing replaced next day.", version: "—", date: "09 Jun 2026", kind: "Incident" },
+      { doc: "INC-1987 · CRAH-7 fan failure, Hall 3", passage: "Restored in 34 min after EC drive reset, fan bearing replaced next day.", version: "—", date: "09 Jun 2026", kind: "Incident" },
     ],
   },
   {

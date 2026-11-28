@@ -20,6 +20,7 @@ export function PackPage({
   beats,
   closing,
   kpis,
+  keywords,
 }: {
   pack: Exclude<Pack, "shared">;
   title: React.ReactNode;
@@ -29,6 +30,7 @@ export function PackPage({
   beats: StoryBeat[];
   closing: string;
   kpis: { big: string; small: string }[];
+  keywords?: string[];
 }) {
   const meta = PACKS[pack];
   const agents = agentsByPack(pack);
@@ -40,6 +42,7 @@ export function PackPage({
         kicker={meta.audience}
         title={title}
         lead={lead}
+        keywords={keywords}
       >
         <CtaLink href="#agents">Meet the four agents</CtaLink>
         <CtaLink href="/platform" variant="ghost">

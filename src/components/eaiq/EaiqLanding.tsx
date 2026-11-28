@@ -29,8 +29,8 @@ import {
 } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { AskHero } from "./AskHero";
-import { GraphDemo } from "./GraphDemo";
-import { Bridge } from "./ui";
+import { WatchItThink } from "./WatchItThink";
+import { Bridge, KeywordStrip } from "./ui";
 import { Packs, Guardrails, Features } from "./EaiqPacks";
 import { agentPath, agentsByPack } from "@/data/eaiq";
 import { KpmgLogo } from "@/components/ui/KpmgLogo";
@@ -257,6 +257,7 @@ function Hero() {
             One knowledge-graph-grounded, auditable view of every asset, risk and change —
             empowering decisions from the assets to the boardroom.
           </p>
+          <KeywordStrip items={["Observability", "AIOps", "SRE", "ITOM", "FinOps", "DCIM", "CMDB", "Digital twin"]} className="mt-5" />
           <AskHero />
         </div>
         <div className="hidden lg:block lg:pt-6">
@@ -269,7 +270,7 @@ function Hero() {
 
 function QuickStart() {
   const steps = [
-    { icon: Server, t: "It plugs into what you already run.", d: "Read-only connections to your DCIM, BMS, ITSM, CMDB, applications, code, cloud and compliance tools. Nothing to rip out." },
+    { icon: Server, t: "It plugs into what you already run.", d: "Read-only connections to your DCIM, BMS, ITSM, CMDB, APM and observability tools, applications, code, cloud and compliance systems. Nothing to rip out." },
     { icon: BrainCircuit, t: "It maps everything into one knowledge graph.", d: "Which power feed serves which rack, which rack serves which customer, which release touched which service. Mapped once, kept current." },
     { icon: Users, t: "AI agents reason over it. People decide.", d: "Engines compute every number, AI explains it, and a person approves any action." },
   ];
@@ -323,7 +324,7 @@ const CHALLENGES = {
     {
       title: "Suboptimal correlated operating view",
       body: "DCIM, BMS, ITSM, network and app signals are assessed and analysed in isolation.",
-      tags: "Silos · Alarm noise · Missed context",
+      tags: "Silos · Alarm noise · Observability gaps",
     },
     {
       title: "IT infrastructure modernization gaps",
@@ -333,7 +334,7 @@ const CHALLENGES = {
     {
       title: "Reactive incident response",
       body: "With services running 24×7, any AI adoption has to be seamless.",
-      tags: "Firefighting · Hand-offs · Downtime",
+      tags: "Firefighting · Hand-offs · SRE toil",
     },
   ],
 };
@@ -406,7 +407,7 @@ function Challenge() {
 /* ───────────────────────── 3 · opportunity ───────────────────────── */
 
 function Opportunity() {
-  const tools = ["DCIM", "BMS", "Power & UPS", "Cooling & chillers", "Batteries", "IT ops & apps"];
+  const tools = ["DCIM", "BMS", "Power & UPS", "Cooling & chillers", "Batteries", "ITSM", "APM & observability", "IT ops & apps"];
   return (
     <section id="opportunity" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
@@ -621,7 +622,7 @@ const FLOW = [
 
 const KG_STEPS = [
   ["Build relationships", "Map physical-to-business dependencies"],
-  ["Correlate", "Group live signals into one event"],
+  ["Correlate", "AIOps-style event correlation: group live signals into one event"],
   ["Predict", "Assess severity and business impact"],
   ["Simulate", "Compare all recovery and scale-up options"],
   ["Decide", "Select evidence-led response"],
@@ -688,7 +689,7 @@ function HowItWorks() {
                 <p className="mt-2 font-extrabold text-eaiq-deep">Prioritize</p>
                 <p className="text-sm italic text-slate-600">Big issue or small issue? Business impact · urgency · confidence.</p>
                 <p className="mt-3 font-extrabold text-eaiq-deep">Govern</p>
-                <p className="text-sm italic text-slate-600">Recommend or automate? Policy · approvals · proven audit trails.</p>
+                <p className="text-sm italic text-slate-600">Recommend or automate? Policy · approvals · audit trails.</p>
               </div>
               <div className="rounded-2xl border border-slate-200 p-5">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">5 · Execution + outcome</p>
@@ -757,7 +758,7 @@ function Platform() {
     <section id="platform" className="scroll-mt-16 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
         <Kicker n="09">Under the hood · the stack</Kicker>
-        <Heading>Google powers the tech stack, turning EAiQ into operational intelligence.</Heading>
+        <Heading>Five layers, from the portal to the trust controls.</Heading>
 
         <div className="mt-14 space-y-3">
           {STACK.map((s, i) => (
@@ -873,13 +874,14 @@ function Watch() {
     <section id="watch" className="eaiq-grid relative scroll-mt-16 bg-eaiq-deep py-24 text-white">
       <div className="mx-auto max-w-7xl px-6">
         <Kicker n="04" dark>Watch it think</Kicker>
-        <Heading dark>Pick any part of the facility. See everything it would take down with it.</Heading>
+        <Heading dark>Ask a question. Watch the graph answer it.</Heading>
         <p className="mt-5 max-w-3xl text-lg text-slate-300">
-          This is the knowledge graph at work. Because every asset, dependency and customer is
-          connected once, “what is affected?” becomes a query — not a war room.
+          This is the ontology and the knowledge graph at work. Every asset, dependency, application and
+          customer is connected once, so “what is affected?” becomes a traversal, not a war room.
+          That is observability, AIOps and SRE practice on one graph.
         </p>
         <div className="mt-10">
-          <GraphDemo />
+          <WatchItThink />
         </div>
         <div className="mt-8">
           <Link href="/knowledge-graph" className="inline-flex items-center gap-2 font-bold text-eaiq-cyan hover:underline">
@@ -1006,11 +1008,11 @@ export function EaiqLanding() {
       <Solution />
       <Bridge depth={3} label="The solution" text="Enough diagrams. Watch it think." href="#watch" />
       <Watch />
-      <Bridge depth={4} label="The proof" text="That one graph serves two very different worlds." href="#packs" />
+      <Bridge depth={4} label="The platform" text="That one graph serves two very different worlds." href="#packs" />
       <Packs />
-      <Bridge depth={4} label="The proof" text="Which raises the obvious question: can you trust it?" href="#trust" />
+      <Bridge depth={4} label="The platform" text="Which raises the obvious question: can you trust it?" href="#trust" />
       <Guardrails />
-      <Bridge depth={4} label="The proof" text="Here is everything you get, proven feature by feature." href="#features" />
+      <Bridge depth={4} label="The platform" text="Here is everything you get, feature by feature." href="#features" />
       <Features />
       <Bridge depth={5} label="Under the hood" text="Curious how it works inside? Go one level deeper." href="#how-it-works" />
       <HowItWorks />

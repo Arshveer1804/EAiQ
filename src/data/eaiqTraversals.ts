@@ -97,7 +97,7 @@ MATCH (a)-[:OF_MODEL]->(mod:AssetModel)
 MATCH (a)-[:POWERS_RACK]->(k:Rack)<-[:LEASES]-(t:Tenant)
 RETURN a.id, a.asset_type, i.root_cause, m.reading_value, mod.design_life_years, t.name`,
     agents: ["D1", "S1"],
-    engine: "Correlation engine ranks causes; the knowledge agent fetches the runbook named on the incident",
+    engine: "Correlation engine ranks causes, the knowledge agent fetches the runbook named on the incident",
   },
   {
     slug: "bad-release",
@@ -128,7 +128,7 @@ OPTIONAL MATCH (c)-[k:CALLS]->{1,3}(dep:Component)
 MATCH (c)-[:HAS_REPO]->(r:Repo)<-[:BUILDS]-(p:Pipeline)
 RETURN c.name, d.deployment_id, a.name, a.criticality, dep.name, r.test_coverage_pct, p.stages`,
     agents: ["E3", "E2"],
-    engine: "Gate and metrics engines trace the change; the dependency engine sizes the blast radius",
+    engine: "Gate and metrics engines trace the change, the dependency engine sizes the blast radius",
   },
   {
     slug: "data-residency",
@@ -190,7 +190,7 @@ OPTIONAL MATCH (c)-[:USES_LIBRARY]->(l:Library {vulnerable: true})
 OPTIONAL MATCH (s:Standard)-[:GOVERNS_PRODUCT]->(t)
 RETURN t.product, t.cycle, t.eol_date, a.name, a.criticality, l.name, s.name`,
     agents: ["E1", "E4"],
-    engine: "Scan engine scores the exposure; the portfolio engine proposes a 7R path for each application",
+    engine: "Scan engine scores the exposure, the portfolio engine proposes a 7R path for each application",
   },
   {
     slug: "cloud-cost",

@@ -155,7 +155,7 @@ export function S2Demo() {
   return (
     <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
       <Panel title={`Review queue · ${queue.length} proposal(s)`}>
-        <p className="mb-3 text-sm text-slate-600">S2 only proposes. Link checks rate each proposal first; a domain expert approves every link.</p>
+        <p className="mb-3 text-sm text-slate-600">S2 only proposes. Link checks rate each proposal first, a domain expert approves every link.</p>
         {queue.length === 0 ? (
           <p className="text-sm italic text-slate-400">Queue is clear.</p>
         ) : (

@@ -121,7 +121,7 @@ assert set(FT) == {e["name"] for e in edges}
 
 facts = []
 for name, rows, cols, link in facts_raw:
-    facts.append({"name": name, "rows": int(rows.replace(",", "")), "columns": cols, "links": link})
+    facts.append({"name": name, "rows": int(rows.replace(",", "")), "columns": cols, "links": link.replace("; ", ", ")})
 fact_total = sum(f["rows"] for f in facts)
 
 out = '''// GENERATED from the supplied EAiQ ONTOLOGY.md (v2.2) by a script. Do not edit by hand.

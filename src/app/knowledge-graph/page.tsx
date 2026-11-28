@@ -31,6 +31,7 @@ export default function KnowledgeGraphPage() {
         crumbs={[{ label: "EAiQ", href: "/" }, { label: "Knowledge graph" }]}
         kicker="Ontology · knowledge graph · traversal"
         title={<>One graph for the facility <span className="text-eaiq-cyan">and the IT estate.</span></>}
+        keywords={["Ontology", "Knowledge graph", "Graph traversal", "Observability", "AIOps", "Root cause analysis"]}
         lead="Power feeds, racks, tenants, applications, code, cloud and regulations live in one connected graph. A question that crosses all of them becomes a path through it."
       >
         <CtaLink href="#ontology">Explore the ontology</CtaLink>
@@ -170,8 +171,8 @@ export default function KnowledgeGraphPage() {
                 <li>Power and cooling chains are reachable, and the A and B sides stay separate</li>
                 <li>Every application connects down to a server, rack, power panel and feed</li>
                 <li>Rack load equals the sum of its servers, hour by hour</li>
-                <li>Billed kWh equals metered kWh; cloud bills reconcile to application cost</li>
-                <li>Every incident follows its deployment; every alert cascade has a root</li>
+                <li>Billed kWh equals metered kWh, cloud bills reconcile to application cost</li>
+                <li>Every incident follows its deployment, every alert cascade has a root</li>
                 <li>Reviewed by a data specialist and a facilities owner, and corrected where they found defects</li>
               </ul>
             </div>
@@ -179,7 +180,7 @@ export default function KnowledgeGraphPage() {
               <p className="text-lg font-black text-eaiq-deep">What it is not</p>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
                 <li>The data is synthetic, anchored to real endoflife.date and FOCUS 1.0 sources</li>
-                <li>Costs, prices, rates and failure patterns are invented, and some cases are planted so answers can be proven</li>
+                <li>Costs, prices, rates and failure patterns are invented, and some cases are planted so answers can be checked</li>
                 <li>Regulation nodes are labels to confirm with a compliance owner</li>
                 <li>The enterprise-side rules still need review by an enterprise architect, a FinOps lead and a compliance owner</li>
               </ul>

@@ -14,7 +14,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "KPMG EAiQ — The AI orchestration layer for managing IT assets",
   description:
-    "One knowledge-graph-grounded, auditable view of every asset, risk and change. Empowering decisions from the assets to the boardroom.",
+    "One knowledge-graph-grounded, auditable view of every asset, risk and change. Observability, AIOps, SRE, ITOM and FinOps for the data center and the IT estate, from the assets to the boardroom.",
 };
 
 export default async function RootLayout({

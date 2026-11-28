@@ -63,7 +63,7 @@ export const AGENTS: EaiqAgent[] = [
     does: "Decides if alarms are one incident, and if the top cause is certain enough.",
     engine: "Correlation engine ranks causes, with tenants and SLA clocks.",
     asks: "S1 Knowledge, for the next runbook step.",
-    person: "The on-call engineer takes uncertain causes; an ITSM incident is raised only after confirmation.",
+    person: "The on-call engineer takes uncertain causes, an ITSM incident is raised only after confirmation.",
     workflow: [
       { t: "Sense", d: "Alarms and telemetry arrive read-only from BMS/EMS, DCIM and NMS." },
       { t: "Correlate", d: "The correlation engine groups alerts into one incident over the facility graph and ranks the causes." },
@@ -85,7 +85,7 @@ export const AGENTS: EaiqAgent[] = [
     problem:
       "AI workloads are pushing rack density past what facilities were designed for, and grid, UPS and cooling constraints stretch time-to-capacity.",
     does: "Turns a request into kW, density and racks, and asks for what is missing.",
-    engine: "Capacity engine; the 3D scene shows the fit.",
+    engine: "Capacity engine, the 3D scene shows the fit.",
     asks: "D3 Risk.",
     person: "None. A no-fit returns an upgrade plan.",
     workflow: [
@@ -97,7 +97,7 @@ export const AGENTS: EaiqAgent[] = [
     ],
     scenario: { label: "Fit check", text: "“2 MW at 60 kW per rack” — fits, or returns an ordered upgrade plan." },
     features: ["Digital twin and capacity planner", "CEO command view"],
-    proof: "Reference fit checks match; a no-fit gives an ordered upgrade plan.",
+    proof: "Reference fit checks match, a no-fit gives an ordered upgrade plan.",
   },
   {
     code: "D3",
@@ -120,7 +120,7 @@ export const AGENTS: EaiqAgent[] = [
     ],
     scenario: { label: "Drifting battery", text: "A drifting asset is flagged first, and a battery reaches the watchlist with a replace-by date." },
     features: ["Predictive maintenance"],
-    proof: "A drifting asset is flagged first; a battery reaches the watchlist with a replace-by date.",
+    proof: "A drifting asset is flagged first, a battery reaches the watchlist with a replace-by date.",
     live: [{ label: "AIOps Sentry · predictive console", href: "/agents/aiops-sentry/console/predictive" }],
   },
   {
@@ -133,7 +133,7 @@ export const AGENTS: EaiqAgent[] = [
       "Planned changes carry a hidden blast radius: which loads, which tenants, which window. Today that answer lives in people’s heads.",
     does: "Finds what a change touches, whom to consult and when to stop at NO-GO.",
     engine: "Switchover engine sets the verdict, so every run gives the same answer.",
-    asks: "D3 for weak equipment on the path; S1 for runbook steps.",
+    asks: "D3 for weak equipment on the path, S1 for runbook steps.",
     person: "An approver signs before any ITSM change.",
     workflow: [
       { t: "Propose", d: "An engineer proposes a change to one asset, such as “Feed A to Feed B”." },
@@ -157,8 +157,8 @@ export const AGENTS: EaiqAgent[] = [
     problem:
       "Legacy applications and infrastructure must be modernized or replaced before AI can scale, yet decisions rest on opinion rather than facts.",
     does: "Gives each application a 7R path and compares its stack with TOGAF.",
-    engine: "7R scores from fit, cost, risk and debt; TOGAF rule checks.",
-    asks: "Reads the graph E2 builds; S1 for standards.",
+    engine: "7R scores from fit, cost, risk and debt, TOGAF rule checks.",
+    asks: "Reads the graph E2 builds, S1 for standards.",
     person: "The architect approves each path and each TOGAF exception.",
     workflow: [
       { t: "Sense", d: "Applications and owners arrive read-only from the CMDB, repos, cloud inventory and ITSM." },
@@ -191,7 +191,7 @@ export const AGENTS: EaiqAgent[] = [
       { t: "Adapt", d: "The code adapter exports components, calls and data flows from a partner engine." },
       { t: "Map", d: "The dependency engine builds the verified map and computes impact sets and coupling." },
       { t: "Rate", d: "Every link carries a confidence rating." },
-      { t: "Human gate", d: "Low-confidence links go to the S2 review queue; the architect confirms each one before it is used." },
+      { t: "Human gate", d: "Low-confidence links go to the S2 review queue, the architect confirms each one before it is used." },
       { t: "Outcome", d: "The reach of any change, a map E1, E3 and E4 can trust." },
     ],
     scenario: { label: "Impact set", text: "The impact set matches a reference tool’s call graph for the same application." },
@@ -220,7 +220,7 @@ export const AGENTS: EaiqAgent[] = [
     ],
     scenario: { label: "Production alert", text: "An alert shown with its most likely change, the evidence and the blast radius, plus a proposed rollback." },
     features: ["Gated releases", "Production support"],
-    proof: "A person merges every fix; no rollback starts without the on-call person’s approval.",
+    proof: "A person merges every fix, no rollback starts without the on-call person’s approval.",
     live: [{ label: "Engineering Observability console", href: "/agents/engineering-observability-command-center/console" }],
   },
   {
@@ -261,8 +261,8 @@ export const AGENTS: EaiqAgent[] = [
     problem:
       "Manuals, standards, drawings and runbooks sit in documents nobody can search by meaning, so answers depend on who is on shift.",
     does: "Picks the best source, and says so when no match is good enough.",
-    engine: "Gemini Embedding and pgvector search; Google Search for equipment advisories (data center only).",
-    asks: "No agent. On the data center side the web lookup sends make and model only, and nothing else; on the Enterprise side the web lookup is off.",
+    engine: "Gemini Embedding and pgvector search, Google Search for equipment advisories (data center only).",
+    asks: "No agent. On the data center side the web lookup sends make and model only, and nothing else, on the Enterprise side the web lookup is off.",
     person: "None.",
     workflow: [
       { t: "Ingest", d: "Document AI reads standards, ADRs, manuals and drawings from storage into records." },
@@ -284,7 +284,7 @@ export const AGENTS: EaiqAgent[] = [
     problem:
       "A knowledge graph goes stale when new tags and documents are not mapped, and goes wrong when machines link things silently.",
     does: "Finds where an unmapped tag or new document belongs. It only proposes.",
-    engine: "Document AI and graph link checks; link checks rate each link before review.",
+    engine: "Document AI and graph link checks, link checks rate each link before review.",
     asks: "No agent.",
     person: "A data center expert or architect approves every link.",
     workflow: [

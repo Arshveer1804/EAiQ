@@ -127,7 +127,7 @@ export function Packs() {
 export function Guardrails() {
   const steps = [
     { icon: Cog, t: "Engines compute", d: "Every figure comes from a deterministic engine on Cloud Run. Same input, same output." },
-    { icon: Sparkles, t: "Gemini explains", d: "Gemini writes around engine fact IDs. A stray number is rejected; a template answer is the fallback." },
+    { icon: Sparkles, t: "Gemini explains", d: "Gemini writes around engine fact IDs. A stray number is rejected, a template answer is the fallback." },
     { icon: UserCheck, t: "A person approves", d: "Nothing leaves EAiQ until an accountable person signs off in a workflow." },
     { icon: ScrollText, t: "Everything is logged", d: "Inputs, fact IDs, approver and time are stored and exportable as the audit record." },
   ];
@@ -145,10 +145,10 @@ export function Guardrails() {
   /* Governance controls both suites share, built once. */
   const controls = [
     { t: "Read-only by default", d: "Systems of record are read through governed APIs, connectors and MCP. EAiQ itself changes nothing.", on: "Apigee, Integration Connectors" },
-    { t: "One front door", d: "People and other agents reach the platform only through the orchestrator; no request goes past two agents.", on: "Agent Runtime, ADK, Agent Registry" },
+    { t: "One front door", d: "People and other agents reach the platform only through the orchestrator, no request goes past two agents.", on: "Agent Runtime, ADK, Agent Registry" },
     { t: "Approval before action", d: "An ITSM change, pull request or rollback goes out only after a person approves it in a workflow.", on: "Workflows" },
     { t: "Decision log and audit", d: "Every decision is stored with its inputs, fact IDs, approver and time, and exported as the audit record.", on: "AlloyDB, Cloud Audit Logs" },
-    { t: "Role-based access", d: "Each user sees only their own sites or applications; each agent has its own identity and approved tools.", on: "IAP, IAM, Agent Identity" },
+    { t: "Role-based access", d: "Each user sees only their own sites or applications, each agent has its own identity and approved tools.", on: "IAP, IAM, Agent Identity" },
     { t: "Quality gate", d: "Golden test sets gate every release, and traces flag anomalies before they reach a user.", on: "Agent Evaluation, Agent Observability" },
   ];
   /* Where an accountable person signs off, per the agent cards. */
@@ -260,9 +260,9 @@ export function Features() {
     <section id="features" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
         <Kicker n="07">What you get</Kicker>
-        <Heading>From the CEO command view to the release gate: {FEATURES.length} features, each one proven.</Heading>
+        <Heading>From the command center view to the release gates: {FEATURES.length} features.</Heading>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">
-          Every feature states what the user gets and how it is proven, so nothing ships on a promise.
+          Every feature states what the user gets and the outcome to expect.
         </p>
         <div className="mt-10">
           <FeatureShowcase />

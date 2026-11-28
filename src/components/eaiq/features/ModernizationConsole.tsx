@@ -97,7 +97,7 @@ export function ModernizationConsole() {
                 </>
               )}
               {fixed && <p className="text-emerald-300">All outputs match after the rounding fix.</p>}
-              <p className="mt-3 text-slate-400">AI writes; proof decides. No cutover until outputs match.</p>
+              <p className="mt-3 text-slate-400">AI writes, proof decides. No cutover until outputs match.</p>
               {match === 100 && (signed ? <p className="mt-2 text-emerald-300">Cutover sign-off recorded · owner, SRE and CISO.</p> : <button type="button" onClick={() => setSigned(true)} className="mt-2 rounded bg-orange-400 px-2.5 py-1 font-bold text-eaiq-navy">Sign off cutover</button>)}
             </div>
           </div>

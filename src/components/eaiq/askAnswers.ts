@@ -241,7 +241,7 @@ const RAW: Question[] = [
       return {
         headline: "Most likely: release 2026.11.3 on Orders.",
         lines: [
-          { tone: "red", text: "Deployed 14 minutes before the latency alert; nothing else changed in that window:", refs: [{ id: "rel", label: "Release 2026.11.3" }] },
+          { tone: "red", text: "Deployed 14 minutes before the latency alert, nothing else changed in that window:", refs: [{ id: "rel", label: "Release 2026.11.3" }] },
           { tone: "amber", text: "Blast radius:", refs: services },
           { tone: "info", text: "A rollback is proposed. It waits for the on-call engineer" },
         ],

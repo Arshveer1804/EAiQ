@@ -49,7 +49,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
       <section className="bg-white py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 p-8">
-            <Kicker>{f.pack === "shared" ? "Built on" : "Proven when"}</Kicker>
+            <Kicker>{f.pack === "shared" ? "Built on" : "Outcome"}</Kicker>
             <p className="flex items-start gap-3 text-2xl font-bold leading-snug text-eaiq-deep">
               <Check className="mt-1 h-6 w-6 flex-shrink-0 text-eaiq-bright" /> {f.proof}
             </p>

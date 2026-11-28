@@ -43,7 +43,7 @@ const ASSETS: Asset[] = [
   },
   {
     id: "ch3", name: "CH-3 · chiller", site: "Mumbai-1", type: "Chiller", signal: "kW per tonne", trend: [0.62, 0.63, 0.64, 0.66, 0.68, 0.7, 0.71], health: 66, heatSensitive: true,
-    warning: { what: "Efficiency is drifting; approach temperature up 1.8 °C", sure: 81, soon: "Before summer peak", rupees: "₹ 9 lakh", customers: ["Tenant Alpha"], fixCost: "₹ 85,000", leadDays: 10, failDays: 60, steps: ["Clean condenser tubes", "Check refrigerant charge", "Recalibrate approach sensors", "Verify kW per tonne at 70% load"], window: "Wed 01:00–05:00 · CH-4 carries the load" },
+    warning: { what: "Efficiency is drifting, approach temperature up 1.8 °C", sure: 81, soon: "Before summer peak", rupees: "₹ 9 lakh", customers: ["Tenant Alpha"], fixCost: "₹ 85,000", leadDays: 10, failDays: 60, steps: ["Clean condenser tubes", "Check refrigerant charge", "Recalibrate approach sensors", "Verify kW per tonne at 70% load"], window: "Wed 01:00–05:00 · CH-4 carries the load" },
   },
   { id: "bb4", name: "Busbar joint B-4", site: "Chennai-1", type: "Electrical joint", signal: "Thermography ΔT", trend: [3, 3, 4, 5, 7, 9, 11], health: 47, heatSensitive: true,
     warning: { what: "A loose joint is running 11 °C above its neighbours", sure: 88, soon: "1–3 weeks", rupees: "₹ 27 lakh", customers: ["Tenant Zeta", "Tenant Eta"], fixCost: "₹ 30,000", leadDays: 2, failDays: 12, steps: ["Plan isolation of busway B", "Re-torque joint B-4 to spec", "Thermograph after 24 hours at load"], window: "Sat 00:00–02:00 · both tenants approved" } },

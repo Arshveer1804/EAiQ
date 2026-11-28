@@ -7,8 +7,8 @@ import { BOT_NAME } from "@/data/eaiq";
 type Role = "CEO / COO" | "Head of DC Operations" | "Account Manager" | "CISO / Compliance" | "Site Manager";
 
 const BRIEF: Record<Role, string[]> = {
-  "CEO / COO": ["1 site red: Mumbai-1, UPS-2 battery string B — ₹ 2.4 Cr SLA exposure", "Hall 3 full in ~140 days; cooling runs out first — order this quarter", "Decision needed: approve UPS-2 battery replacement (₹ 40,000)"],
-  "Head of DC Operations": ["2 serious incidents overnight; MTTR 38 min (−22%)", "14 racks still single-path after PDU-B3 work", "Decision needed: Sunday UPS-2 bypass is NO-GO until 6 servers move"],
+  "CEO / COO": ["1 site red: Mumbai-1, UPS-2 battery string B — ₹ 2.4 Cr SLA exposure", "Hall 3 full in ~140 days, cooling runs out first — order this quarter", "Decision needed: approve UPS-2 battery replacement (₹ 40,000)"],
+  "Head of DC Operations": ["2 serious incidents overnight, MTTR 38 min (−22%)", "14 racks still single-path after PDU-B3 work", "Decision needed: Sunday UPS-2 bypass is NO-GO until 6 servers move"],
   "Account Manager": ["Tenant Alpha near its penalty band — call before they notice", "Tenant Delta at 94% of contracted power — upsell window", "Pune-2 Hall 2 has 620 kW sellable after N+1"],
   "CISO / Compliance": ["CERT-In clock open for INC-2041: 4h 12m left", "3 high-risk advisories match installed controllers", "Audit-trail completeness 100% this week"],
   "Site Manager": ["3 actionable alarms on the UPS-2 path this shift", "6 racks above 90% of power budget in row R", "Today: CRAH-3 service 10:00–13:00"],
@@ -25,7 +25,7 @@ interface QA {
 
 const QAS: QA[] = [
   { q: "Why is Site B amber?", a: "Pune-2 is amber because two racks in rows C–D run above the ASHRAE range after set-points were raised. PUE improved to 1.42, but thermal risk rose.", proof: "KPI engine F-3301 · BMS rack inlet readings 09:40 IST", show: "Command View › Pune-2 › Hall 1" },
-  { q: "Which customers lose backup if UPS-2 fails?", a: "Tenant Alpha and Tenant Delta lose backup on 38 racks; Tenant Alpha's 6 single-corded servers would go down.", proof: "Knowledge graph links UPS-2 → PDU-3B → racks · checked 3 days ago", show: "Knowledge graph › UPS-2", action: "Draft a customer update" },
+  { q: "Which customers lose backup if UPS-2 fails?", a: "Tenant Alpha and Tenant Delta lose backup on 38 racks, Tenant Alpha's 6 single-corded servers would go down.", proof: "Knowledge graph links UPS-2 → PDU-3B → racks · checked 3 days ago", show: "Knowledge graph › UPS-2", action: "Draft a customer update" },
   { q: "What does alarm E42 mean?", a: "E42 on the UPS-2 controller is “battery string imbalance”. Follow manual section 7.3: isolate the string and measure cell resistance.", proof: "UPS-2 vendor manual · section 7.3, page 112", show: "Runbook › UPS on battery" },
   { q: "Show Tenant Zeta's contract terms", a: "", proof: "", show: "", roles: ["CEO / COO", "CISO / Compliance"] },
   { q: "Pull audit evidence for last week's switchover", a: "Evidence pack ready: plan, 7 live checks, 2 approvals, outcome and reasons for DEC-3108.", proof: "Decision log DEC-3108 · audit store", show: "Decision log › DEC-3108", roles: ["CISO / Compliance", "Head of DC Operations"], action: "Export the evidence pack" },
