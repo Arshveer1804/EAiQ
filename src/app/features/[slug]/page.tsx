@@ -6,6 +6,8 @@ import { EaiqShell } from "@/components/eaiq/EaiqShell";
 import { CtaLink, Heading, Kicker, PageHero } from "@/components/eaiq/ui";
 import { FEATURES, findFeature } from "@/data/eaiqFeatures";
 import { PACKS, agentPath, findAgentByCode } from "@/data/eaiq";
+import { findFeatureDetail } from "@/data/eaiqFeatureDetail";
+import { FeatureDeepDive } from "@/components/eaiq/features/FeatureDeepDive";
 
 export function generateStaticParams() {
   return FEATURES.map((f) => ({ slug: f.slug }));
@@ -22,6 +24,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
 
   const agents = f.agents.map((c) => findAgentByCode(c)!).filter(Boolean);
   const first = agents[0];
+  const detail = findFeatureDetail(f.slug);
   const related = FEATURES.filter((x) => x.slug !== f.slug && x.pack === f.pack).slice(0, 3);
 
   return (
@@ -29,7 +32,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
       <PageHero
         crumbs={[{ label: "EAiQ", href: "/" }, { label: "Features", href: "/features" }, { label: f.name }]}
         kicker={f.pack === "dc" ? "Data Center Suite" : f.pack === "ent" ? "Enterprise Suite" : "Shared by both suites"}
-        title={f.name}
+        title={detail?.title ?? f.name}
         lead={f.gets}
       >
         {first ? (
@@ -39,6 +42,8 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         )}
         {f.note && <span className="rounded-full bg-amber-400/20 px-4 py-2 text-sm font-bold text-amber-200">{f.note}</span>}
       </PageHero>
+
+      {detail && <FeatureDeepDive d={detail} />}
 
       <section className="bg-white py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-2">
