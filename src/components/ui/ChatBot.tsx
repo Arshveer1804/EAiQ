@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { BOT_NAME } from "@/data/eaiq";
 import { X, Send, Loader2, ExternalLink } from "lucide-react";
+import { KpmgLogo } from "@/components/ui/KpmgLogo";
 
 interface AgentCard {
   id: string;
@@ -115,14 +116,7 @@ export default function ChatBot() {
             }}
           >
             <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/kpmg-logo.png"
-                alt="KPMG"
-                width={22}
-                height={22}
-                style={{ objectFit: "contain" }}
-              />
+              <KpmgLogo className="h-auto w-[22px] text-eaiq-kpmg" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-white font-semibold text-sm leading-tight">{BOT_NAME}</p>
@@ -146,14 +140,7 @@ export default function ChatBot() {
               <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start gap-2"}`}>
                 {msg.role === "assistant" && (
                   <div className="w-6 h-6 rounded-full bg-white shrink-0 mt-0.5 flex items-center justify-center overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/kpmg-logo.png"
-                      alt="KPMG"
-                      width={14}
-                      height={14}
-                      style={{ objectFit: "contain" }}
-                    />
+                    <KpmgLogo className="h-auto w-[16px] text-eaiq-kpmg" />
                   </div>
                 )}
 
@@ -229,14 +216,7 @@ export default function ChatBot() {
             {loading && (
               <div className="flex justify-start gap-2">
                 <div className="w-6 h-6 rounded-full bg-white shrink-0 mt-0.5 flex items-center justify-center overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/kpmg-logo.png"
-                    alt="KPMG"
-                    width={14}
-                    height={14}
-                    style={{ objectFit: "contain" }}
-                  />
+                  <KpmgLogo className="h-auto w-[16px] text-eaiq-kpmg" />
                 </div>
                 <div
                   className="rounded-2xl rounded-tl-sm px-4 py-3"
@@ -310,14 +290,7 @@ export default function ChatBot() {
           className="relative w-14 h-14 rounded-full bg-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
           style={{ boxShadow: "0 0 0 3px #1d4ed8, 0 8px 28px rgba(29,78,216,0.55)" }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/kpmg-logo.png"
-            alt={`${BOT_NAME}, the KPMG EAiQ assistant`}
-            width={34}
-            height={34}
-            style={{ objectFit: "contain" }}
-          />
+          <KpmgLogo className="h-auto w-[40px] text-eaiq-kpmg" />
         </button>
       </div>
     </>

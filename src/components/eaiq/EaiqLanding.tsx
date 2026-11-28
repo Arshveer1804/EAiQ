@@ -33,6 +33,7 @@ import { GraphDemo } from "./GraphDemo";
 import { Bridge } from "./ui";
 import { Packs, Guardrails, Features } from "./EaiqPacks";
 import { agentPath, agentsByPack } from "@/data/eaiq";
+import { KpmgLogo } from "@/components/ui/KpmgLogo";
 
 /* ───────────────────────── shared pieces ───────────────────────── */
 
@@ -952,7 +953,7 @@ export function EaiqFooter() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <div>
             <div className="inline-flex flex-col items-start">
-              {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kpmg-logo.png" alt="KPMG" className="h-6 w-[60px] shrink-0 object-cover" />
+              <KpmgLogo className="h-6 w-auto shrink-0 text-white" />
               <span className="mt-1.5 w-full border-t border-white/20 pt-1.5">
                 <span className="text-xl font-extrabold text-white leading-none">
                 EA<span className="text-eaiq-cyan">i</span>Q

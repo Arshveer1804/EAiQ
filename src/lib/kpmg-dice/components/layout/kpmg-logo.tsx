@@ -39,13 +39,13 @@ import { cn } from '@/lib/kpmg-dice/lib/utils'
  */
 const MARK_H = 24
 const MARK_H_COLLAPSED = 22
-const ASPECT = 2.5
+const ASPECT = 77 / 30
 
 function Mark({ height }: { height: number }) {
   const width = Math.round(height * ASPECT)
   return (
     <img
-      src="/kpmg-logo.png"
+      src="/kpmg-logo.svg"
       alt={BRAND.vendor}
       width={width}
       height={height}

@@ -3,6 +3,7 @@ import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Loader2, ShieldCheck } from "lucide-react";
 import { safeRedirect } from "@/lib/safeRedirect";
+import { KpmgLogo } from "@/components/ui/KpmgLogo";
 
 function LoginForm() {
   const searchParams = useSearchParams();
@@ -99,7 +100,7 @@ export default function LoginPage() {
       <section className="eaiq-grid relative hidden overflow-hidden bg-gradient-to-br from-eaiq-navy via-eaiq-deep to-eaiq-kpmg p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="pointer-events-none absolute -left-24 top-1/3 h-96 w-96 rounded-full bg-eaiq-bright/30 blur-[120px]" />
         <div className="relative inline-flex flex-col items-start">
-          {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kpmg-logo.png" alt="KPMG" className="h-6 w-[60px] shrink-0 object-cover" />
+          <KpmgLogo className="h-6 w-auto shrink-0 text-white" />
           <span className="mt-1.5 w-full border-t border-white/20 pt-1.5">
             <span className="text-2xl font-extrabold tracking-tight leading-none">
             EA<span className="text-eaiq-cyan">i</span>Q
@@ -121,7 +122,7 @@ export default function LoginPage() {
       <section className="flex items-center justify-center bg-white px-6 py-12">
         <div className="w-full max-w-md">
           <div className="mb-10 inline-flex flex-col items-start lg:hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kpmg-logo.png" alt="KPMG" className="h-6 w-[60px] shrink-0 object-cover" />
+            <KpmgLogo className="h-6 w-auto shrink-0 text-eaiq-kpmg" />
             <span className="mt-1.5 w-full border-t border-slate-200 pt-1.5">
               <span className="text-2xl font-extrabold leading-none tracking-tight text-eaiq-deep">
                 EA<span className="text-eaiq-bright">i</span>Q

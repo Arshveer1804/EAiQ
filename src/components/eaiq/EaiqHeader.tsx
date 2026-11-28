@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Menu } from "lucide-react";
+import { KpmgLogo } from "@/components/ui/KpmgLogo";
 
 const LINKS = [
   { href: "/platform", label: "The platform" },
@@ -19,8 +20,7 @@ function BrandLockup() {
   );
   return (
     <Link href="/" className="flex flex-col items-start">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/kpmg-logo.png" alt="KPMG" className="h-7 w-[70px] object-cover" />
+      <KpmgLogo className="h-7 w-auto text-white" />
       <span className="mt-1.5 w-full border-t border-white/20 pt-1.5">{eaiq("text-lg")}</span>
     </Link>
   );

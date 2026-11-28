@@ -7,7 +7,7 @@ export const DEMO_PASSWORD = "Schand@2026";
 export const SESSION_COOKIE = "schand_cc_session";
 
 export const SCHAND_LOGO = "/anti-piracy/schand-logo.png";
-export const KPMG_LOGO = "/kpmg-logo.png";
+export const KPMG_LOGO = "/kpmg-logo.svg";
 
 /** Root path for this console within the knexus marketplace shell. Every internal link is anchored here. */
 export const BASE = "/agents/anti-piracy-command-center/console";

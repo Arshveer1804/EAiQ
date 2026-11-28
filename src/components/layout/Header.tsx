@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { NavMenu } from "@/components/layout/NavMenu";
 import { NAV_ITEMS, isActive } from "@/components/layout/navigation";
 import { useIsRestricted } from "@/components/providers/SessionProvider";
+import { KpmgLogo } from "@/components/ui/KpmgLogo";
 
 export function Header() {
   const pathname = usePathname();
@@ -22,7 +23,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
       <div className="flex items-center justify-between gap-6 py-3 pl-4 pr-6 sm:pl-6">
         <Link href="/" className="flex flex-shrink-0 flex-col items-start">
-          {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kpmg-logo.png" alt="KPMG" className="h-7 w-[70px] shrink-0 object-cover" />
+          <KpmgLogo className="h-7 w-auto shrink-0 text-eaiq-kpmg" />
           <span className="mt-1.5 w-full border-t border-slate-200 pt-1.5 text-lg font-extrabold leading-none tracking-tight text-slate-900">
             EA<span className="text-brand-blue">i</span>Q
             <span className="ml-1.5 text-sm font-semibold text-slate-500">Agent Library</span>
