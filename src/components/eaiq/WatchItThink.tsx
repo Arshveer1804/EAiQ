@@ -240,7 +240,9 @@ function Cinematic() {
                 <p className="mt-3 border-t border-white/10 pt-3 text-xs text-slate-300">
                   Computed over {n(sc.rows)} relationships. Every figure cites a node ID, and a person approves any action.
                 </p>
-                <p className="mt-2 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">A real fragment from the dataset</p>
+                <p className="mt-2 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">Result on the reference dataset</p>
+                <p className="text-sm font-bold leading-snug text-white">{t.result.headline}</p>
+                <p className="mt-3 text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">A real fragment from the dataset</p>
                 <p className="font-mono text-[0.68rem] leading-relaxed text-slate-200">{t.fragment.text}</p>
                 <Link href={`/knowledge-graph/traversal/${t.slug}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-eaiq-cyan hover:underline">
                   Open this traversal <ArrowRight className="h-4 w-4" />

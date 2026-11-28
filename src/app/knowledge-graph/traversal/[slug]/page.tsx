@@ -101,6 +101,14 @@ export default async function TraversalPage({ params }: { params: Promise<{ slug
               </li>
             ))}
           </ol>
+          <div className="mt-6 rounded-xl border border-eaiq-bright/30 bg-white p-5 text-sm text-slate-800">
+            <p className="text-xs font-bold uppercase tracking-wider text-eaiq-bright">Result on the reference dataset</p>
+            <p className="mt-1 text-lg font-black text-eaiq-deep">{t.result.headline}</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {t.result.lines.map((l) => <li key={l}>{l}</li>)}
+            </ul>
+            <p className="mt-3 text-xs text-slate-500">Computed by the engine over the synthetic v2.4 dataset: 7,202 nodes and 17,901 relationships. Illustrative, not client data.</p>
+          </div>
           <p className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-800">
             <b className="text-emerald-800">A real fragment from the dataset:</b> <span className="font-mono text-xs">{t.fragment.text}</span>
           </p>

@@ -37,6 +37,8 @@ export interface Traversal {
    * example column of the ontology file and describes the same entity.
    */
   fragment: { text: string; ids: string[] };
+  /** A figure computed over the v2.4 synthetic reference dataset. */
+  result: { headline: string; lines: string[] };
   gql: string;
   /** EAiQ agent codes that run this question. */
   agents: string[];
@@ -81,6 +83,7 @@ RETURN DISTINCT a.name, a.criticality, a.rto_hours,
       { ask: "What is the penalty exposure?", steps: [6], gives: "Each tenant's contract: penalty per hour and the hours before it applies. The engine does the multiplication" },
     ],
     fragment: { text: "MUM1-RPP-H1-R01-A powers rack MUM1-RACK-H1-R01-01, which tenant T-AARAV leases", ids: ["MUM1-RPP-H1-R01-A", "MUM1-RACK-H1-R01-01", "T-AARAV"] },
+    result: { headline: "Loss of the NOI1 feed and generators takes out 192 racks, 105 of them the bank's, with a 60 minute notice duty", lines: ["MUM1 PDUs H1-A2 and H1-B2 down for 4 hours: 40 racks, Bharat Mercantile Bank, penalty ₹8,75,000"] },
     agents: ["D4", "D1"],
     engine: "Switchover engine and correlation engine compute the blast radius and penalty exposure",
   },
@@ -120,6 +123,7 @@ RETURN a.id, a.asset_type, i.root_cause, m.reading_value, mod.design_life_years,
       { ask: "Which tenants does it touch?", steps: [4, 5], gives: "The racks it powers, and the tenants who lease them" },
     ],
     fragment: { text: "Alert AL-001 was raised on asset MUM1-PDU-H1-B2", ids: ["AL-001", "MUM1-PDU-H1-B2"] },
+    result: { headline: "MUM1 raised 12 alerts and the engine finds one cause, MUM1-PDU-H1-B2", lines: ["8 are symptoms, 1 is an upstream consequence and 2 (AL-011, AL-012) are unrelated", "CHN1: 10 alerts, one cause, CHN1-CHWP-H1-2"] },
     agents: ["D1", "S1"],
     engine: "Correlation engine ranks causes, the knowledge agent fetches the runbook named on the incident",
   },
@@ -158,6 +162,7 @@ RETURN c.name, d.deployment_id, a.name, a.criticality, dep.name, r.test_coverage
       { ask: "Which pipeline built it?", steps: [4, 5], gives: "The repo for that component and the pipeline that builds it, with its stages" },
     ],
     fragment: { text: "Incident INC-E-0001 was caused by a deployment on component COMP-BANK-0002 and affects application APP-BANK-001", ids: ["INC-E-0001", "COMP-BANK-0002", "APP-BANK-001"] },
+    result: { headline: "49 of 57 incidents at Zenith Commerce trace to a deployment (86%)", lines: ["Bharat Mercantile Bank: 63 of 82 (77%)", "Halden Global Services India: 41 of 54 (76%)"] },
     agents: ["E3", "E2"],
     engine: "Gate and metrics engines trace the change, the dependency engine sizes the blast radius",
   },
@@ -196,6 +201,7 @@ RETURN a.name, a.data_class, acct.country, p.country, dr.country`,
       { ask: "Who owns them?", steps: [4], gives: "The enterprise that owns each application" },
     ],
     fragment: { text: "Application APP-BANK-001 is subject to REG-RBI-OUT, runs at site MUM1 and recovers at NOI1", ids: ["APP-BANK-001", "REG-RBI-OUT", "MUM1", "NOI1"] },
+    result: { headline: "3 applications breach residency rules, 2 more cross-border flows need review", lines: ["UPIGateway (bank, asia-southeast1, payment data)", "ClientDataMart (GCC, westeurope, client data)", "PaymentTokenVault (Zenith, ap-southeast-1, payment data)", "To review: ParentHRPortal and GlobalPayrollEngine"] },
     agents: ["E1"],
     engine: "Portfolio engine applies the rule and lists each breach with the node IDs behind it",
     note: "Regulation nodes are labels to confirm with a compliance owner before use with a client.",
@@ -234,6 +240,7 @@ RETURN t.product, t.cycle, t.eol_date, a.name, a.criticality, l.name, s.name`,
       { ask: "Who owns them?", steps: [4], gives: "The enterprise that owns each application" },
     ],
     fragment: { text: "Component COMP-BANK-0001 is built with TECH-nginx-1.20, uses library LIB-logcore and belongs to APP-BANK-001", ids: ["COMP-BANK-0001", "TECH-nginx-1.20", "LIB-logcore", "APP-BANK-001"] },
+    result: { headline: "At the bank, 36 of 68 applications (52.9%) run on end-of-life technology, 7 of them tier-1", lines: ["Halden: 18 applications (37.5%), 4 tier-1", "Zenith: 8 applications (15.4%), none tier-1"] },
     agents: ["E1", "E4"],
     engine: "Scan engine scores the exposure, the portfolio engine proposes a 7R path for each application",
   },
@@ -270,6 +277,7 @@ RETURN r.id, r.avg_cpu_pct, r.monthly_base_inr, a.name, e.name, cap.name, d.deci
       { ask: "Who decided on it?", steps: [3], gives: "Any architecture decision on record: forum, decision and approver" },
     ],
     fragment: { text: "Resource RES-0001 is deployed as application APP-BANK-004, which is hosted in cloud account ACCT-BANK-3", ids: ["RES-0001", "APP-BANK-004", "ACCT-BANK-3"] },
+    result: { headline: "Zenith Commerce has 16 idle non-production resources costing ₹11,07,270 a month, and 170 of 252 have no owner tag", lines: ["Bharat Mercantile Bank: 4 idle, ₹2,64,080 a month, 7 with no owner tag", "Halden: 2 idle, ₹1,56,026 a month, 18 with no owner tag"] },
     agents: ["E4"],
     engine: "Scan engine ranks idle and untagged spend by value over effort",
   },
