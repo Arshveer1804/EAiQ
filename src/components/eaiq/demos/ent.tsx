@@ -22,7 +22,7 @@ interface App {
   togaf: { domain: string; ok: boolean; why: string }[];
 }
 
-const APPS: App[] = [
+export const APPS: App[] = [
   { id: "crm", name: "Customer CRM", stack: "Java 8 · Struts · Oracle", hosting: "On-prem VM", value: 85, fit: 40, cost: 70, risk: 65, debt: 80, cloudReady: 35, packageAlt: false, deps: ["erp"], togaf: [
     { domain: "Business", ok: true, why: "Named business owner" }, { domain: "Data", ok: true, why: "Approved data store" },
     { domain: "Application", ok: false, why: "Struts 1 is out of support" }, { domain: "Technology", ok: false, why: "Hosting not on the approved list" }] },
@@ -46,7 +46,7 @@ const APPS: App[] = [
 const R_PATHS = ["Retire", "Retain", "Rehost", "Replatform", "Repurchase", "Refactor", "Relocate"] as const;
 type RPath = (typeof R_PATHS)[number];
 
-function score7R(a: App): Record<RPath, number> {
+export function score7R(a: App): Record<RPath, number> {
   return {
     Retire: (100 - a.value) * 0.6 + (100 - a.fit) * 0.2 + a.cost * 0.2,
     Retain: a.value * 0.4 + a.fit * 0.4 + (100 - a.risk) * 0.2,
@@ -175,7 +175,7 @@ export function E1Demo() {
 
 /* ───────────────────────── E2 · Code and dependency ───────────────────────── */
 
-const COMP = [
+export const COMP = [
   { id: "web", label: "Customer Portal", x: 70, y: 60 },
   { id: "gw", label: "API Gateway", x: 250, y: 60 },
   { id: "ord", label: "Orders", x: 430, y: 20 },
@@ -185,7 +185,7 @@ const COMP = [
   { id: "db", label: "Orders DB", x: 790, y: 20 },
   { id: "erp", label: "ERP Adapter", x: 790, y: 110 },
 ];
-const LINKS: { id: string; from: string; to: string; conf: number }[] = [
+export const LINKS: { id: string; from: string; to: string; conf: number }[] = [
   { id: "l1", from: "web", to: "gw", conf: 0.98 },
   { id: "l2", from: "gw", to: "ord", conf: 0.97 },
   { id: "l3", from: "gw", to: "bil", conf: 0.95 },
@@ -196,7 +196,7 @@ const LINKS: { id: string; from: string; to: string; conf: number }[] = [
   { id: "l8", from: "inv", to: "erp", conf: 0.52 },
   { id: "l9", from: "mq", to: "erp", conf: 0.6 },
 ];
-const THRESH = 0.8;
+export const THRESH = 0.8;
 
 export function E2Demo() {
   const { log, add } = useAudit();

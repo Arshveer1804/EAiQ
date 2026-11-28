@@ -10,18 +10,16 @@ const LINKS = [
   { href: "/marketplace", label: "Agent Library" },
 ];
 
-/* KPMG is the company, EAiQ the platform under it: the mark sits in the
- * top-left corner and the product is locked up beneath it. */
+/* KPMG is the company, EAiQ the platform: the mark and the product sit side
+ * by side at a similar height, separated by a thin rule. */
 function BrandLockup() {
-  const eaiq = (size: string) => (
-    <span className={`${size} font-extrabold leading-none tracking-tight text-white`}>
-      EA<span className="text-eaiq-cyan">i</span>Q
-    </span>
-  );
   return (
-    <Link href="/" className="flex flex-col items-start">
-      <KpmgLogo className="h-7 w-auto text-white" />
-      <span className="mt-1.5 w-full border-t border-white/20 pt-1.5">{eaiq("text-lg")}</span>
+    <Link href="/" className="flex items-center gap-3" aria-label="KPMG EAiQ home">
+      <KpmgLogo className="h-7 w-auto shrink-0 text-white" />
+      <span className="h-7 w-px shrink-0 bg-white/25" aria-hidden="true" />
+      <span className="text-[1.7rem] font-extrabold leading-none tracking-tight text-white">
+        EA<span className="text-eaiq-cyan">i</span>Q
+      </span>
     </Link>
   );
 }

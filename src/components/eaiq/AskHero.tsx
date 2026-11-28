@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Cog, Search, Sparkles, UserCheck } from "lucide-react";
 import { blastRadius } from "@/lib/eaiq/graph";
 import { AIR_LIMIT_KW, ASSETS, HALL_SLOTS, POWER_HEADROOM_MW, drift } from "./demos/dc";
-import { MEASURES } from "./demos/ent";
+import { APPS, COMP, LINKS, MEASURES, THRESH, score7R } from "./demos/ent";
 
 type Tone = "red" | "amber" | "green" | "info";
 
@@ -19,6 +19,8 @@ interface Answer {
 
 interface Question {
   q: string;
+  /** Which pack the question belongs to: facility (dc) or IT estate (ent). */
+  pack: "dc" | "ent";
   /** Any of these words in a typed question selects this answer. */
   keys: string[];
   build: () => Answer;
@@ -26,9 +28,10 @@ interface Question {
 
 const names = (ids: string[]) => ids.join(", ");
 
-const QUESTIONS: Question[] = [
+const RAW: Question[] = [
   {
     q: "What depends on UPS-1?",
+    pack: "dc",
     keys: ["depend", "ups", "blast", "rack", "affect"],
     build: () => {
       const { status, affected } = blastRadius("u1");
@@ -48,6 +51,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "Battery getting hot",
+    pack: "dc",
     keys: ["battery", "hot", "heat", "temperature", "drift", "replace", "watchlist"],
     build: () => {
       const b = ASSETS.find((a) => a.id === "b07")!;
@@ -68,6 +72,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "Which change caused this incident?",
+    pack: "ent",
     keys: ["incident", "caused", "cause", "release", "rollback"],
     build: () => ({
       headline: "Most likely: release 2026.11.3 on Orders.",
@@ -83,6 +88,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "Stranded capacity",
+    pack: "dc",
     keys: ["stranded", "capacity", "headroom", "load", "kw", "fit"],
     build: () => {
       const powered = Math.floor((POWER_HEADROOM_MW * 1000) / AIR_LIMIT_KW);
@@ -102,6 +108,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "Feed A to Feed B",
+    pack: "dc",
     keys: ["feed", "switch", "tenant", "sla", "penalty", "window", "safe"],
     build: () => {
       const { status, affected } = blastRadius("fa");
@@ -122,6 +129,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "What should we fix first?",
+    pack: "ent",
     keys: ["fix", "first", "priorit", "optimi", "estate", "cost", "cloud"],
     build: () => {
       const ranked = MEASURES.map((m) => ({ ...m, ratio: ((100 - m.score) * m.weight) / m.effort }))
@@ -139,7 +147,63 @@ const QUESTIONS: Question[] = [
       };
     },
   },
+  {
+    q: "Which applications should we modernize?",
+    pack: "ent",
+    keys: ["application", "apps", "modernize", "modernise", "retire", "legacy", "7r", "portfolio"],
+    build: () => {
+      const rows = APPS.map((a) => {
+        const best = Object.entries(score7R(a)).sort((x, y) => y[1] - x[1])[0][0];
+        return { a, path: best, urgency: a.risk + a.debt, failed: a.togaf.filter((t) => !t.ok).length };
+      }).sort((x, y) => y.urgency - x.urgency);
+      return {
+        headline: `${rows[0].path} ${rows[0].a.name} first.`,
+        lines: rows.slice(0, 3).map((r, i) => ({
+          tone: (i === 0 ? "red" : i === 1 ? "amber" : "info") as Tone,
+          text: `${r.a.name}: ${r.path.toLowerCase()} · ${r.failed} TOGAF issue${r.failed === 1 ? "" : "s"}`,
+        })),
+        how: ["7R engine scored fit, cost, risk and debt", "TOGAF rules checked each stack"],
+        href: "/enterprise/portfolio-architecture/demo",
+        cta: "Open the 7R portfolio",
+      };
+    },
+  },
+  {
+    q: "What breaks if we change Inventory?",
+    pack: "ent",
+    keys: ["inventory", "breaks", "break", "dependenc"],
+    build: () => {
+      const reach = (links: typeof LINKS) => {
+        const out = new Set<string>();
+        const stack = ["inv"];
+        while (stack.length) {
+          const cur = stack.pop()!;
+          for (const l of links) if (l.to === cur && !out.has(l.from)) { out.add(l.from); stack.push(l.from); }
+        }
+        return out;
+      };
+      const label = (id: string) => COMP.find((c) => c.id === id)!.label;
+      const verified = reach(LINKS.filter((l) => l.conf >= THRESH));
+      const maybe = [...reach(LINKS)].filter((x) => !verified.has(x));
+      const queue = LINKS.filter((l) => l.conf < THRESH).length;
+      const lines: { tone: Tone; text: string }[] = [
+        { tone: "red", text: `Verified: ${[...verified].map(label).join(", ")}` },
+      ];
+      if (maybe.length) lines.push({ tone: "amber", text: `Possibly also ${maybe.map(label).join(", ")}, once low-confidence links are reviewed` });
+      lines.push({ tone: "info", text: `${queue} low-confidence links wait for an architect to confirm them` });
+      return {
+        headline: `${verified.size} services depend on Inventory.`,
+        lines,
+        how: ["Dependency engine traced calls and data flows", "Every link carries a confidence rating"],
+        href: "/enterprise/code-dependency/demo",
+        cta: "Explore the dependency map",
+      };
+    },
+  },
 ];
+
+// Facility questions first, then IT-estate ones (stable sort keeps the order within each).
+const QUESTIONS: Question[] = [...RAW].sort((a, b) => (a.pack === b.pack ? 0 : a.pack === "dc" ? -1 : 1));
 
 const DOT: Record<Tone, string> = {
   red: "bg-red-400",
@@ -158,7 +222,15 @@ export function AskHero() {
     const v = value.toLowerCase();
     const i = QUESTIONS.findIndex((q) => q.q.toLowerCase() === v);
     if (i >= 0) return setActive(i);
-    const hit = QUESTIONS.findIndex((q) => q.keys.some((k) => v.includes(k)));
+    let hit = -1;
+    let best = 0;
+    QUESTIONS.forEach((q, idx) => {
+      const score = q.keys.filter((k) => v.includes(k)).length;
+      if (score > best) {
+        best = score;
+        hit = idx;
+      }
+    });
     setActive(hit >= 0 ? hit : null);
   }
 
@@ -206,6 +278,10 @@ export function AskHero() {
                 : "border-white/20 text-slate-300 hover:bg-white/10"
             }`}
           >
+            <i
+              aria-hidden="true"
+              className={`mr-2 inline-block h-1.5 w-1.5 rounded-full align-middle ${q.pack === "dc" ? "bg-eaiq-cyan" : "bg-emerald-300"}`}
+            />
             {q.q}
           </button>
         ))}
@@ -241,7 +317,7 @@ export function AskHero() {
           </>
         ) : (
           <p className="text-sm text-slate-300">
-            Each answer is computed by an engine and grounded in the knowledge graph — not guessed. Pick a question above, or try “tenant”, “battery”, “stranded” or “fix first”.
+            Each answer is computed by an engine and grounded in the knowledge graph — not guessed. Pick a question above, or try “tenant”, “battery”, “stranded”, “fix first”, “applications” or “inventory”.
           </p>
         )}
       </div>
