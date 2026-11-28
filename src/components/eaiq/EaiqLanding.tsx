@@ -1,23 +1,28 @@
 import Link from "next/link";
 import {
   Activity,
+  AppWindow,
   ArrowRight,
   BrainCircuit,
   Check,
   ClipboardCheck,
-  Cloud,
   Fan,
   FlaskConical,
+  GitBranch,
+  Layers,
   Lock,
+  Coins,
   Radar,
+  Route,
+  Scale,
   ScrollText,
   Server,
   ShieldAlert,
   ShieldCheck,
-  Ticket,
   TrafficCone,
   UserCheck,
   Users,
+  Workflow,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -70,20 +75,36 @@ function Takeaway({ children, dark }: { children: React.ReactNode; dark?: boolea
 /* ───────────────────────── 1 · hero ───────────────────────── */
 
 /* Mirrors the deck's "agentic layer" slide: systems of record feed the AI
- * brain, which returns governed decisions. The strip underneath names the
- * business rules every answer passes. */
-const LEFT_NODES: { icon: LucideIcon; label: string; y: number }[] = [
-  { icon: Server, label: "DCIM", y: 14 },
-  { icon: Fan, label: "BMS / EMS", y: 38 },
-  { icon: Ticket, label: "ITSM / CMDB", y: 62 },
-  { icon: Activity, label: "Telemetry", y: 86 },
+ * brain, which returns governed decisions. Facility sources use the data-center
+ * accent (blue) and enterprise-estate sources the enterprise accent (green),
+ * matching the two packs used across the site. */
+type Tone = "dc" | "ent";
+interface Pill {
+  icon: LucideIcon;
+  label: string;
+  tone: Tone;
+}
+
+const SOURCES: Pill[] = [
+  { icon: Server, label: "DCIM", tone: "dc" },
+  { icon: Fan, label: "BMS / EMS", tone: "dc" },
+  { icon: Activity, label: "Telemetry", tone: "dc" },
+  { icon: AppWindow, label: "Applications", tone: "ent" },
+  { icon: Layers, label: "IT stack", tone: "ent" },
+  { icon: Workflow, label: "Business processes", tone: "ent" },
+  { icon: Scale, label: "Compliance & policy", tone: "ent" },
+  { icon: GitBranch, label: "Code & CI/CD", tone: "ent" },
+  { icon: Coins, label: "Cloud & cost", tone: "ent" },
 ];
-const RIGHT_NODES: { icon: LucideIcon; label: string; y: number }[] = [
-  { icon: ShieldAlert, label: "Risk", y: 10 },
-  { icon: Radar, label: "Blast radius", y: 30 },
-  { icon: FlaskConical, label: "What-if", y: 50 },
-  { icon: TrafficCone, label: "Go / No-go", y: 70 },
-  { icon: ClipboardCheck, label: "Change plan", y: 90 },
+const DECISIONS: Pill[] = [
+  { icon: ShieldAlert, label: "Risk", tone: "dc" },
+  { icon: Radar, label: "Blast radius", tone: "dc" },
+  { icon: FlaskConical, label: "What-if", tone: "dc" },
+  { icon: TrafficCone, label: "Go / No-go", tone: "dc" },
+  { icon: ClipboardCheck, label: "Change plan", tone: "dc" },
+  { icon: Scale, label: "Compliance gaps", tone: "ent" },
+  { icon: Coins, label: "Cost & value", tone: "ent" },
+  { icon: Route, label: "7R modernization", tone: "ent" },
 ];
 const RULES: { icon: LucideIcon; label: string }[] = [
   { icon: Lock, label: "Read-only by default" },
@@ -92,74 +113,104 @@ const RULES: { icon: LucideIcon; label: string }[] = [
   { icon: ScrollText, label: "Audit trail on every decision" },
 ];
 
+const TONE: Record<Tone, string> = {
+  dc: "border-eaiq-bright/50 bg-eaiq-bright/10 text-eaiq-cyan",
+  ent: "border-emerald-400/50 bg-emerald-400/10 text-emerald-300",
+};
+
+function PillRow({ p }: { p: Pill }) {
+  return (
+    <div className={`flex min-w-0 items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[0.68rem] font-semibold leading-tight backdrop-blur ${TONE[p.tone]}`}>
+      <p.icon className="h-3.5 w-3.5 flex-shrink-0" strokeWidth={1.8} />
+      <span className="truncate text-slate-100">{p.label}</span>
+    </div>
+  );
+}
+
+/** Evenly spaced row centres (as a % of the column height) for n rows. */
+const rowY = (i: number, n: number) => ((i + 0.5) / n) * 100;
+
 function HeroGraph() {
   const cx = 50;
   const cy = 50;
+  const H = 420; // px: nine source rows at ~46px each
   return (
     <div className="mx-auto w-full max-w-xl">
-      <div className="mb-2 flex justify-between text-[0.6rem] font-bold uppercase tracking-[0.18em] text-eaiq-cyan/80">
+      <div className="mb-2 flex items-end justify-between text-[0.6rem] font-bold uppercase tracking-[0.18em] text-eaiq-cyan/80">
         <span>Systems of record</span>
         <span>Decisions</span>
       </div>
-      <div className="relative aspect-[6/5] w-full">
-        <svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-full"
-          aria-hidden="true"
-        >
+
+      <div className="relative" style={{ height: H }}>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
           <defs>
             <radialGradient id="eaiq-core" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#22c7ff" stopOpacity="0.55" />
               <stop offset="100%" stopColor="#22c7ff" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <circle cx={cx} cy={cy} r="26" fill="url(#eaiq-core)" className="eaiq-pulse" />
-          {LEFT_NODES.map((n) => (
+          <circle cx={cx} cy={cy} r="22" fill="url(#eaiq-core)" className="eaiq-pulse" />
+          {SOURCES.map((n, i) => (
             <path
               key={n.label}
-              d={`M 14 ${n.y} C 32 ${n.y}, 32 ${cy}, ${cx - 9} ${cy}`}
+              d={`M 35 ${rowY(i, SOURCES.length)} C 43 ${rowY(i, SOURCES.length)}, 42 ${cy}, ${cx - 9} ${cy}`}
               fill="none"
-              stroke="#22c7ff"
-              strokeWidth="1.2"
+              stroke={n.tone === "dc" ? "#22c7ff" : "#6ee7b7"}
+              strokeOpacity="0.8"
+              strokeWidth="1.1"
               vectorEffect="non-scaling-stroke"
               className="eaiq-flow"
             />
           ))}
-          {RIGHT_NODES.map((n) => (
+          {DECISIONS.map((n, i) => (
             <path
               key={n.label}
-              d={`M ${cx + 9} ${cy} C 68 ${cy}, 68 ${n.y}, 86 ${n.y}`}
+              d={`M ${cx + 9} ${cy} C 58 ${cy}, 57 ${rowY(i, DECISIONS.length)}, 65 ${rowY(i, DECISIONS.length)}`}
               fill="none"
-              stroke="#22c7ff"
-              strokeWidth="1.2"
+              stroke={n.tone === "dc" ? "#22c7ff" : "#6ee7b7"}
+              strokeOpacity="0.8"
+              strokeWidth="1.1"
               vectorEffect="non-scaling-stroke"
               className="eaiq-flow"
             />
           ))}
-          <circle cx={cx} cy={cy} r="10" fill="#0a1a4a" stroke="#22c7ff" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
         </svg>
 
-        <div
-          className="absolute flex h-[18%] w-[18%] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-eaiq-cyan"
-          style={{ left: "50%", top: "50%" }}
-        >
-          <BrainCircuit className="h-full w-full p-[22%]" strokeWidth={1.4} />
-        </div>
-        <div className="absolute -translate-x-1/2 text-center" style={{ left: "50%", top: "63%" }}>
-          <p className="text-xs font-black tracking-wide text-white">EAiQ · AI Brain</p>
-          <p className="whitespace-nowrap text-[0.6rem] text-slate-400">Knowledge graph + domain ontology</p>
+        {/* sources */}
+        <div className="absolute left-0 top-0 grid h-full w-[35%] items-center" style={{ gridTemplateRows: `repeat(${SOURCES.length}, 1fr)` }}>
+          {SOURCES.map((p) => (
+            <PillRow key={p.label} p={p} />
+          ))}
         </div>
 
-        {LEFT_NODES.map((n) => (
-          <NodeTile key={n.label} node={n} x={8} />
-        ))}
-        {RIGHT_NODES.map((n) => (
-          <NodeTile key={n.label} node={n} x={92} />
-        ))}
+        {/* decisions */}
+        <div className="absolute right-0 top-0 grid h-full w-[35%] items-center" style={{ gridTemplateRows: `repeat(${DECISIONS.length}, 1fr)` }}>
+          {DECISIONS.map((p) => (
+            <PillRow key={p.label} p={p} />
+          ))}
+        </div>
+
+        {/* the brain */}
+        <div className="absolute left-1/2 top-1/2 flex w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
+          <div className="flex h-20 w-20 items-center justify-center rounded-full border border-eaiq-cyan bg-eaiq-deep text-eaiq-cyan shadow-[0_0_40px_rgba(34,199,255,0.35)]">
+            <BrainCircuit className="h-10 w-10" strokeWidth={1.4} />
+          </div>
+          <div className="relative z-10 mt-2 rounded-md bg-eaiq-navy/90 px-2 py-1 ring-1 ring-eaiq-cyan/20">
+            <p className="whitespace-nowrap text-xs font-black tracking-wide text-white">EAiQ · AI Brain</p>
+            <p className="text-[0.58rem] leading-tight text-slate-300">
+              Knowledge graph
+              <br />+ domain ontology
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div className="mt-6 rounded-xl border border-eaiq-cyan/25 bg-eaiq-deep/60 p-3 backdrop-blur">
+      <p className="mt-3 flex items-center justify-center gap-4 text-[0.62rem] font-semibold text-slate-300">
+        <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-sm bg-eaiq-cyan" /> Data center</span>
+        <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-sm bg-emerald-300" /> Enterprise estate</span>
+      </p>
+
+      <div className="mt-4 rounded-xl border border-eaiq-cyan/25 bg-eaiq-deep/60 p-3 backdrop-blur">
         <p className="mb-2 text-center text-[0.6rem] font-bold uppercase tracking-[0.18em] text-eaiq-cyan/80">
           Business rules on every answer
         </p>
@@ -175,23 +226,6 @@ function HeroGraph() {
           ))}
         </div>
       </div>
-    </div>
-  );
-}
-
-function NodeTile({ node, x }: { node: { icon: LucideIcon; label: string; y: number }; x: number }) {
-  const Icon = node.icon;
-  return (
-    <div
-      className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1"
-      style={{ left: `${x}%`, top: `${node.y}%` }}
-    >
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-eaiq-cyan/40 bg-eaiq-deep/80 text-eaiq-cyan shadow-[0_0_24px_rgba(34,199,255,0.25)] sm:h-12 sm:w-12">
-        <Icon className="h-5 w-5" strokeWidth={1.6} />
-      </div>
-      <span className="whitespace-nowrap text-[0.58rem] font-semibold uppercase tracking-wider text-slate-400">
-        {node.label}
-      </span>
     </div>
   );
 }
@@ -224,7 +258,7 @@ function Hero() {
 
 function QuickStart() {
   const steps = [
-    { icon: Server, t: "It plugs into what you already run.", d: "Read-only connections to your DCIM, BMS, ITSM, CMDB, code and cloud. Nothing to rip out." },
+    { icon: Server, t: "It plugs into what you already run.", d: "Read-only connections to your DCIM, BMS, ITSM, CMDB, applications, code, cloud and compliance tools. Nothing to rip out." },
     { icon: BrainCircuit, t: "It maps everything into one knowledge graph.", d: "Which power feed serves which rack, which rack serves which customer, which release touched which service. Mapped once, kept current." },
     { icon: Users, t: "AI agents reason over it. People decide.", d: "Engines compute every number, AI explains it, and a person approves any action." },
   ];
@@ -465,7 +499,7 @@ function Opportunity() {
 /* ───────────────────────── 4 · solution ───────────────────────── */
 
 function Solution() {
-  const sources = ["Power", "Cooling", "Racks", "Tenants", "BMS", "DCIM", "ITSM", "Telemetry"];
+  const sources = ["Power", "Cooling", "Racks", "Tenants", "BMS", "DCIM", "ITSM", "Telemetry", "Applications", "IT stack", "Business processes", "Compliance", "Code & CI/CD", "Cloud cost"];
   const agents = ["Capacity", "Impact", "Correlation", "Predictive risk", "Simulation", "Change"];
   const outcomes = [
     "Observability & risk tracking",

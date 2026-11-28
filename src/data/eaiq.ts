@@ -39,7 +39,7 @@ export interface EaiqAgent {
 }
 
 /** The assistant's name. Placeholder until the final name is picked; change it here only. */
-export const BOT_NAME = "Axon";
+export const BOT_NAME = "Gema";
 
 export const PACKS: Record<
   Pack,
