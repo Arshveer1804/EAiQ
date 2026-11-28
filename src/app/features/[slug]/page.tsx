@@ -8,6 +8,7 @@ import { FEATURES, findFeature } from "@/data/eaiqFeatures";
 import { PACKS, agentPath, findAgentByCode } from "@/data/eaiq";
 import { findFeatureDetail } from "@/data/eaiqFeatureDetail";
 import { FeatureDeepDive } from "@/components/eaiq/features/FeatureDeepDive";
+import { FeatureLive } from "@/components/eaiq/features/FeatureLive";
 
 export function generateStaticParams() {
   return FEATURES.map((f) => ({ slug: f.slug }));
@@ -43,7 +44,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         {f.note && <span className="rounded-full bg-amber-400/20 px-4 py-2 text-sm font-bold text-amber-200">{f.note}</span>}
       </PageHero>
 
-      {detail && <FeatureDeepDive d={detail} />}
+      {detail ? <FeatureDeepDive d={detail} /> : <FeatureLive slug={f.slug} agent={f.agents[0]} title={f.name} />}
 
       <section className="bg-white py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-2">
