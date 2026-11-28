@@ -45,7 +45,7 @@ export function HandoverConsole() {
                 <span className="w-48 text-slate-300">{s.name}</span>
                 <div className="grid flex-1 grid-cols-5 gap-1">
                   {s.levels.map((v, i) => (
-                    <div key={i} title={`L${i + 1}: ${v}%`} className={`h-5 rounded text-center text-[0.6rem] font-bold leading-5 ${v === 100 ? "bg-emerald-500/70" : v >= 80 ? "bg-amber-400/70 text-eaiq-navy" : "bg-red-500/60"}`}>L{i + 1}</div>
+                    <div key={i} title={`L${i + 1}: ${v}%`} className={`h-5 rounded text-center text-[0.6rem] font-bold leading-5 ${v === 100 ? "bg-emerald-500/45" : v >= 80 ? "bg-amber-400/55 text-eaiq-navy" : "bg-red-500/45"}`}>L{i + 1}</div>
                   ))}
                 </div>
               </div>

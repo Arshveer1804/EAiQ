@@ -9,14 +9,14 @@ export function FeatureDeepDive({ d }: { d: FeatureDetail }) {
     <>
       <section className="eaiq-grid relative overflow-hidden bg-eaiq-navy pb-24 pt-4 text-white">
         <div className="mx-auto max-w-7xl px-6">
-          <div>{(() => { const C = CONSOLES[d.console]; return C ? <ProductWindow path={d.console}><C /></ProductWindow> : null; })()}</div>
+          <div>{(() => { const C = CONSOLES[d.console]; return C ? <ProductWindow path={d.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}><C /></ProductWindow> : null; })()}</div>
         </div>
       </section>
 
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-6">
           <Kicker>What it can do</Kicker>
-          <Heading>Every figure computed by an engine — every explanation backed by its records.</Heading>
+          <Heading>Engines compute. Gemini explains. People decide.</Heading>
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {d.engine.map((e) => (
               <div key={e.t} className="rounded-xl border border-slate-200 p-5">
