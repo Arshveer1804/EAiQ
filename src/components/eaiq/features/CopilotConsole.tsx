@@ -34,9 +34,9 @@ const QAS: QA[] = [
 
 export function CopilotConsole() {
   const [role, setRole] = useState<Role>("Head of DC Operations");
-  const [qi, setQi] = useState<number | null>(null);
+  const [qi, setQi] = useState<number | null>(0);
   const [approved, setApproved] = useState<Record<string, boolean>>({});
-  const [log, setLog] = useState<string[]>([]);
+  const [log, setLog] = useState<string[]>(["Head of DC Operations asked “Why is Site B amber?” · agent: copilot · data: KPI engine F-3301"]);
 
   const ask = (i: number) => {
     setQi(i);

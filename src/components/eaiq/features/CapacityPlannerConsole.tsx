@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Check, Cog, Sparkles, UserCheck, X } from "lucide-react";
+import { FloorView } from "./FloorView";
 
 interface Hall {
   id: string;
@@ -40,7 +41,7 @@ const VERDICT_TONE: Record<string, string> = {
 };
 
 export function CapacityPlannerConsole() {
-  const [tab, setTab] = useState<"fit" | "whatif" | "forecast">("fit");
+  const [tab, setTab] = useState<"floor" | "fit" | "whatif" | "forecast">("floor");
   const [density, setDensity] = useState(40);
   const [count, setCount] = useState(10);
   const [holdRes, setHoldRes] = useState(true);
@@ -79,6 +80,7 @@ export function CapacityPlannerConsole() {
       </div>
       <div className="flex gap-2 border-b border-white/[0.06] px-6 py-3">
         {([
+          ["floor", "Floor view"],
           ["fit", "Where can it go?"],
           ["whatif", "What if it fails?"],
           ["forecast", "When are we full?"],
@@ -93,6 +95,8 @@ export function CapacityPlannerConsole() {
           </button>
         ))}
       </div>
+
+      {tab === "floor" && <FloorView />}
 
       {tab === "fit" && (
         <div className="grid gap-6 p-6 lg:grid-cols-[0.8fr_1.2fr]">

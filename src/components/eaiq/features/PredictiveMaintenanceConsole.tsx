@@ -57,7 +57,9 @@ function rag(h: number): Rag {
 const RAG_CLS: Record<Rag, string> = { red: "bg-red-400", amber: "bg-amber-400", green: "bg-emerald-400" };
 
 function Spark({ data, tone }: { data: number[]; tone: string }) {
-  const min = Math.min(...data), max = Math.max(...data), w = 90, h = 26;
+  const lo = Math.min(...data), hi = Math.max(...data), mid = (lo + hi) / 2;
+  const span = Math.max(hi - lo, Math.abs(mid) * 0.25 || 1);
+  const min = mid - span / 2, max = mid + span / 2, w = 90, h = 26;
   const pts = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - ((v - min) / (max - min || 1)) * h}`).join(" ");
   return <svg width={w} height={h} className="overflow-visible"><polyline points={pts} fill="none" stroke={tone} strokeWidth="2" /></svg>;
 }
