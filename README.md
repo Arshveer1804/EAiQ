@@ -12,7 +12,7 @@ Next.js 15 · React 19 · Tailwind. Pages:
 | `/{data-center,enterprise,platform}/[agent]` | Agent workflow pages |
 | `/{...}/[agent]/demo` | Interactive demos (synthetic data) |
 | `/features`, `/features/[slug]` | The 24 features |
-| `/marketplace` | EAiQ Agent Library (the wider agent catalogue) |
+| `/knowledge-graph` | Ontology, traversal paths and the grounded-answer demo |
 
 Agent content lives in `src/data/eaiq.ts` and `src/data/eaiqFeatures.ts`.
 

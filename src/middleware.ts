@@ -8,16 +8,10 @@ const PUBLIC_PATHS = ["/login", "/api/auth/login", "/favicon.ico"];
 // Routes that call the Claude API and cost money.
 const CLAUDE_PATHS = [
   "/api/chat",
-  "/api/search",
-  "/api/assessments/",
-  "/api/portfolio-rationalization/",
-  "/api/enterprise-architecture",
-  "/agents/kpmg-dice/api/ai",
 ];
 
-// Restricted accounts cannot reach Agent Forge or these endpoints. The
-// assessment narrative degrades to a deterministic template on a 403.
-const RESTRICTED_BLOCKED_API = ["/api/chat", "/api/assessments/"];
+// Restricted accounts cannot reach these endpoints.
+const RESTRICTED_BLOCKED_API = ["/api/chat"];
 
 function isPublic(pathname: string) {
   return (
@@ -56,9 +50,6 @@ export async function middleware(req: NextRequest) {
   if (user.role === "restricted") {
     if (startsWithAny(pathname, RESTRICTED_BLOCKED_API)) {
       return NextResponse.json({ error: "Not available for this account" }, { status: 403 });
-    }
-    if (pathname.startsWith("/forge")) {
-      return NextResponse.redirect(new URL("/", req.url));
     }
   }
 

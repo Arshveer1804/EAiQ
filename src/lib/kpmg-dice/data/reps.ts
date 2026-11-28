@@ -1,4 +1,0 @@
-import type { RepPerformance } from '@/lib/kpmg-dice/types'
-
-/** Populated in Prompt 3 with 4–5 named sales reps. */
-export const reps: RepPerformance[] = []
