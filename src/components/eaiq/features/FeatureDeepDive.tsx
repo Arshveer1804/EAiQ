@@ -1,8 +1,7 @@
 import { ArrowRight, Bot, Cog, UserCheck } from "lucide-react";
 import { Heading, Kicker } from "@/components/eaiq/ui";
 import type { FeatureDetail } from "@/data/eaiqFeatureDetail";
-import { CommandViewConsole } from "./CommandViewConsole";
-import { CapacityPlannerConsole } from "./CapacityPlannerConsole";
+import { CONSOLES } from "./consoles";
 
 export function FeatureDeepDive({ d }: { d: FeatureDetail }) {
   return (
@@ -11,7 +10,7 @@ export function FeatureDeepDive({ d }: { d: FeatureDetail }) {
         <div className="mx-auto max-w-7xl px-6">
           <Kicker dark>{d.title}</Kicker>
           <Heading dark>{d.oneLine}</Heading>
-          <div className="mt-10">{d.console === "command-view" ? <CommandViewConsole /> : <CapacityPlannerConsole />}</div>
+          <div className="mt-10">{(() => { const C = CONSOLES[d.console]; return C ? <C /> : null; })()}</div>
         </div>
       </section>
 

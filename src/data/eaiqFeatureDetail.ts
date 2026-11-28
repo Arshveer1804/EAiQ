@@ -10,7 +10,8 @@ export type Role = (typeof ROLES)[number];
 export interface FeatureDetail {
   title: string;
   oneLine: string;
-  console: "command-view" | "capacity-planner";
+  /** Key of the working console in components/eaiq/features/consoles.tsx. */
+  console: string;
   engine: { t: string; d: string; ai: boolean }[];
   auto: string[];
   people: string;
@@ -87,6 +88,78 @@ export const FEATURE_DETAIL: Record<string, FeatureDetail> = {
       { name: "Workflows", shows: "Request → placement → approval → change ticket → twin updated" },
       { name: "Capacity plan timeline", shows: "When each hall fills, which resource runs out first, and when to order more" },
       { name: "Reservation register", shows: "Space and power held for signed customers, with release dates" },
+    ],
+  },
+  "predictive-maintenance": {
+    title: "Proactive Monitoring and Predictive Maintenance",
+    oneLine: "It finds the equipment that is quietly getting weaker, shows which customers and how many rupees depend on it, and helps fix it at the right time, before it fails.",
+    console: "predictive-maintenance",
+    engine: [
+      { t: "Rules", d: "Known failure patterns from day one: battery cell spread, slow transfer switches, generator start time, chiller drift, hot joints.", ai: false },
+      { t: "Spot the unusual", d: "Flags odd readings at a new site with no history needed, and with clearer trend, season and spike explanations once history builds.", ai: false },
+      { t: "Allow for weather and load", d: "Stops a hot afternoon looking like a fault.", ai: false },
+      { t: "Predict when a limit is crossed", d: "Days until failure with a 95% range.", ai: false },
+      { t: "Rank", d: "Risk × customers × ₹ × part lead time, from the knowledge graph.", ai: false },
+      { t: "Explain", d: "“Cell 14 weakening, 85% sure, 3–5 weeks, ₹38 lakh exposed” — written from computed facts only.", ai: true },
+      { t: "Learn", d: "Right / wrong feedback from engineers tunes thresholds and models every night.", ai: false },
+    ],
+    auto: [
+      "Scores every asset's health continuously",
+      "Raises ranked warnings with proof",
+      "Checks spare part lead times and says “order now”",
+      "Drafts the work order with steps from the manual",
+      "Proposes a window outside customer blackout dates",
+      "Escalates ignored warnings",
+      "Tightens rules before summer and monsoon",
+      "Starts the reporting clock if a failure hits customers",
+      "Retrains models every night",
+    ],
+    people: "Approving and doing the work. EAiQ recommends, ranks and records.",
+    outputs: [
+      { name: "Health dashboard", shows: "Every asset at every site, red/amber/green, with trend" },
+      { name: "Predictive alerts", shows: "What, how sure, how soon, ₹ at risk, customers affected" },
+      { name: "Recommendations", shows: "Fix now or later, parts to order, best window, and how to extend asset life" },
+      { name: "Executive insight", shows: "₹ at risk from weak assets; penalties avoided this quarter" },
+      { name: "Season readiness report", shows: "Assets to fix before summer or monsoon" },
+      { name: "Reports", shows: "Monthly maintenance report, audit pack, customer reliability report" },
+      { name: "Copilot", shows: "“Why is UPS-2 amber?”, “What does alarm E42 mean?”" },
+      { name: "Workflow", shows: "Warning → order part → work order → fix → right or wrong?" },
+    ],
+    drill: ["Warning", "Order part", "Work order", "Fix", "Right or wrong?"],
+  },
+
+  "facility-knowledge-graph": {
+    title: "Facility Knowledge Graph",
+    oneLine: "A live map of how everything in the data centre is connected, and who and how much money depends on each connection.",
+    console: "knowledge-graph",
+    engine: [
+      { t: "Walk the map", d: "Exact answers to “what does this feed?” and “what feeds this?” with GQL on Spanner Graph.", ai: false },
+      { t: "Match names", d: "“AHU-03” = “Air Handler 3” = “AH3” across all systems; a person approves each match.", ai: true },
+      { t: "Read drawings", d: "Draft links from as-built drawings and manuals.", ai: true },
+      { t: "Check the model", d: "Shape rules catch impossible or missing links.", ai: false },
+      { t: "Usable capacity", d: "Space, power, cooling, backup and maintenance together — not just empty space.", ai: false },
+      { t: "Recovery check", d: "Can the other site really take the load?", ai: false },
+      { t: "Answer in plain English", d: "Answers built from the map, with the links used shown.", ai: true },
+      { t: "Check AI before acting", d: "Recommendations from other features are checked against the graph rules first.", ai: false },
+    ],
+    auto: [
+      "Detects new or changed equipment and proposes links",
+      "Flags stale links after each change",
+      "Blocks a change whose impact breaks a customer's required backup level",
+      "Runs nightly recovery checks",
+      "Answers impact questions for the other features instantly",
+    ],
+    people: "Approving new links and definitions.",
+    outputs: [
+      { name: "Graph explorer", shows: "Click anything to see what feeds it and what it feeds, with ₹ at stake" },
+      { name: "Impact report", shows: "Effect of a failure or maintenance job, down to customers and applications" },
+      { name: "Change go / no-go", shows: "Block or allow based on customers' required backup level" },
+      { name: "Recovery check", shows: "Whether the backup site can really take the load" },
+      { name: "Usable capacity map", shows: "Usable vs empty space" },
+      { name: "Due-diligence pack", shows: "A customer's independent power and cooling paths, with proof" },
+      { name: "Proof view", shows: "For any number: meter, calibration, method, time, owner and approval status" },
+      { name: "Data quality scorecard", shows: "Mapped, stale, missing and conflicting links by site" },
+      { name: "Copilot", shows: "“Which racks lose power if PDU-3B trips?”" },
     ],
   },
 };
