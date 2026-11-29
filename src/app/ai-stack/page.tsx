@@ -27,8 +27,8 @@ interface StackLayer {
   name: string;
   tagline: string;
   description: string;
-  icon: React.ElementType;
-  components: { name: string; desc: string; icon: React.ElementType }[];
+  icon: React.ComponentType<{ size?: number | string; strokeWidth?: number | string; className?: string }>;
+  components: { name: string; desc: string; icon: React.ComponentType<{ size?: number | string; strokeWidth?: number | string; className?: string }> }[];
 }
 
 const stackLayers: StackLayer[] = [

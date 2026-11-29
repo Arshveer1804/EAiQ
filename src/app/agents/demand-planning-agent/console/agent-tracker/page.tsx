@@ -36,7 +36,7 @@ const WEEKS: { num: 1 | 2 | 3 | 4; label: string; days: string }[] = [
 
 const STATUS_META: Record<
   TaskStatus,
-  { Icon: React.ElementType; iconClass: string; badgeVariant: "success" | "warning" | "neutral" | "critical" }
+  { Icon: React.ComponentType<{ size?: number | string; strokeWidth?: number | string; className?: string }>; iconClass: string; badgeVariant: "success" | "warning" | "neutral" | "critical" }
 > = {
   Done: { Icon: CheckCircle2, iconClass: "text-success", badgeVariant: "success" },
   "In Progress": { Icon: Clock, iconClass: "text-warning", badgeVariant: "warning" },

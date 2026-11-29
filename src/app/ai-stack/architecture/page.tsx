@@ -37,7 +37,7 @@ function BandHeader({
   title,
   tone = "blue",
 }: {
-  icon: React.ElementType;
+  icon: React.ComponentType<{ size?: number | string; strokeWidth?: number | string; className?: string }>;
   title: string;
   tone?: "blue" | "navy";
 }) {
@@ -62,7 +62,7 @@ function Panel({
   className = "",
   children,
 }: {
-  icon: React.ElementType;
+  icon: React.ComponentType<{ size?: number | string; strokeWidth?: number | string; className?: string }>;
   title: string;
   tone?: "blue" | "navy";
   className?: string;
@@ -84,7 +84,7 @@ function Node({
   sub,
   className = "",
 }: {
-  icon?: React.ElementType;
+  icon?: React.ComponentType<{ size?: number | string; strokeWidth?: number | string; className?: string }>;
   title: string;
   sub?: string;
   className?: string;
@@ -142,7 +142,7 @@ function FlowTitle({
   icon: Icon,
   children,
 }: {
-  icon: React.ElementType;
+  icon: React.ComponentType<{ size?: number | string; strokeWidth?: number | string; className?: string }>;
   children: React.ReactNode;
 }) {
   return (
