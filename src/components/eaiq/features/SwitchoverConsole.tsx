@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Check, CircleAlert, Pause, Play, RotateCcw, UserCheck } from "lucide-react";
+import type { SwProps } from "./sw/state";
+import { VariantOneLine } from "./sw/VariantOneLine";
 
 interface Step {
   text: string;
@@ -55,7 +57,18 @@ export function SwitchoverConsole() {
   const p = PLANS.find((x) => x.id === pid)!;
   const open = p.blockers.filter((b) => !fixed[b.id]);
   const verdict: keyof typeof VERDICT_CLS = open.length ? "NO-GO" : p.blockers.length ? "GO WITH CONDITIONS" : "GO";
-  const reset = (id: string) => { setPid(id); setFixed({}); setApproved(false); setRun(0); setBlocked(false); setRolledBack(false); };
+  const [preview, setPreview] = useState(0);
+  const reset = (id: string) => { setPid(id); setFixed({}); setApproved(false); setRun(0); setBlocked(false); setRolledBack(false); setPreview(0); };
+  const sw: SwProps = {
+    pid,
+    steps: p.steps.map((s) => s.text),
+    pos: rolledBack ? 0 : approved ? run : preview,
+    setPos: setPreview,
+    live: approved && !rolledBack,
+    fixed,
+    setFixed,
+    psuOpen: !fixed.psu,
+  };
 
   return (
     <div className="cx-frame">
@@ -67,6 +80,10 @@ export function SwitchoverConsole() {
             <button key={x.id} type="button" onClick={() => reset(x.id)} className={`rounded-full border px-3 py-1 text-xs font-bold ${x.id === pid ? "border-eaiq-cyan bg-eaiq-cyan/20" : "border-white/15 text-slate-300"}`}>{x.title}</button>
           ))}
         </div>
+      </div>
+
+      <div className="border-b border-white/[0.06]">
+        <VariantOneLine {...sw} />
       </div>
 
       <div className="grid gap-6 p-6 lg:grid-cols-[1.2fr_0.8fr]">
