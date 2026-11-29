@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { CalendarClock, Check, Package, Sparkles, ThumbsDown, ThumbsUp, Wrench, X } from "lucide-react";
+import { VariantForecast } from "./pm/VariantForecast";
 
-type Rag = "red" | "amber" | "green";
+export type Rag = "red" | "amber" | "green";
 
-interface Asset {
+export interface Asset {
   id: string;
   name: string;
   site: string;
@@ -28,7 +29,7 @@ interface Asset {
   };
 }
 
-const ASSETS: Asset[] = [
+export const ASSETS: Asset[] = [
   {
     id: "ups2", name: "UPS-2 · battery string B", site: "Mumbai-1", type: "Battery", signal: "Cell 14 voltage spread", trend: [2.1, 2.2, 2.4, 2.9, 3.4, 4.1, 4.8], health: 41, heatSensitive: true,
     warning: { what: "Cell 14 is weakening and dragging down string B", sure: 85, soon: "3–5 weeks", rupees: "₹ 38 lakh", customers: ["Tenant Alpha", "Tenant Delta", "Tenant Gamma"], fixCost: "₹ 40,000", leadDays: 14, failDays: 21, steps: ["Isolate string B at the battery breaker", "Measure cell 14 internal resistance", "Replace cell 14 and torque links to spec", "Run a 10-minute discharge test", "Return string to service and log readings"], window: "Thu 02:00–04:00 · outside all tenant blackout dates" },
@@ -51,7 +52,7 @@ const ASSETS: Asset[] = [
   { id: "crah2", name: "CRAH-2", site: "Pune-2", type: "Cooling unit", signal: "Fan current", trend: [11, 11, 11.2, 11.1, 11, 11.2, 11.1], health: 89, heatSensitive: true },
 ];
 
-function rag(h: number): Rag {
+export function rag(h: number): Rag {
   return h < 50 ? "red" : h < 75 ? "amber" : "green";
 }
 const RAG_CLS: Record<Rag, string> = { red: "bg-red-400", amber: "bg-amber-400", green: "bg-emerald-400" };
@@ -91,6 +92,10 @@ export function PredictiveMaintenanceConsole() {
           <input type="checkbox" checked={season} onChange={(e) => setSeason(e.target.checked)} className="accent-eaiq-cyan" />
           Summer readiness: tighten heat-sensitive rules
         </label>
+      </div>
+
+      <div className="border-b border-white/[0.06]">
+        <VariantForecast assets={assets} sel={sel} onSelect={setSel} />
       </div>
 
       <div className="grid gap-6 p-6 lg:grid-cols-[1fr_1.1fr]">
