@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { Check, GitBranch, X } from "lucide-react";
+import { VariantCapabilityMap } from "./ent/VariantCapabilityMap";
 
-type R7 = "Retire" | "Retain" | "Rehost" | "Relocate" | "Replatform" | "Repurchase" | "Refactor";
+export type R7 = "Retire" | "Retain" | "Rehost" | "Relocate" | "Replatform" | "Repurchase" | "Refactor";
 
-interface App {
+export interface App {
   name: string;
   capability: string;
   value: number;
@@ -21,7 +22,7 @@ interface App {
   deps: string[];
 }
 
-const APPS: App[] = [
+export const APPS: App[] = [
   { name: "LegacyCRM", capability: "Customer management", value: 30, debt: 82, usage: 8, cost: 64, risk: "Windows Server 2016 · end of support", r: "Retire", rupees: "₹ 64 lakh / yr saved", owner: "S. Menon", date: "31 Mar 2027", why: "8% usage, Salesforce already covers the same capability for 92% of users.", deps: ["Billing feed (nightly export)", "Sales reports"] },
   { name: "OrderHub", capability: "Order management", value: 92, debt: 74, usage: 88, cost: 120, risk: "Java 8 · 14 critical CVEs", r: "Refactor", rupees: "₹ 1.1 Cr risk avoided", owner: "R. Pillai", date: "30 Jun 2027", why: "Business-critical with high tech debt per line of code — refactor first.", deps: ["Payments", "Inventory", "Customer portal"] },
   { name: "HR Portal", capability: "HR self-service", value: 55, debt: 40, usage: 71, cost: 38, risk: "VMware renewal +140%", r: "Rehost", rupees: "₹ 22 lakh / yr saved", owner: "N. Joshi", date: "31 Jan 2027", why: "Healthy code, the cost problem is the hosting. Lift to Compute Engine.", deps: ["Payroll"] },
@@ -31,7 +32,7 @@ const APPS: App[] = [
   { name: "AI assistants ×4", capability: "Writing and search assistants", value: 50, debt: 10, usage: 35, cost: 58, risk: "Data leaves the perimeter on 2 tools", r: "Retire", rupees: "₹ 41 lakh / yr saved", owner: "CIO office", date: "31 Jan 2027", why: "Four assistants do the same job, keep one main assistant plus one specialist tool.", deps: [] },
 ];
 
-const R_CLS: Record<R7, string> = { Retire: "bg-red-500", Retain: "bg-slate-500", Rehost: "bg-sky-500", Relocate: "bg-indigo-500", Replatform: "bg-violet-500", Repurchase: "bg-amber-500", Refactor: "bg-emerald-600" };
+export const R_CLS: Record<R7, string> = { Retire: "bg-red-500", Retain: "bg-slate-500", Rehost: "bg-sky-500", Relocate: "bg-indigo-500", Replatform: "bg-violet-500", Repurchase: "bg-amber-500", Refactor: "bg-emerald-600" };
 
 export function RationalizationConsole() {
   const [filter, setFilter] = useState<R7 | "All">("All");
@@ -60,6 +61,10 @@ export function RationalizationConsole() {
             {r}{r !== "All" && counts[r] ? ` · ${counts[r]}` : ""}
           </button>
         ))}
+      </div>
+
+      <div className="border-b border-white/[0.06]">
+        <VariantCapabilityMap sel={sel} onSelect={(n) => { setSel(n); setChecked(false); }} />
       </div>
 
       <div className="grid gap-6 p-6 lg:grid-cols-[1.2fr_0.8fr]">
