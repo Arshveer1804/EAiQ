@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronRight, Clock, Cog, Sparkles, X } from "lucide-react";
 import { BOT_NAME } from "@/data/eaiq";
 import { DETAIL } from "./details";
@@ -67,7 +68,7 @@ function Trend({ data, target, color, unit }: { data: number[]; target?: number;
           <title>{`${WEEKS[i]}: ${lab(v)}`}</title>
         </circle>
       ))}
-      <text x={x(data.length - 1)} y={y(data[data.length - 1]) - 9} textAnchor="end" fill="#fff" fontSize="11" fontWeight="800">{lab(data[data.length - 1])}</text>
+      <text x={x(data.length - 1)} y={y(data[data.length - 1]) - 12} textAnchor="end" fill="#fff" fontSize="11" fontWeight="800">{lab(data[data.length - 1])}</text>
       {WEEKS.map((w, i) => (
         <text key={w} x={x(i)} y={H - 6} textAnchor="middle" fill="#64748b" fontSize="9.5">{w}</text>
       ))}
@@ -79,21 +80,29 @@ export function TileModal({ tile, onClose }: { tile: ModalTile; onClose: () => v
   const d = DETAIL[tile.id];
   const st = tile.asOf === "stale" ? "stale" : tile.status;
   const color = C[st];
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [onClose]);
-  if (!d) return null;
+  if (!d || !mounted) return null;
   const first = d.trend[0];
   const last = d.trend[d.trend.length - 1];
   const delta = last - first;
   const better = delta === 0 ? null : d.lowerBetter ? delta < 0 : delta > 0;
   const max = Math.max(...d.breakdown.map((b) => b.value), 1);
 
-  return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={tile.label} onClick={(e) => e.stopPropagation()} className="cx-frame max-h-[92vh] w-full max-w-4xl overflow-y-auto">
+  return createPortal(
+    <div className="fixed inset-0 z-[1000] flex items-start justify-center overflow-y-auto bg-black/70 p-4 pt-20 backdrop-blur-sm sm:pt-24" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={tile.label} onClick={(e) => e.stopPropagation()} className="cx-frame mb-8 w-full max-w-4xl">
         <div className="cx-bar">
           <i className="h-2.5 w-2.5 rounded-full" style={{ background: color }} />
           <p className="cx-title">{tile.label}</p>
@@ -160,6 +169,7 @@ export function TileModal({ tile, onClose }: { tile: ModalTile; onClose: () => v
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
