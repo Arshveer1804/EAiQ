@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronRight, Clock, Cog, FileWarning, Sparkles, Ticket, UserCheck } from "lucide-react";
 import { ROLES, type Role } from "@/data/eaiqFeatureDetail";
 import { CommandHero } from "./cv/CommandHero";
+import { TileModal } from "./cv/TileModal";
 
 type Status = "red" | "amber" | "green" | "stale";
 
@@ -76,6 +77,12 @@ export function CommandViewConsole() {
   const [role, setRole] = useState<Role>("CEO / COO");
   const [sel, setSel] = useState<string>(TILES["CEO / COO"][0].id);
   const [acked, setAcked] = useState<Record<string, boolean>>({});
+  const [open, setOpen] = useState<string | null>(null);
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tile");
+    if (t) setOpen(t);
+  }, []);
+  const openTile = open ? Object.values(TILES).flat().find((t) => t.id === open) : undefined;
 
   const tiles = TILES[role];
   const tile = useMemo(() => tiles.find((t) => t.id === sel) ?? tiles[0], [tiles, sel]);
@@ -109,7 +116,9 @@ export function CommandViewConsole() {
         ))}
       </div>
 
-      <CommandHero role={role} onPick={(id) => TILES[role].some((t) => t.id === id) && setSel(id)} />
+      <CommandHero role={role} onPick={(id) => TILES[role].some((t) => t.id === id) && setSel(id)} onOpen={setOpen} />
+      <p className="px-6 pt-4 text-[11px] text-slate-500">Double-click any tile for its 8-week trend, breakdown and insight.</p>
+      {openTile && <TileModal tile={openTile} onClose={() => setOpen(null)} />}
 
       <div className="grid gap-6 p-6 lg:grid-cols-[1.2fr_1fr]">
         <div className="grid content-start gap-3 sm:grid-cols-2">
@@ -120,6 +129,8 @@ export function CommandViewConsole() {
                 key={t.id}
                 type="button"
                 onClick={() => setSel(t.id)}
+                onDoubleClick={() => setOpen(t.id)}
+                title="Double-click for the full picture"
                 className={`rounded-xl border border-l-[3px] border-white/[0.07] bg-white/[0.035] p-4 text-left transition-colors ${s.ring} ${t.id === tile.id ? "bg-white/[0.08] ring-1 ring-eaiq-cyan/60" : "hover:bg-white/[0.06]"}`}
               >
                 <p className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-wider text-slate-300">

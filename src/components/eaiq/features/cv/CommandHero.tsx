@@ -31,7 +31,7 @@ const RIBBON: { id: string; label: string; value: string; sub: string; st: St | 
   { id: "avail", label: "Availability · 30 d", value: "99.995%", sub: "target 99.99%", st: "green", asOf: "09:40" },
   { id: "full", label: "Days to full", value: "140", sub: "Mumbai-1 Hall 3 · cooling", st: "amber", asOf: "09:30" },
   { id: "pue", label: "PUE · thermal risk", value: "1.42 · 2 racks", sub: "above ASHRAE range", st: "stale", asOf: "feed paused 42 min" },
-  { id: "inc", label: "Alarms → incidents", value: "184 → 2", sub: "last hour", st: "green", asOf: "09:41" },
+  { id: "noise", label: "Alarms → incidents", value: "184 → 2", sub: "last hour", st: "green", asOf: "09:41" },
 ];
 
 const BRIEF: Record<Role, string> = {
@@ -248,7 +248,7 @@ function Cascade({ onClose }: { onClose: () => void }) {
 
 /* ───────── hero ───────── */
 
-export function CommandHero({ role, onPick }: { role: Role; onPick: (id: string) => void }) {
+export function CommandHero({ role, onPick, onOpen }: { role: Role; onPick: (id: string) => void; onOpen: (id: string) => void }) {
   const [site, setSite] = useState("Mumbai-1");
   const [sla, setSla] = useState(false);
   return (
@@ -262,6 +262,8 @@ export function CommandHero({ role, onPick }: { role: Role; onPick: (id: string)
               if (r.id === "sla") setSla((v) => !v);
               onPick(r.id);
             }}
+            onDoubleClick={() => onOpen(r.id)}
+            title="Double-click for the full picture"
             className={`rounded-xl border border-white/[0.07] bg-white/[0.035] px-3.5 py-2.5 text-left hover:bg-white/[0.07] ${r.id === "sla" && sla ? "ring-1 ring-red-300/60" : ""}`}
           >
             <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400"><i className="h-1.5 w-1.5 rounded-full" style={{ background: r.st === "stale" ? "#94a3b8" : C[r.st] }} />{r.label}</p>
