@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { SampleRun } from "./SampleRun";
+import { ReleaseIntel } from "./ReleaseIntel";
 import { ApprovalGate, AuditLog, Bar, Btn, Panel, Pill, Slider, useAudit, useQueryParam } from "./kit";
 
 /* ───────────────────────── E1 · Portfolio and architecture ───────────────────────── */
@@ -318,7 +319,9 @@ export function E3Demo() {
   const pass = checks.every((c) => c.ok);
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_1.2fr]">
+    <div className="space-y-5">
+      <ReleaseIntel onLog={add} />
+      <div className="grid gap-5 lg:grid-cols-[1fr_1.2fr]">
       <Panel title="Release candidate · run data">
         <div className="space-y-5">
           <Slider label="Test coverage" value={coverage} min={40} max={100} unit="%" onChange={setCoverage} />
@@ -358,15 +361,15 @@ export function E3Demo() {
           doneText="Release signed off and deployed. Written to the audit log."
           role="service owner"
           disabledReason={pass ? undefined : "Blocked by the gate."}
-          onApprove={() => add("Service owner", "Signed off release 2026.11.3")}
+          onApprove={() => add("Service owner", "Signed off release 2026.11.6")}
         />
 
         <Panel title="Production support">
           <Btn variant="ghost" onClick={() => setAlert(true)} disabled={alert}>Simulate a production alert</Btn>
           {alert && (
             <div className="mt-4 space-y-3 text-sm">
-              <p className="rounded-lg bg-red-50 p-3 font-bold text-red-900">ALERT · Orders p95 latency up 4x</p>
-              <p><b>Most likely change:</b> Release 2026.11.3 on Orders, deployed 14 minutes before the alert.</p>
+              <p className="rounded-lg bg-red-50 p-3 font-bold text-red-900">ALERT · Orders p95 latency up 4×</p>
+              <p><b>Most likely change:</b> Release 2026.11.6 on Orders, deployed 14 minutes before the alert.</p>
               <ul className="list-disc pl-5 text-slate-600">
                 <li>Latency started within 2 minutes of the deploy</li>
                 <li>No infrastructure change in the same window</li>
@@ -376,16 +379,17 @@ export function E3Demo() {
               <ApprovalGate
                 title="Human gate · rollback"
                 body="No rollback starts without the on-call person’s approval."
-                approveLabel="Approve rollback to 2026.11.2"
+                approveLabel="Approve rollback of 2026.11.6"
                 doneText="Rollback started. Written to the audit log."
                 role="on-call engineer"
-                onApprove={() => add("On-call engineer", "Approved rollback to 2026.11.2")}
+                onApprove={() => add("On-call engineer", "Approved rollback of 2026.11.6")}
               />
             </div>
           )}
         </Panel>
         <AuditLog log={log} />
       </div>
+    </div>
     </div>
   );
 }

@@ -102,7 +102,7 @@ export function ApprovalView() {
   const items = [
     { title: "ITSM change · CHG-7731", body: "Switch Feed A to Feed B, Thursday 02:00–04:00. Verdict GO WITH CONDITIONS from the switchover engine.", role: "Change approver", done: "Change raised in ITSM and recorded." },
     { title: "Pull request · orders-service#482", body: "Fix the timeout on the payment call, the release gate passed all checks.", role: "Service owner", done: "Pull request opened for review and recorded." },
-    { title: "Rollback · release 2026.11.3", body: "Roll back Orders after the latency alert, blast radius is three services.", role: "On-call engineer", done: "Rollback started and recorded." },
+    { title: "Rollback · release 2026.11.6", body: "Roll back Orders after the latency alert, blast radius is three services.", role: "On-call engineer", done: "Rollback started and recorded." },
   ];
   const it = items[k];
   return (
