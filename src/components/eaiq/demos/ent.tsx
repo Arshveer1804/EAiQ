@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { SampleRun } from "./SampleRun";
 import { ReleaseIntel } from "./ReleaseIntel";
+import { EstateIntel } from "./EstateIntel";
 import { ApprovalGate, AuditLog, Bar, Btn, Panel, Pill, Slider, useAudit, useQueryParam } from "./kit";
 
 /* ───────────────────────── E1 · Portfolio and architecture ───────────────────────── */
@@ -429,6 +430,8 @@ export function E4Demo() {
   const top = ranked[0];
 
   return (
+    <div className="space-y-5">
+      <EstateIntel onLog={add} />
     <div className="grid gap-5 lg:grid-cols-[0.8fr_1.5fr]">
       <div className="space-y-5">
         <Panel title="Scorecard · 4 areas, 12 measures">
@@ -476,6 +479,7 @@ export function E4Demo() {
         />
         <AuditLog log={log} />
       </div>
+    </div>
     </div>
   );
 }
