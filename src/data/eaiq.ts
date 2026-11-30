@@ -207,7 +207,7 @@ export const AGENTS: EaiqAgent[] = [
     ],
     scenario: { label: "Production alert", text: "An alert shown with its most likely change, the evidence and the blast radius, plus a proposed rollback." },
     features: ["Gated releases", "Production support"],
-    proof: "A person merges every fix, no rollback starts without the on-call person’s approval.",
+    proof: "A person merges every fix, and no rollback starts without the on-call person’s approval.",
   },
   {
     code: "E4",

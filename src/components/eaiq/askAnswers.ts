@@ -239,9 +239,9 @@ const RAW: Question[] = [
     build: () => {
       const services: Ref[] = ["web", "gw", "bil"].map((id) => ({ id, label: comp(id).label }));
       return {
-        headline: "Most likely: release 2026.11.3 on Orders.",
+        headline: "Most likely: release 2026.11.6 on Orders.",
         lines: [
-          { tone: "red", text: "Deployed 14 minutes before the latency alert, nothing else changed in that window:", refs: [{ id: "rel", label: "Release 2026.11.3" }] },
+          { tone: "red", text: "Deployed 14 minutes before the latency alert, nothing else changed in that window:", refs: [{ id: "rel", label: "Release 2026.11.6" }] },
           { tone: "amber", text: "Blast radius:", refs: services },
           { tone: "info", text: "A rollback is proposed. It waits for the on-call engineer" },
         ],
@@ -251,13 +251,13 @@ const RAW: Question[] = [
         detail: (id) => {
           if (id === "rel") {
             return {
-              title: "Release 2026.11.3",
+              title: "Release 2026.11.6",
               kicker: "Change",
               facts: [
                 { k: "Service", v: "Orders" },
                 { k: "Timing", v: "Deployed 14 minutes before the alert" },
                 { k: "Evidence", v: "Latency started within 2 minutes of the deploy · no infrastructure change in the window · the previous release did not show the pattern" },
-                { k: "Proposed action", v: "Roll back to 2026.11.2. Needs the on-call engineer's approval" },
+                { k: "Proposed action", v: "Roll back 2026.11.6. Needs the on-call engineer's approval" },
               ],
               related: { title: "Blast radius", refs: services },
               href: "/enterprise/pipeline-support/demo",

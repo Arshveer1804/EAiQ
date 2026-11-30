@@ -408,7 +408,7 @@ export const AGENT_EXTRAS: Record<string, AgentExtras> = {
       },
       {
         title: "Choose the path",
-        blurb: "Retire, retain, rehost, replatform, refactor, repurchase or rearchitect, with the reasons shown.",
+        blurb: "Retire, retain, rehost, replatform, repurchase, refactor or relocate, with the reasons shown.",
         items: [
           { t: "Score all seven paths", d: "Every path is scored on the same facts, so two reviewers looking at one application see the same ranking.", kind: "engine", term: "7R" },
           { t: "Runner-up and effort", d: "Shows the second-best path and the size of the work, so the trade-off is visible.", kind: "engine" },
@@ -432,7 +432,7 @@ export const AGENT_EXTRAS: Record<string, AgentExtras> = {
       { title: "Decision records", items: ["Past architecture decisions", "Waivers and exceptions", "Capability map"] },
     ],
     terms: [
-      { term: "7R", plain: "Seven ways to treat an application: retire, retain, rehost, replatform, refactor, repurchase, rearchitect.", how: "Scored by the engine on stack, debt, readiness and overlap, with a runner-up shown." },
+      { term: "7R", plain: "Seven ways to treat an application: retire, retain, rehost, replatform, repurchase, refactor, relocate.", how: "Scored by the engine on stack, debt, readiness and overlap, with a runner-up shown." },
       { term: "TOGAF", plain: "A widely used enterprise architecture framework. It asks whether a design fits business, data, application and technology principles.", how: "Checked per application in all four domains, with the standard cited." },
       { term: "Technical debt", plain: "Work left undone that makes later change slower or riskier.", how: "Counted in hours to fix, so it sits on the same scale as effort." },
       { term: "Migration wave", plain: "A group of applications moved together because they depend on each other.", how: "Built from the dependency graph and ordered by what must come first." },

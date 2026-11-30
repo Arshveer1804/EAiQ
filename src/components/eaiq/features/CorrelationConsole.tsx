@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Bell, GitMerge, Layers, Siren, Sparkles } from "lucide-react";
+import { VariantTopology } from "./correlation/VariantTopology";
 
 interface Alarm {
   t: string;
@@ -90,6 +91,12 @@ export function CorrelationConsole() {
         <b>{grouped ? `${list.length} incident${list.length > 1 ? "s" : ""}` : "not grouped"}</b>
         <span className="text-xs text-slate-400">ranked by customers and ₹ at risk</span>
       </div>
+
+      {grouped && (
+        <div className="border-b border-white/[0.06]">
+          <VariantTopology selected={sel === "INC-2215" ? "INC-2215" : "INC-2214"} />
+        </div>
+      )}
 
       {!grouped ? (
         <div className="max-h-80 space-y-1 overflow-y-auto p-5 font-mono text-xs">
