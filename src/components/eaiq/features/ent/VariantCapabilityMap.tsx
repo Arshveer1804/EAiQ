@@ -54,17 +54,17 @@ export const LANDSCAPE: Capability[] = [
     overlap: { with: "LegacyCRM ↔ Salesforce", pct: 92, shared: ["Accounts and contacts", "Leads and opportunities", "Quotes", "Activity history"], gap: "Fax-based order intake (2 users) — move to the Partner portal" },
     apps: [
       { name: "Salesforce", r: "Retain", lakh: 0, cost: 140, usage: 92, users: "1,840 users", owner: "S. Menon", risks: [], evidence: "Primary CRM · 92% of active users" },
-      { name: "LegacyCRM", r: "Retire", lakh: 64, cost: 64, usage: 8, users: "150 users", owner: "S. Menon", renewal: "31 Mar 2027", risks: ["eos"], evidence: "8% usage; every function also in Salesforce", focus: "LegacyCRM" },
+      { name: "LegacyCRM", r: "Retire", lakh: 64, cost: 64, usage: 8, users: "150 users", owner: "S. Menon", renewal: "31 Mar 2027", risks: ["eos"], evidence: "8% usage, every function also in Salesforce", focus: "LegacyCRM" },
       { name: "Partner CRM", r: "Retire", lakh: 21, cost: 21, usage: 11, users: "40 users", owner: "K. Rao", renewal: "In 62 days", risks: ["renewal"], evidence: "Partner records already synced to Salesforce" },
     ],
   },
-  { name: "Order management", domain: "Customer", apps: [{ name: "OrderHub", r: "Refactor", lakh: 0, cost: 120, usage: 88, users: "2,300 users", owner: "R. Pillai", risks: ["cve"], evidence: "Business-critical; Java 8 with 14 critical CVEs", focus: "OrderHub" }] },
+  { name: "Order management", domain: "Customer", apps: [{ name: "OrderHub", r: "Refactor", lakh: 0, cost: 120, usage: 88, users: "2,300 users", owner: "R. Pillai", risks: ["cve"], evidence: "Business-critical, Java 8 with 14 critical CVEs", focus: "OrderHub" }] },
   {
     name: "Stock and warehouse", domain: "Operations", keep: "Inventory",
     overlap: { with: "WMS Lite ↔ Inventory", pct: 81, shared: ["Stock levels", "Bin locations", "Goods receipt"], gap: "Mobile scanning — available in Inventory's next release" },
     apps: [
-      { name: "Inventory", r: "Replatform", lakh: 30, cost: 52, usage: 76, users: "620 users", owner: "R. Pillai", risks: [], evidence: "Database moves to AlloyDB; small code changes", focus: "Inventory" },
-      { name: "WMS Lite", r: "Retire", lakh: 12, cost: 12, usage: 14, users: "35 users", owner: "R. Pillai", risks: ["eos"], evidence: "One warehouse; 81% of functions in Inventory" },
+      { name: "Inventory", r: "Replatform", lakh: 30, cost: 52, usage: 76, users: "620 users", owner: "R. Pillai", risks: [], evidence: "Database moves to AlloyDB, small code changes", focus: "Inventory" },
+      { name: "WMS Lite", r: "Retire", lakh: 12, cost: 12, usage: 14, users: "35 users", owner: "R. Pillai", risks: ["eos"], evidence: "One warehouse, 81% of functions in Inventory" },
     ],
   },
   {
@@ -73,18 +73,18 @@ export const LANDSCAPE: Capability[] = [
     apps: [
       { name: "Google Drive", r: "Retain", lakh: 0, cost: 0, usage: 95, users: "All staff", owner: "IT", risks: [], evidence: "Part of Workspace licence" },
       { name: "DocVault", r: "Repurchase", lakh: 18, cost: 45, usage: 22, users: "300 users", owner: "A. Iyer", renewal: "In 74 days", risks: ["renewal"], evidence: "3 of 4 capabilities already in Drive", focus: "DocVault" },
-      { name: "SharePoint 2013", r: "Retire", lakh: 26, cost: 26, usage: 6, users: "90 users", owner: "A. Iyer", risks: ["eos", "cve"], evidence: "Out of support since 2023; 6% usage" },
+      { name: "SharePoint 2013", r: "Retire", lakh: 26, cost: 26, usage: 6, users: "90 users", owner: "A. Iyer", risks: ["eos", "cve"], evidence: "Out of support since 2023, 6% usage" },
     ],
   },
-  { name: "HR self-service", domain: "People", apps: [{ name: "HR Portal", r: "Rehost", lakh: 22, cost: 38, usage: 71, users: "4,100 users", owner: "N. Joshi", renewal: "VMware 1 Apr 2027", risks: [], evidence: "Healthy code; the cost is the hosting", focus: "HR Portal" }] },
+  { name: "HR self-service", domain: "People", apps: [{ name: "HR Portal", r: "Rehost", lakh: 22, cost: 38, usage: 71, users: "4,100 users", owner: "N. Joshi", renewal: "VMware 1 Apr 2027", risks: [], evidence: "Healthy code, the cost is the hosting", focus: "HR Portal" }] },
   { name: "Payroll", domain: "People", apps: [{ name: "Payroll", r: "Retain", lakh: 0, cost: 40, usage: 95, users: "All staff", owner: "N. Joshi", risks: [], evidence: "High value, low debt, well used", focus: "Payroll" }] },
   {
     name: "Writing and search assistants", domain: "Workplace", keep: "Gemini Enterprise",
     overlap: { with: "4 assistants ↔ Gemini Enterprise", pct: 94, shared: ["Drafting", "Summaries", "Search across documents"], gap: "Code assistant for 60 engineers — keep one specialist tool" },
     apps: [
-      { name: "Gemini Enterprise", r: "Retain", lakh: 0, cost: 0, usage: 78, users: "3,200 users", owner: "CIO office", risks: [], evidence: "Inside the Google perimeter; already licensed" },
+      { name: "Gemini Enterprise", r: "Retain", lakh: 0, cost: 0, usage: 78, users: "3,200 users", owner: "CIO office", risks: [], evidence: "Inside the Google perimeter, already licensed" },
       { name: "AI assistant B", r: "Retire", lakh: 15, cost: 15, usage: 9, users: "280 users", owner: "CIO office", risks: ["data"], evidence: "Sends prompts outside the perimeter", focus: "AI assistants ×4" },
-      { name: "AI assistant C", r: "Retire", lakh: 14, cost: 14, usage: 7, users: "210 users", owner: "CIO office", risks: ["data", "renewal"], evidence: "Duplicate of B; renews in 45 days", focus: "AI assistants ×4" },
+      { name: "AI assistant C", r: "Retire", lakh: 14, cost: 14, usage: 7, users: "210 users", owner: "CIO office", risks: ["data", "renewal"], evidence: "Duplicate of B, renews in 45 days", focus: "AI assistants ×4" },
       { name: "AI assistant D", r: "Retire", lakh: 12, cost: 12, usage: 5, users: "120 users", owner: "CIO office", risks: [], evidence: "Pilot that was never closed", focus: "AI assistants ×4" },
     ],
   },

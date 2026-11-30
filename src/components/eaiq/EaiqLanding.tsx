@@ -31,7 +31,7 @@ import { Reveal } from "./Reveal";
 import { TalkToExpert } from "./TalkToExpert";
 import { AskHero } from "./AskHero";
 import { WatchItThink } from "./WatchItThink";
-import { Bridge, KeywordStrip } from "./ui";
+import { Bridge, KeywordStrip, brandify } from "./ui";
 import { Packs, Guardrails, Features } from "./EaiqPacks";
 import { agentPath, agentsByPack } from "@/data/eaiq";
 import { KpmgLogo } from "@/components/ui/KpmgLogo";
@@ -46,7 +46,7 @@ function Kicker({ n, children, dark }: { n?: string; children: React.ReactNode; 
       }`}
     >
       {n && <span className="text-base font-black tracking-normal opacity-60">{n}</span>}
-      {children}
+      {brandify(children)}
     </p>
   );
 }
@@ -249,7 +249,7 @@ function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-6 py-10 sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-eaiq-cyan/40 bg-eaiq-cyan/10 px-3.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-eaiq-cyan sm:text-xs sm:tracking-[0.2em]">
-            <span className="h-2 w-2 rounded-full bg-eaiq-cyan" /> <span className="hidden sm:inline">KPMG EAiQ ·</span> Connected · Intelligent · Resilient
+            <span className="h-2 w-2 rounded-full bg-eaiq-cyan" /> <span className="hidden sm:inline">KPMG <span className="normal-case">EAiQ</span> ·</span> Connected · Intelligent · Resilient
           </p>
           <h1 className="text-[1.9rem] font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
             The AI orchestration layer for managing <span className="text-eaiq-cyan">IT assets.</span>

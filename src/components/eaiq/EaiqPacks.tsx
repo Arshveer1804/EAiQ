@@ -1,7 +1,7 @@
 import { ArrowRight, Check, Cog, Lock, Scale, ScrollText, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "./Reveal";
-import { CtaLink } from "./ui";
+import { CtaLink, brandify } from "./ui";
 import { agentPath, agentsByPack, type EaiqAgent } from "@/data/eaiq";
 import { FEATURES } from "@/data/eaiqFeatures";
 import { FeatureShowcase } from "./FeatureShowcase";
@@ -10,7 +10,7 @@ function Kicker({ n, children, dark }: { n: string; children: React.ReactNode; d
   return (
     <p className={`mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] ${dark ? "text-eaiq-cyan" : "text-eaiq-bright"}`}>
       <span className="text-base font-black tracking-normal opacity-60">{n}</span>
-      {children}
+      {brandify(children)}
     </p>
   );
 }

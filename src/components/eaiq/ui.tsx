@@ -1,11 +1,22 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 
+/** Keeps the brand written EAiQ inside text that CSS would otherwise uppercase. */
+export function brandify(node: React.ReactNode): React.ReactNode {
+  if (typeof node === "string") {
+    const parts = node.split("EAiQ");
+    if (parts.length === 1) return node;
+    return parts.flatMap((t, i) => (i === 0 ? [t] : [<span key={i} className="normal-case">EAiQ</span>, t]));
+  }
+  if (Array.isArray(node)) return node.map((n, i) => <span key={i} className="contents">{brandify(n)}</span>);
+  return node;
+}
+
 export function Kicker({ n, children, dark }: { n?: string; children: React.ReactNode; dark?: boolean }) {
   return (
     <p className={`mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] ${dark ? "text-eaiq-cyan" : "text-eaiq-bright"}`}>
       {n && <span className="text-base font-black tracking-normal opacity-60">{n}</span>}
-      {children}
+      {brandify(children)}
     </p>
   );
 }
