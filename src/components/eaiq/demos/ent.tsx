@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
+import { SampleRun } from "./SampleRun";
 import { ApprovalGate, AuditLog, Bar, Btn, Panel, Pill, Slider, useAudit, useQueryParam } from "./kit";
 
 /* ───────────────────────── E1 · Portfolio and architecture ───────────────────────── */
@@ -227,6 +228,7 @@ export function E2Demo() {
 
   return (
     <div className="space-y-5">
+      <SampleRun onFocus={setSel} />
       <Panel title="Verified dependency map · click a component to change it">
         <div className="overflow-x-auto">
           <svg viewBox="0 0 900 170" className="min-w-[720px]">
