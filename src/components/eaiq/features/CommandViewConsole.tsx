@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { ChevronRight, Clock, Cog, FileWarning, Sparkles, Ticket, UserCheck } from "lucide-react";
 import { ROLES, type Role } from "@/data/eaiqFeatureDetail";
+import { CommandHero } from "./cv/CommandHero";
 
 type Status = "red" | "amber" | "green" | "stale";
 
@@ -21,10 +22,15 @@ interface Tile {
 }
 
 const SITES = ["Mumbai-1", "Pune-2", "Chennai-1"];
+/** Shown in the risk ribbon above, so not repeated in the tile grid. */
+const IN_RIBBON = new Set(["sla", "avail", "full", "pue", "noise"]);
 
 const TILES: Record<Role, Tile[]> = {
   "CEO / COO": [
     { id: "risk", label: "Sites at risk now", value: "1 of 3", sub: "Mumbai-1 is red", status: "red", asOf: "09:41", path: ["Mumbai-1", "Power", "UPS-2", "Battery string B"], rule: "UPS-2 runtime below 8 min at current load", tenants: ["Tenant Alpha", "Tenant Delta"], why: "UPS-2 battery string B is drifting. If UPS-1 trips, UPS-2 cannot hold the load for the full generator start window, so Hall 2 would lose power.", next: "Bring forward battery replacement on UPS-2 string B" },
+    { id: "chg", label: "Risky changes this week", value: "3", sub: "1 waiting for your approval", status: "amber", asOf: "09:35", path: ["All sites", "Change calendar"], rule: "Planned changes that touch a degraded or single-path asset", tenants: ["Tenant Alpha"], why: "Three planned changes touch assets with reduced backup. The UPS-2 firmware update in Hall 2 needs your call because UPS-2 is already degraded.", next: "Hold the UPS-2 firmware update until string B is replaced" },
+    { id: "secclock", label: "Security reporting clock", value: "4h 12m left", sub: "CERT-In · INC-2041", status: "red", asOf: "09:41", path: ["Mumbai-1", "BMS controller", "INC-2041"], rule: "6-hour CERT-In window from confirmation", tenants: [], why: "An off-hours login to a BMS controller was confirmed as a security incident at 07:53. The report is due by 13:53; the CISO owns filing." },
+    { id: "head", label: "Capacity headroom", value: "3.2 MW", sub: "Sellable across 3 sites after N+1", status: "green", asOf: "09:30", path: ["All sites", "Sellable capacity"], rule: "Free power after redundancy and reservations", tenants: [], why: "3.2 MW can be sold without breaking any site's N+1 design, led by 620 kW in Pune-2 Hall 2." },
     { id: "sla", label: "SLA exposure", value: "₹ 2.4 Cr", sub: "If current risks turn into outages", status: "red", asOf: "09:41", path: ["Mumbai-1", "Hall 2", "Tenants on UPS-2 path"], rule: "Penalty formula from each tenant contract × time to restore", tenants: ["Tenant Alpha ₹1.6 Cr", "Tenant Delta ₹0.8 Cr"], why: "Two tenants sit on the UPS-2 path. Their contracts pay a service credit after 15 minutes of downtime, restore time on this path is 45 minutes." },
     { id: "avail", label: "Availability", value: "99.995%", sub: "Target 99.99% · 30 days", status: "green", asOf: "09:40", path: ["All sites", "Availability by tenant"], rule: "Uptime vs contracted target, per site and tenant", tenants: [], why: "All three sites are above target this month. Pune-2 had a 6-minute cooling event that stayed inside every tenant's SLA." },
     { id: "full", label: "Days to full", value: "140 days", sub: "Hall 3, Mumbai-1 · cooling first", status: "amber", asOf: "09:30", path: ["Mumbai-1", "Hall 3", "Forecast by resource"], rule: "Forecast of power, cooling and space, earliest of the three", tenants: [], why: "Cooling runs out before power or space in Hall 3. Signed and pipeline demand fill it in about 140 days, so new cooling needs ordering this quarter." },
@@ -103,9 +109,11 @@ export function CommandViewConsole() {
         ))}
       </div>
 
+      <CommandHero role={role} onPick={(id) => TILES[role].some((t) => t.id === id) && setSel(id)} />
+
       <div className="grid gap-6 p-6 lg:grid-cols-[1.2fr_1fr]">
         <div className="grid content-start gap-3 sm:grid-cols-2">
-          {tiles.map((t) => {
+          {tiles.filter((t) => !IN_RIBBON.has(t.id)).map((t) => {
             const s = STATUS[effective(t)];
             return (
               <button
