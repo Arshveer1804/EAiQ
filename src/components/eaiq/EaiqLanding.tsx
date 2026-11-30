@@ -249,7 +249,7 @@ function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-6 py-10 sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-eaiq-cyan/40 bg-eaiq-cyan/10 px-3.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-eaiq-cyan sm:text-xs sm:tracking-[0.2em]">
-            <span className="h-2 w-2 rounded-full bg-eaiq-cyan" /> <span className="hidden sm:inline">KPMG EAiQ ·</span> Connected · Intelligent · Resilient
+            <span className="h-2 w-2 rounded-full bg-eaiq-cyan" /> <span className="hidden sm:inline">KPMG EA<span className="normal-case">i</span>Q ·</span> Connected · Intelligent · Resilient
           </p>
           <h1 className="text-[1.9rem] font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
             The AI orchestration layer for managing <span className="text-eaiq-cyan">IT assets.</span>
