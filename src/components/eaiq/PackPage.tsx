@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Cog, UserCheck } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { CtaLink, Heading, Kicker, PageHero, Takeaway } from "./ui";
-import { PACKS, agentPath, agentsByPack, findAgentByCode, type Pack } from "@/data/eaiq";
+import { CtaLink, Heading, Kicker, PageHero } from "./ui";
+import { PACKS, agentPath, agentsByPack, type Pack } from "@/data/eaiq";
 
 export interface StoryBeat {
   when: string;
@@ -15,20 +15,12 @@ export function PackPage({
   pack,
   title,
   lead,
-  storyKicker,
-  storyHeading,
-  beats,
-  closing,
   kpis,
   keywords,
 }: {
   pack: Exclude<Pack, "shared">;
   title: React.ReactNode;
   lead: string;
-  storyKicker: string;
-  storyHeading: string;
-  beats: StoryBeat[];
-  closing: string;
   kpis: { big: string; small: string }[];
   keywords?: string[];
 }) {
@@ -58,41 +50,6 @@ export function PackPage({
               <p className="mt-1 text-sm text-slate-600">{k.small}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* story */}
-      <section className="bg-slate-50 py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <Kicker>{storyKicker}</Kicker>
-          <Heading>{storyHeading}</Heading>
-          <div className="mt-14 space-y-5">
-            {beats.map((b, i) => {
-              const a = findAgentByCode(b.agent)!;
-              return (
-                <Reveal key={b.title} delay={0.04}>
-                  <Link
-                    href={agentPath(a)}
-                    className="group grid items-center gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg md:grid-cols-[9rem_1fr_auto]"
-                  >
-                    <div>
-                      <p className={`text-4xl font-black ${meta.accent} opacity-70`}>{String(i + 1).padStart(2, "0")}</p>
-                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">{b.when}</p>
-                    </div>
-                    <div>
-                      <p className="text-2xl font-black leading-tight text-eaiq-deep">{b.title}</p>
-                      <p className="mt-1 text-slate-600">{b.body}</p>
-                    </div>
-                    <span className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-white ${meta.chip}`}>
-                      {a.code} {a.name}
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </div>
-          <Takeaway>{closing}</Takeaway>
         </div>
       </section>
 

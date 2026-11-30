@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, Cog, Search, Sparkles, UserCheck } from "lucide-react";
+import { ArrowRight, ChevronRight, Cog, Search, Sparkles, UserCheck, X } from "lucide-react";
 import { QUESTIONS, type Detail, type Ref, type Tone } from "./askAnswers";
 
 const DOT: Record<Tone, string> = {
@@ -126,10 +126,23 @@ export function AskHero() {
       </div>
 
       {asked && (
-      <div aria-live="polite" className="mt-5 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur">
+      <div aria-live="polite" className="relative mt-5 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur">
+        <button
+          type="button"
+          aria-label="Close answer"
+          onClick={() => {
+            setAsked(false);
+            setActive(null);
+            setTrail([]);
+            setText("");
+          }}
+          className="absolute right-3 top-3 rounded-full p-1.5 text-slate-300 hover:bg-white/10 hover:text-white"
+        >
+          <X className="h-4 w-4" />
+        </button>
         {answer ? (
           <>
-            <p className="text-xl font-black leading-snug text-white">{answer.headline}</p>
+            <p className="pr-8 text-xl font-black leading-snug text-white">{answer.headline}</p>
             <ul className="mt-3 space-y-2">
               {answer.lines.map((l) => (
                 <li key={l.text} className="flex items-start gap-2.5 text-sm text-slate-200">
@@ -211,7 +224,7 @@ export function AskHero() {
             <p className="mt-2 text-[0.7rem] text-slate-400">Computed by EAiQ engines over the knowledge graph. Read-only: EAiQ changes nothing itself.</p>
           </>
         ) : (
-          <p className="text-sm text-slate-300">
+          <p className="pr-8 text-sm text-slate-300">
             Each answer is computed by an engine and grounded in the knowledge graph — not guessed. Pick a question above, or try “tenant”, “battery”, “stranded”, “fix first”, “applications”, “inventory” or “compliance”.
           </p>
         )}
