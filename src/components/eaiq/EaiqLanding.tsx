@@ -28,6 +28,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { TalkToExpert } from "./TalkToExpert";
 import { AskHero } from "./AskHero";
 import { WatchItThink } from "./WatchItThink";
 import { Bridge, KeywordStrip } from "./ui";
@@ -922,12 +923,7 @@ function Closing() {
             Enterprise Suite
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <a
-            href="mailto:knexus@kpmg.com"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-7 py-3.5 text-sm font-bold transition-colors hover:bg-white/10"
-          >
-            Talk to an expert
-          </a>
+          <TalkToExpert className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-7 py-3.5 text-sm font-bold transition-colors hover:bg-white/10" />
         </div>
       </div>
     </section>
