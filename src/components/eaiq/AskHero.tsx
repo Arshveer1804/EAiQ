@@ -31,8 +31,10 @@ function RefChip({ r, onClick, active }: { r: Ref; onClick: () => void; active?:
 }
 
 export function AskHero() {
-  const [text, setText] = useState(QUESTIONS[0].q);
-  const [active, setActive] = useState<number | null>(0);
+  const [text, setText] = useState("");
+  const [active, setActive] = useState<number | null>(null);
+  // The answer box stays hidden until someone picks or asks a question.
+  const [asked, setAsked] = useState(false);
   // The drill-down path below the answer: [] = Level 1, [a] = Level 2, [a, b] = Level 3.
   const [trail, setTrail] = useState<Ref[]>([]);
 
@@ -44,6 +46,7 @@ export function AskHero() {
   const detail: Detail | null = details.length ? details[details.length - 1] : null;
 
   function choose(i: number | null) {
+    setAsked(true);
     setActive(i);
     setTrail([]);
   }
@@ -122,6 +125,7 @@ export function AskHero() {
         ))}
       </div>
 
+      {asked && (
       <div aria-live="polite" className="mt-5 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur">
         {answer ? (
           <>
@@ -212,6 +216,7 @@ export function AskHero() {
           </p>
         )}
       </div>
+      )}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { ArrowRight, Check, Cog, Lock, Scale, ScrollText, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
+import { keepBrand } from "./brand";
 import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { CtaLink } from "./ui";
@@ -10,7 +11,7 @@ function Kicker({ n, children, dark }: { n: string; children: React.ReactNode; d
   return (
     <p className={`mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] ${dark ? "text-eaiq-cyan" : "text-eaiq-bright"}`}>
       <span className="text-base font-black tracking-normal opacity-60">{n}</span>
-      {children}
+      <span>{keepBrand(children)}</span>
     </p>
   );
 }

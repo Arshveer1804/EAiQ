@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { keepBrand } from "./brand";
 import {
   Activity,
   AppWindow,
@@ -46,7 +47,7 @@ function Kicker({ n, children, dark }: { n?: string; children: React.ReactNode; 
       }`}
     >
       {n && <span className="text-base font-black tracking-normal opacity-60">{n}</span>}
-      {children}
+      <span>{keepBrand(children)}</span>
     </p>
   );
 }

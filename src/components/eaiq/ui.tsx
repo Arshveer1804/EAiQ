@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { keepBrand } from "./brand";
 import { ArrowDown, ArrowRight } from "lucide-react";
 
 export function Kicker({ n, children, dark }: { n?: string; children: React.ReactNode; dark?: boolean }) {
   return (
     <p className={`mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] ${dark ? "text-eaiq-cyan" : "text-eaiq-bright"}`}>
       {n && <span className="text-base font-black tracking-normal opacity-60">{n}</span>}
-      {children}
+      <span>{keepBrand(children)}</span>
     </p>
   );
 }
