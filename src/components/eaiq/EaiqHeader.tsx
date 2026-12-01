@@ -3,7 +3,9 @@ import { ArrowRight, Menu } from "lucide-react";
 import { KpmgLogo } from "@/components/ui/KpmgLogo";
 
 const LINKS = [
+  { href: "/", label: "Overview" },
   { href: "/platform", label: "The platform" },
+  { href: "/how-it-works", label: "How it works" },
   { href: "/data-center", label: "Data center" },
   { href: "/enterprise", label: "Enterprise" },
   { href: "/knowledge-graph", label: "Knowledge graph" },
@@ -40,7 +42,7 @@ export function EaiqHeader() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/#packs"
+            href="/platform#packs"
             className="hidden items-center gap-1.5 rounded-lg bg-eaiq-bright px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-eaiq-blue sm:inline-flex"
           >
             Meet the agents
@@ -52,7 +54,7 @@ export function EaiqHeader() {
               <span className="sr-only">Menu</span>
             </summary>
             <div className="absolute right-0 top-12 w-56 rounded-xl border border-white/10 bg-eaiq-navy p-2 shadow-xl">
-              {[...LINKS, { href: "/#packs", label: "Meet the agents" }].map((l) => (
+              {[...LINKS, { href: "/platform#packs", label: "Meet the agents" }].map((l) => (
                 <Link key={l.href} href={l.href} className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/10">
                   {l.label}
                 </Link>

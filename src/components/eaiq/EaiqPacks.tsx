@@ -58,7 +58,7 @@ export function Packs() {
   return (
     <section id="packs" className="scroll-mt-16 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="05">Two worlds, one brain</Kicker>
+        <Kicker n="06">Two worlds, one brain</Kicker>
         <Heading>One orchestrator. One knowledge graph. Two suites for two kinds of estate.</Heading>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">
           The facility and the IT estate run on the same brain — only the agents, engines and client
@@ -165,7 +165,7 @@ export function Guardrails() {
   return (
     <section id="trust" className="eaiq-grid relative scroll-mt-16 bg-eaiq-navy py-24 text-white">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="06" dark>Trust, governance and compliance</Kicker>
+        <Kicker n="03" dark>Trust, governance and compliance</Kicker>
         <Heading dark>Every number computed by an engine — every action approved by a person.</Heading>
         <p className="mt-5 max-w-3xl text-lg text-slate-300">
           Identity, security, encryption, governance and data sovereignty controls are enforced on
@@ -260,7 +260,7 @@ export function Features() {
   return (
     <section id="features" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="07">What you get</Kicker>
+        <Kicker n="01">What you get</Kicker>
         <Heading>From the command center view to the release gates: {FEATURES.length} features.</Heading>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">
           Every feature states what the user gets and the outcome to expect.

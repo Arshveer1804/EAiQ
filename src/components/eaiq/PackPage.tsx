@@ -1,3 +1,5 @@
+import { FeatureShowcase } from "./FeatureShowcase";
+import { FEATURES } from "@/data/eaiqFeatures";
 import Link from "next/link";
 import { ArrowRight, Cog, UserCheck } from "lucide-react";
 import { Reveal } from "./Reveal";
@@ -84,6 +86,17 @@ export function PackPage({
                 </Link>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* suite features */}
+      <section id="features" className="scroll-mt-16 bg-slate-50 py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Kicker>What you get</Kicker>
+          <Heading>{pack === "dc" ? "The Data Center Suite" : "The Enterprise Suite"}: {FEATURES.filter((f) => f.pack === pack).length} features.</Heading>
+          <div className="mt-10">
+            <FeatureShowcase only={pack} />
           </div>
         </div>
       </section>

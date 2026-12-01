@@ -15,13 +15,13 @@ const TABS = [
   { id: "shared", label: "Shared by both", count: SHARED.length, items: SHARED, proofLabel: "Built on", accent: "bg-slate-600" },
 ];
 
-export function FeatureShowcase() {
-  const [active, setActive] = useState("dc");
+export function FeatureShowcase({ only }: { only?: "dc" | "ent" } = {}) {
+  const [active, setActive] = useState<string>(only ?? "dc");
   const tab = TABS.find((t) => t.id === active)!;
 
   return (
     <div>
-      <div role="tablist" className="flex flex-wrap gap-2">
+      {!only && <div role="tablist" className="flex flex-wrap gap-2">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -37,9 +37,9 @@ export function FeatureShowcase() {
             {t.label} <span className="ml-1 opacity-60">· {t.count}</span>
           </button>
         ))}
-      </div>
+      </div>}
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`${only ? "" : "mt-8 "}grid gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
         {tab.items.map((f) => (
           <Link key={f.slug} href={`/features/${f.slug}`} className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-xl">
             <div className={`mb-4 h-1 w-12 rounded-full ${tab.accent}`} />

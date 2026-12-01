@@ -32,8 +32,8 @@ import { Reveal } from "./Reveal";
 import { TalkToExpert } from "./TalkToExpert";
 import { AskHero } from "./AskHero";
 import { WatchItThink } from "./WatchItThink";
-import { Bridge, KeywordStrip } from "./ui";
-import { Packs, Guardrails, Features } from "./EaiqPacks";
+import { KeywordStrip } from "./ui";
+
 import { agentPath, agentsByPack } from "@/data/eaiq";
 import { KpmgLogo } from "@/components/ui/KpmgLogo";
 
@@ -243,7 +243,7 @@ function HeroGraph() {
   );
 }
 
-function Hero() {
+export function Hero() {
   return (
     <section className="eaiq-grid relative overflow-hidden bg-gradient-to-br from-eaiq-navy via-eaiq-deep to-eaiq-kpmg text-white">
       <div className="pointer-events-none absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-eaiq-bright/30 blur-[120px]" />
@@ -270,7 +270,7 @@ function Hero() {
   );
 }
 
-function QuickStart() {
+export function QuickStart() {
   const steps = [
     { icon: Server, t: "It plugs into what you already run.", d: "Read-only connections to your DCIM, BMS, ITSM, CMDB, APM and observability tools, applications, code, cloud and compliance systems. Nothing to rip out." },
     { icon: BrainCircuit, t: "It maps everything into one knowledge graph.", d: "Which power feed serves which rack, which rack serves which customer, which release touched which service. Mapped once, kept current." },
@@ -354,11 +354,11 @@ function ChallengeCard({ c, i }: { c: (typeof CHALLENGES.operators)[number]; i: 
   );
 }
 
-function Challenge() {
+export function Challenge() {
   return (
     <section id="challenge" className="scroll-mt-16 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="01">Why it&apos;s hard</Kicker>
+        <Kicker n="02">Why it&apos;s hard</Kicker>
         <Heading>Visibility across systems, blindness across integrated impact.</Heading>
         <div className="mt-8 max-w-3xl rounded-2xl border-l-4 border-eaiq-bright bg-white p-6 shadow-sm">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-eaiq-bright">2:14 AM</p>
@@ -408,12 +408,12 @@ function Challenge() {
 
 /* ───────────────────────── 3 · opportunity ───────────────────────── */
 
-function Opportunity() {
+export function Opportunity() {
   const tools = ["DCIM", "BMS", "Power & UPS", "Cooling & chillers", "Batteries", "ITSM", "APM & observability", "IT ops & apps"];
   return (
     <section id="opportunity" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="02">The missing layer</Kicker>
+        <Kicker n="03">The missing layer</Kicker>
         <Heading>Tools show the fault, yet none takes the accountability.</Heading>
 
         <div className="mt-14 space-y-8">
@@ -512,7 +512,7 @@ function Opportunity() {
 
 /* ───────────────────────── 4 · solution ───────────────────────── */
 
-function Solution() {
+export function Solution() {
   const sources = ["Power", "Cooling", "Racks", "Tenants", "BMS", "DCIM", "ITSM", "Telemetry", "Applications", "IT stack", "Business processes", "Compliance", "Code & CI/CD", "Cloud cost"];
   const agents = ["Capacity", "Impact", "Correlation", "Predictive risk", "Simulation", "Change"];
   const outcomes = [
@@ -525,7 +525,7 @@ function Solution() {
   return (
     <section id="solution" className="eaiq-grid scroll-mt-16 bg-eaiq-navy py-24 text-white">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="03" dark>Meet EAiQ</Kicker>
+        <Kicker n="05" dark>Meet EAiQ</Kicker>
         <Heading dark>An agentic layer converting signals into smart decisions without any blind spot.</Heading>
 
         <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-[1fr_1.6fr_1fr]">
@@ -630,11 +630,11 @@ const KG_STEPS = [
   ["Decide", "Select evidence-led response"],
 ];
 
-function HowItWorks() {
+export function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="08">Under the hood · how it works</Kicker>
+        <Kicker n="01">Under the hood · how it works</Kicker>
         <Heading>One intelligent reasoning layer across systems, deciding with confidence.</Heading>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1.1fr_1fr]">
@@ -755,11 +755,11 @@ const STACK = [
   { n: 5, layer: "Trust", what: "Identity, security, encryption, governance and data sovereignty controls.", tech: ["Identity Platform", "Cloud KMS", "VPC Service Controls"], c: "from-eaiq-navy to-eaiq-deep" },
 ];
 
-function Platform() {
+export function Platform() {
   return (
     <section id="platform" className="scroll-mt-16 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="09">Under the hood · the stack</Kicker>
+        <Kicker n="02">Under the hood · the stack</Kicker>
         <Heading>Five layers, from the portal to the trust controls.</Heading>
 
         <div className="mt-14 space-y-3">
@@ -821,11 +821,11 @@ const SEGMENTS = [
   },
 ];
 
-function GoToMarket() {
+export function GoToMarket() {
   return (
     <section id="go-to-market" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="10">Who it&apos;s for</Kicker>
+        <Kicker n="04">Who it&apos;s for</Kicker>
         <Heading>Tailored value for data center operators and enterprise customers.</Heading>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
@@ -871,11 +871,11 @@ function GoToMarket() {
 
 /* ───────────────────────── 8 · closing CTA ───────────────────────── */
 
-function Watch() {
+export function Watch() {
   return (
     <section id="watch" className="eaiq-grid relative scroll-mt-16 bg-eaiq-deep py-24 text-white">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="04" dark>Watch it think</Kicker>
+        <Kicker dark>Watch it think</Kicker>
         <Heading dark>Ask a question. Watch the graph answer it.</Heading>
         <p className="mt-5 max-w-3xl text-lg text-slate-300">
           This is the ontology and the knowledge graph at work. Every asset, dependency, application and
@@ -898,7 +898,7 @@ function Watch() {
   );
 }
 
-function Closing() {
+export function Closing() {
   return (
     <section className="eaiq-grid relative overflow-hidden bg-gradient-to-br from-eaiq-navy via-eaiq-deep to-eaiq-kpmg py-24 text-white">
       <div className="mx-auto max-w-4xl px-6 text-center">
@@ -970,7 +970,8 @@ export function EaiqFooter() {
             { href: "/platform/knowledge", label: "S1 Knowledge" },
             { href: "/platform/graph-curator", label: "S2 Graph curator" },
             { href: "/features", label: "All features" },
-            { href: "/#packs", label: "Meet the agents" },
+            { href: "/how-it-works", label: "How it works" },
+            { href: "/platform#packs", label: "Meet the agents" },
           ]} />
           <FooterCol title="Data Center Suite" links={[{ href: "/data-center", label: "Overview" }, ...dc]} />
           <FooterCol title="Enterprise Suite" links={[{ href: "/enterprise", label: "Overview" }, ...ent]} />
@@ -996,27 +997,6 @@ export function EaiqLanding() {
   return (
     <main>
       <Hero />
-      <QuickStart />
-      <Bridge depth={2} label="The problem" text="Fair question: if answers like that are possible, why doesn't every team already have them?" href="#challenge" />
-      <Challenge />
-      <Bridge depth={2} label="The problem" text="So the tools work. The trouble is what sits between them." href="#opportunity" />
-      <Opportunity />
-      <Bridge depth={3} label="The solution" text="Meet the layer nobody owns yet." href="#solution" />
-      <Solution />
-      <Bridge depth={3} label="The solution" text="Enough diagrams. Watch it think." href="#watch" />
-      <Watch />
-      <Bridge depth={4} label="The platform" text="That one graph serves two very different worlds." href="#packs" />
-      <Packs />
-      <Bridge depth={4} label="The platform" text="Which raises the obvious question: can you trust it?" href="#trust" />
-      <Guardrails />
-      <Bridge depth={4} label="The platform" text="Here is everything you get, feature by feature." href="#features" />
-      <Features />
-      <Bridge depth={5} label="Under the hood" text="Curious how it works inside? Go one level deeper." href="#how-it-works" />
-      <HowItWorks />
-      <Bridge depth={5} label="Under the hood" text="…and the technology underneath." href="#platform" />
-      <Platform />
-      <Bridge depth={5} label="Your turn" text="So who is this for?" href="#go-to-market" />
-      <GoToMarket />
       <Closing />
     </main>
   );

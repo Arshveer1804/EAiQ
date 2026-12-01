@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
+import { Watch } from "@/components/eaiq/EaiqLanding";
 import { EaiqShell } from "@/components/eaiq/EaiqShell";
 import { Reveal } from "@/components/eaiq/Reveal";
 import { CtaLink, Heading, Kicker, PageHero, Takeaway } from "@/components/eaiq/ui";
@@ -48,6 +49,8 @@ export default function KnowledgeGraphPage() {
           ))}
         </div>
       </section>
+
+      <Watch />
 
       {/* 01 ontology */}
       <section id="ontology" className="scroll-mt-16 bg-slate-50 py-24">
