@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 export default function HowItWorksPage() {
   return (
     <EaiqShell>
-      <Watch />
       <HowItWorks />
+      <Watch />
       <Platform />
       <Guardrails />
     </EaiqShell>
