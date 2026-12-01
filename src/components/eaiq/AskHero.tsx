@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, Cog, Search, Sparkles, UserCheck, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Cog, Search, Sparkles, UserCheck, X } from "lucide-react";
 import { QUESTIONS, type Detail, type Ref, type Tone } from "./askAnswers";
 
 const DOT: Record<Tone, string> = {
@@ -35,6 +35,7 @@ export function AskHero() {
   const [active, setActive] = useState<number | null>(null);
   // The answer box stays hidden until someone picks or asks a question.
   const [asked, setAsked] = useState(false);
+  const [list, setList] = useState(false);
   // The drill-down path below the answer: [] = Level 1, [a] = Level 2, [a, b] = Level 3.
   const [trail, setTrail] = useState<Ref[]>([]);
 
@@ -101,28 +102,50 @@ export function AskHero() {
         </button>
       </form>
 
-      <div className="mt-3 flex flex-wrap gap-2">
-        {QUESTIONS.map((q, i) => (
-          <button
-            key={q.q}
-            type="button"
-            onClick={() => {
-              setText(q.q);
-              choose(i);
-            }}
-            className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors ${
-              active === i
-                ? "border-eaiq-cyan bg-eaiq-cyan/20 text-white"
-                : "border-white/20 text-slate-300 hover:bg-white/10"
-            }`}
-          >
-            <i
-              aria-hidden="true"
-              className={`mr-2 inline-block h-1.5 w-1.5 rounded-full align-middle ${q.pack === "dc" ? "bg-eaiq-cyan" : "bg-emerald-300"}`}
-            />
-            {q.q}
-          </button>
-        ))}
+      <div className="mt-3 overflow-hidden rounded-xl border border-white/15 bg-white/[0.04]">
+        <button
+          type="button"
+          onClick={() => setList((v) => !v)}
+          aria-expanded={list}
+          className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-slate-200 hover:bg-white/[0.05]"
+        >
+          Suggested questions
+          <span className="text-xs font-medium text-slate-400">· {QUESTIONS.length}</span>
+          <ChevronDown className={`ml-auto h-4 w-4 text-slate-400 transition-transform ${list ? "rotate-180" : ""}`} />
+        </button>
+        {list && (
+          <div className="grid border-t border-white/10 sm:grid-cols-2 sm:divide-x sm:divide-white/10">
+            {(["dc", "ent"] as const).map((pk) => (
+              <div key={pk} className="py-1.5">
+                <p className="px-4 pb-1 pt-1.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-slate-400">
+                  {pk === "dc" ? "Data Center" : "Enterprise"}
+                </p>
+                <ul>
+                  {QUESTIONS.map((q, i) =>
+                    q.pack !== pk ? null : (
+                      <li key={q.q}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setText(q.q);
+                            choose(i);
+                          }}
+                          className={`group flex w-full items-center gap-2.5 px-4 py-1.5 text-left text-[13px] transition-colors ${
+                            active === i ? "bg-eaiq-cyan/15 text-white" : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                          }`}
+                        >
+                          <i aria-hidden="true" className={`h-1 w-1 flex-shrink-0 rounded-full ${pk === "dc" ? "bg-eaiq-cyan" : "bg-emerald-300"}`} />
+                          <span className="flex-1">{q.q}</span>
+                          <ChevronRight className="h-3.5 w-3.5 flex-shrink-0 text-slate-500 opacity-0 transition-opacity group-hover:opacity-100" />
+                        </button>
+                      </li>
+                    ),
+                  )}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {asked && (
