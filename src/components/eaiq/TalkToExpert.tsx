@@ -26,7 +26,7 @@ const EXPERTS = [
   },
   {
     name: "Harneet Singh",
-    title: "Management Consultant, KPMG India",
+    title: "Associate Director, KPMG India",
     focus: "",
     bio: [
       "Works with data centre and enterprise clients on enterprise architecture, mapping the IT and facility estate and shaping modernisation roadmaps.",
