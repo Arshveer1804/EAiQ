@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { EaiqShell } from "@/components/eaiq/EaiqShell";
 import { Challenge, GoToMarket, Opportunity, QuickStart, Solution } from "@/components/eaiq/EaiqLanding";
-import { Packs } from "@/components/eaiq/EaiqPacks";
 
 export const metadata: Metadata = {
-  title: "EAiQ Platform: the agentic layer and its agents",
-  description: "How EAiQ turns signals into decisions, and the agents of the Data Center and Enterprise suites.",
+  title: "EAiQ Platform: the agentic layer for IT assets",
+  description: "Why the layer in the middle matters, how EAiQ fills it, and who it is for.",
 };
 
 export default function PlatformPage() {
@@ -14,9 +13,8 @@ export default function PlatformPage() {
       <QuickStart />
       <Challenge />
       <Opportunity />
-      <GoToMarket />
       <Solution />
-      <Packs />
+      <GoToMarket />
     </EaiqShell>
   );
 }

@@ -31,6 +31,7 @@ import {
 import { Reveal } from "./Reveal";
 import { TalkToExpert } from "./TalkToExpert";
 import { AskHero } from "./AskHero";
+import { NextTab } from "./NextTab";
 import { WatchItThink } from "./WatchItThink";
 import { KeywordStrip } from "./ui";
 
@@ -264,6 +265,12 @@ export function Hero() {
         </div>
         <div className="hidden lg:block lg:pt-6">
           <HeroGraph />
+          <div className="mt-6 flex justify-center">
+            <NextTab />
+          </div>
+        </div>
+        <div className="flex justify-center lg:hidden">
+          <NextTab />
         </div>
       </div>
     </section>
@@ -525,7 +532,7 @@ export function Solution() {
   return (
     <section id="solution" className="eaiq-grid scroll-mt-16 bg-eaiq-navy py-24 text-white">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="05" dark>Meet EAiQ</Kicker>
+        <Kicker n="04" dark>Meet EAiQ</Kicker>
         <Heading dark>An agentic layer converting signals into smart decisions without any blind spot.</Heading>
 
         <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-[1fr_1.6fr_1fr]">
@@ -759,7 +766,7 @@ export function Platform() {
   return (
     <section id="platform" className="scroll-mt-16 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="02">Under the hood · the stack</Kicker>
+        <Kicker n="03">Under the hood · the stack</Kicker>
         <Heading>Five layers, from the portal to the trust controls.</Heading>
 
         <div className="mt-14 space-y-3">
@@ -825,7 +832,7 @@ export function GoToMarket() {
   return (
     <section id="go-to-market" className="scroll-mt-16 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <Kicker n="04">Who it&apos;s for</Kicker>
+        <Kicker n="05">Who it&apos;s for</Kicker>
         <Heading>Tailored value for data center operators and enterprise customers.</Heading>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
@@ -971,7 +978,7 @@ export function EaiqFooter() {
             { href: "/platform/graph-curator", label: "S2 Graph curator" },
             { href: "/features", label: "All features" },
             { href: "/how-it-works", label: "How it works" },
-            { href: "/platform#packs", label: "Meet the agents" },
+            { href: "/how-it-works#packs", label: "Meet the agents" },
           ]} />
           <FooterCol title="Data Center Suite" links={[{ href: "/data-center", label: "Overview" }, ...dc]} />
           <FooterCol title="Enterprise Suite" links={[{ href: "/enterprise", label: "Overview" }, ...ent]} />

@@ -2,15 +2,16 @@ import Link from "next/link";
 import { ArrowRight, Menu } from "lucide-react";
 import { KpmgLogo } from "@/components/ui/KpmgLogo";
 
-const LINKS = [
+export const TABS = [
   { href: "/", label: "Overview" },
   { href: "/platform", label: "The platform" },
   { href: "/how-it-works", label: "How it works" },
+  { href: "/features", label: "Features" },
+  { href: "/knowledge-graph", label: "Knowledge graph" },
   { href: "/data-center", label: "Data center" },
   { href: "/enterprise", label: "Enterprise" },
-  { href: "/knowledge-graph", label: "Knowledge graph" },
-  { href: "/features", label: "Features" },
 ];
+const LINKS = TABS;
 
 /* KPMG is the company, EAiQ the platform: the mark and the product sit side
  * by side at a similar height, separated by a thin rule. */
@@ -42,7 +43,7 @@ export function EaiqHeader() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/platform#packs"
+            href="/how-it-works#packs"
             className="hidden items-center gap-1.5 rounded-lg bg-eaiq-bright px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-eaiq-blue sm:inline-flex"
           >
             Meet the agents
@@ -54,7 +55,7 @@ export function EaiqHeader() {
               <span className="sr-only">Menu</span>
             </summary>
             <div className="absolute right-0 top-12 w-56 rounded-xl border border-white/10 bg-eaiq-navy p-2 shadow-xl">
-              {[...LINKS, { href: "/platform#packs", label: "Meet the agents" }].map((l) => (
+              {[...LINKS, { href: "/how-it-works#packs", label: "Meet the agents" }].map((l) => (
                 <Link key={l.href} href={l.href} className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/10">
                   {l.label}
                 </Link>
