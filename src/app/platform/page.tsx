@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EaiqShell } from "@/components/eaiq/EaiqShell";
-import { Challenge, GoToMarket, Opportunity, QuickStart, Solution, Watch } from "@/components/eaiq/EaiqLanding";
+import { Challenge, GoToMarket, Opportunity, QuickStart, Solution } from "@/components/eaiq/EaiqLanding";
 import { Packs } from "@/components/eaiq/EaiqPacks";
 
 export const metadata: Metadata = {
@@ -16,7 +16,6 @@ export default function PlatformPage() {
       <Opportunity />
       <GoToMarket />
       <Solution />
-      <Watch />
       <Packs />
     </EaiqShell>
   );

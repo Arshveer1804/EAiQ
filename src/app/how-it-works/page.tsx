@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EaiqShell } from "@/components/eaiq/EaiqShell";
-import { HowItWorks, Platform } from "@/components/eaiq/EaiqLanding";
+import { HowItWorks, Platform, Watch } from "@/components/eaiq/EaiqLanding";
 import { Guardrails } from "@/components/eaiq/EaiqPacks";
 
 export const metadata: Metadata = {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function HowItWorksPage() {
   return (
     <EaiqShell>
+      <Watch />
       <HowItWorks />
       <Platform />
       <Guardrails />
