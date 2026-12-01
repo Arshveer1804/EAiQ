@@ -852,7 +852,7 @@ export function GoToMarket() {
                   </div>
                   <div className="mt-auto border-t border-slate-200 pt-4">
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Business model</p>
-                    <p className="mt-1 text-sm font-semibold text-eaiq-blue">{s.model}</p>
+                    <p className="mt-1 min-h-[2.5rem] text-sm font-semibold text-eaiq-blue">{s.model}</p>
                   </div>
                 </div>
               </div>
