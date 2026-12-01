@@ -32,6 +32,7 @@ import { Reveal } from "./Reveal";
 import { TalkToExpert } from "./TalkToExpert";
 import { AskHero } from "./AskHero";
 import { NextTab } from "./NextTab";
+import { NewsTiles } from "./NewsTiles";
 import { WatchItThink } from "./WatchItThink";
 import { KeywordStrip } from "./ui";
 
@@ -1004,6 +1005,7 @@ export function EaiqLanding() {
   return (
     <main>
       <Hero />
+      <NewsTiles />
       <Closing />
     </main>
   );
