@@ -7,10 +7,13 @@ import { CtaLink, Heading, Kicker, PageHero, Takeaway } from "@/components/eaiq/
 import { OntologyExplorer } from "@/components/eaiq/kg/OntologyExplorer";
 import { DOMAINS, FACT_TABLES, NODE_TYPES, ONTOLOGY_STATS as S, type Domain } from "@/data/eaiqOntology";
 import { TRAVERSALS, resolve, scale } from "@/data/eaiqTraversals";
+import { DESIGNED_NODES, GROUPS, type GroupId } from "@/data/eaiqOntologyV3";
+import { ANSWERED, DEFINED } from "@/data/eaiqQuestions";
+import { KgNav } from "@/components/eaiq/kg/KgNav";
 
 export const metadata: Metadata = {
-  title: "EAiQ Knowledge graph — one ontology for the facility and the IT estate",
-  description: "28 node types, 41 relationship types and 17,901 relationships, with traversal paths that answer questions no single tool can.",
+  title: "EAiQ Knowledge graph: one ontology for the facility and the IT estate",
+  description: "28 populated node types, 41 relationship types and 17,901 relationships, plus defined types for trust, people and delivery, and the questions they answer.",
 };
 
 const n = (x: number) => x.toLocaleString("en-IN");
@@ -22,6 +25,7 @@ export default function KnowledgeGraphPage() {
     [`${S.nodeTypes} · ${S.edgeTypes}`, "node types · relationship types"],
     [`${n(S.integrityChecks)} · ${S.violations}`, "integrity checks · violations"],
     ["6.56M", "fact rows hanging off the graph"],
+    [`+${DESIGNED_NODES.length}`, "defined types for trust, people and delivery"],
   ];
   const maxFacts = Math.max(...FACT_TABLES.map((f) => f.rows));
 
@@ -36,10 +40,12 @@ export default function KnowledgeGraphPage() {
       >
         <CtaLink href="#ontology">Explore the ontology</CtaLink>
         <CtaLink href="#traversals" variant="ghost">Walk a traversal</CtaLink>
+        <CtaLink href="/knowledge-graph/questions" variant="ghost">Questions it answers</CtaLink>
       </PageHero>
+      <KgNav current="/knowledge-graph" />
 
       <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-6 px-6 py-8 lg:grid-cols-5">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-6 px-6 py-8 lg:grid-cols-6">
           {stats.map(([big, small]) => (
             <div key={small} className="lg:border-l lg:border-slate-200 lg:pl-6 first:lg:border-0 first:lg:pl-0">
               <p className="text-3xl font-black tracking-tight text-eaiq-kpmg">{big}</p>
@@ -129,10 +135,33 @@ export default function KnowledgeGraphPage() {
         </div>
       </section>
 
-      {/* 04 facts */}
+      {/* 04 questions */}
+      <section className="bg-slate-50 py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Kicker n="04">What it can answer</Kicker>
+          <Heading>{ANSWERED.length} questions answered on the reference dataset, {DEFINED.length} more defined.</Heading>
+          <p className="mt-5 max-w-3xl text-lg text-slate-600">Each one crosses systems that normally never meet, and each result is computed by the engine.</p>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[1, 21, 9].map((id) => {
+              const q = ANSWERED.find((x) => x.id === id)!;
+              return (
+                <Link key={id} href={`/knowledge-graph/questions#q${id}`} className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-lg">
+                  <p className="text-xs font-black uppercase tracking-[0.2em] text-eaiq-bright">Q{id}</p>
+                  <p className="mt-2 text-lg font-black leading-snug text-eaiq-deep">{q.question}</p>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{q.result}</p>
+                  <p className="mt-4 flex items-center gap-1.5 text-sm font-bold text-eaiq-bright">See the question <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></p>
+                </Link>
+              );
+            })}
+          </div>
+          <div className="mt-8"><CtaLink href="/knowledge-graph/questions" variant="solid">All {ANSWERED.length + DEFINED.length} questions</CtaLink></div>
+        </div>
+      </section>
+
+      {/* 05 facts */}
       <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <Kicker n="04">Facts at scale</Kicker>
+          <Kicker n="05">Facts at scale</Kicker>
           <Heading>The graph is the spine. 6.56 million fact rows hang off it.</Heading>
           <p className="mt-5 max-w-3xl text-lg text-slate-600">
             Telemetry, alerts, tickets, billing, pipeline runs and service calls all link back to graph nodes, and roll-ups reconcile to them.
@@ -159,10 +188,39 @@ export default function KnowledgeGraphPage() {
         </div>
       </section>
 
-      {/* 05 trust */}
-      <section className="bg-slate-50 py-24">
+      {/* 06 additions */}
+      <section id="additions" className="scroll-mt-32 bg-slate-50 py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <Kicker n="05">Validated, and honest about limits</Kicker>
+          <Kicker n="06">Defined additions</Kicker>
+          <Heading>{DESIGNED_NODES.length} more types, for trust, people, delivery and depth.</Heading>
+          <p className="mt-5 max-w-3xl text-lg text-slate-600">
+            The 28 types above are populated in the reference dataset. These are defined in the same ontology and filled from a client&apos;s own systems:
+            approvals, on-call, deployments and gates, the 12 estate measures, and more.
+          </p>
+          <div className="mt-12 space-y-8">
+            {(Object.keys(GROUPS) as GroupId[]).map((g) => (
+              <div key={g} className="rounded-2xl border border-slate-200 bg-white p-6" style={{ borderLeftColor: GROUPS[g].color, borderLeftWidth: 4 }}>
+                <p className="text-xl font-black text-eaiq-deep">{GROUPS[g].label}</p>
+                <p className="mt-1 text-sm text-slate-600">{GROUPS[g].blurb}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {DESIGNED_NODES.filter((d) => d.group === g).map((d) => (
+                    <Link key={d.id} href={`/knowledge-graph/ontology/${d.id}`} className="rounded-md bg-violet-50 px-2.5 py-1.5 text-sm font-bold text-violet-700 ring-1 ring-violet-300 hover:bg-white">{d.id}</Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <CtaLink href="/knowledge-graph/trust" variant="solid">Trust and audit</CtaLink>
+            <CtaLink href="/knowledge-graph/coverage" variant="solid">What each feature reads</CtaLink>
+          </div>
+        </div>
+      </section>
+
+      {/* 07 validated */}
+      <section className="bg-white py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Kicker n="07">Validated, and honest about limits</Kicker>
           <Heading>{n(S.integrityChecks)} integrity checks. {S.violations} violations.</Heading>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-white p-6">

@@ -967,6 +967,9 @@ export function EaiqFooter() {
           <FooterCol title="Platform" links={[
             { href: "/platform", label: "The intelligence layer" },
             { href: "/knowledge-graph", label: "Knowledge graph" },
+            { href: "/knowledge-graph/questions", label: "Questions it answers" },
+            { href: "/knowledge-graph/coverage", label: "Feature coverage" },
+            { href: "/knowledge-graph/trust", label: "Trust and audit" },
             { href: "/platform/knowledge", label: "S1 Knowledge" },
             { href: "/platform/graph-curator", label: "S2 Graph curator" },
             { href: "/features", label: "All features" },
