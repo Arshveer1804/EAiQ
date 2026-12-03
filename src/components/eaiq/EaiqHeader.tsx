@@ -13,15 +13,33 @@ export const TABS = [
 ];
 const LINKS = TABS;
 
-/* KPMG is the company, EAiQ the platform: the mark and the product sit side
- * by side at a similar height, separated by a thin rule. */
+/* EAiQ leads, then a thin rule, then the KPMG mark with the Gemini
+ * Enterprise line and its four-colour underline beneath it. */
 function BrandLockup() {
   return (
-    <Link href="/" className="flex items-center gap-3" aria-label="KPMG EAiQ home">
-      <KpmgLogo className="h-7 w-auto shrink-0 text-white" />
-      <span className="h-7 w-px shrink-0 bg-white/25" aria-hidden="true" />
-      <span className="text-[1.7rem] font-extrabold leading-none tracking-tight text-white">
+    <Link href="/" className="flex items-center gap-3 sm:gap-4" aria-label="KPMG EAiQ home">
+      <span className="text-[1.7rem] font-extrabold leading-none tracking-tight text-white sm:text-[2rem]">
         EA<span className="text-eaiq-cyan">i</span>Q
+      </span>
+      <span className="h-10 w-px shrink-0 bg-white/25" aria-hidden="true" />
+      <span className="flex flex-col items-start gap-1">
+        <KpmgLogo className="h-6 w-auto shrink-0 text-white" />
+        <span className="hidden items-center gap-1.5 sm:flex">
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+            <path d="M12 0C12.6 6.6 17.4 11.4 24 12C17.4 12.6 12.6 17.4 12 24C11.4 17.4 6.6 12.6 0 12C6.6 11.4 11.4 6.6 12 0Z" fill="#8b5cf6" />
+          </svg>
+          <span className="flex flex-col">
+            <span className="whitespace-nowrap text-[0.62rem] font-bold uppercase leading-none tracking-[0.04em] text-sky-200">
+              Powered by Google Gemini Enterprise Suite
+            </span>
+            <span className="mt-1 flex h-[2px] w-full" aria-hidden="true">
+              <i className="flex-1 bg-[#4285F4]" />
+              <i className="flex-1 bg-[#EA4335]" />
+              <i className="flex-1 bg-[#FBBC05]" />
+              <i className="flex-1 bg-[#34A853]" />
+            </span>
+          </span>
+        </span>
       </span>
     </Link>
   );
