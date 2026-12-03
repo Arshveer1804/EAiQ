@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { ArrowRight, Menu } from "lucide-react";
 import { KpmgLogo } from "@/components/ui/KpmgLogo";
+import { HeaderNav } from "./HeaderNav";
 
 export const TABS = [
-  { href: "/", label: "Overview" },
-  { href: "/platform", label: "The platform" },
+  { href: "/", label: "Home" },
+  { href: "/platform", label: "Platform" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/features", label: "Features" },
   { href: "/knowledge-graph", label: "Knowledge graph" },
   { href: "/data-center", label: "Data center" },
   { href: "/enterprise", label: "Enterprise" },
+  { href: "https://knexus-marketplace.vercel.app/agents/aiops-sentry/console/dashboard", label: "AIOps & SRE" },
 ];
 const LINKS = TABS;
 
@@ -51,18 +53,12 @@ export function EaiqHeader() {
       <div className="flex items-center justify-between gap-6 py-3 pl-4 pr-6 sm:pl-6">
         <BrandLockup />
 
-        <nav className="hidden items-center gap-6 lg:flex">
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="text-sm font-semibold text-slate-300 transition-colors hover:text-white">
-              {l.label}
-            </Link>
-          ))}
-        </nav>
+        <HeaderNav links={LINKS} />
 
         <div className="flex items-center gap-2">
           <Link
             href="/how-it-works#packs"
-            className="hidden items-center gap-1.5 rounded-lg bg-eaiq-bright px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-eaiq-blue sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-white px-5 py-2 text-sm font-bold text-eaiq-blue shadow-sm transition-colors hover:bg-slate-100 sm:inline-flex"
           >
             Meet the agents
             <ArrowRight className="h-3.5 w-3.5" />
