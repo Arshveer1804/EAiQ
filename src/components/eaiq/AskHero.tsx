@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, ChevronRight, Cog, Search, Sparkles, UserCheck, X } from "lucide-react";
+import { ArrowRight, ChevronRight, ChevronsRight, Cog, Hexagon, Network, Search, SearchCode, Sparkles, UserCheck, X } from "lucide-react";
 import { QUESTIONS, type Detail, type Ref, type Tone } from "./askAnswers";
 
 const DOT: Record<Tone, string> = {
@@ -11,6 +11,38 @@ const DOT: Record<Tone, string> = {
   green: "bg-emerald-400",
   info: "bg-eaiq-cyan",
 };
+
+const STACK: { name: string; icon: React.ReactNode }[] = [
+  {
+    name: "Google Cloud",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+        <path d="M14.9 7.6l1.6-1.6.1-.7A8.3 8.3 0 0 0 3.2 9.4l.6-.1 3.2-.5.2-.3a4.7 4.7 0 0 1 6.4-.9z" fill="#EA4335" />
+        <path d="M19.4 9.4a8.3 8.3 0 0 0-2.8-4.1l-2.2 2.2a4.6 4.6 0 0 1 1.7 3.7v.4a2.3 2.3 0 0 1 0 4.6h-4.1l-.4.4v2.5l.4.4h4.1a5.4 5.4 0 0 0 3.3-10.1z" fill="#4285F4" />
+        <path d="M7.9 19.5H12v-3.3H7.9a2.3 2.3 0 0 1-.9-.2l-.6.2-1.7 1.6-.1.6a5.4 5.4 0 0 0 3.3 1.1z" fill="#34A853" />
+        <path d="M7.9 8.8a5.4 5.4 0 0 0-3.3 9.6L7 16a2.3 2.3 0 1 1 3-3l2.4-2.4a5.4 5.4 0 0 0-4.5-1.8z" fill="#FBBC05" />
+      </svg>
+    ),
+  },
+  { name: "Google ADK", icon: <Hexagon className="h-5 w-5 fill-sky-300/30 text-sky-300" /> },
+  { name: "Knowledge Catalog", icon: <Network className="h-5 w-5 text-sky-300" /> },
+  { name: "Cloud Run", icon: <ChevronsRight className="h-5 w-5 text-sky-300" /> },
+  {
+    name: "Gemini",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+        <defs>
+          <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#4285F4" />
+            <stop offset="1" stopColor="#a855f7" />
+          </linearGradient>
+        </defs>
+        <path d="M12 0C12.6 6.6 17.4 11.4 24 12C17.4 12.6 12.6 17.4 12 24C11.4 17.4 6.6 12.6 0 12C6.6 11.4 11.4 6.6 12 0Z" fill="url(#gem)" />
+      </svg>
+    ),
+  },
+  { name: "BigQuery", icon: <SearchCode className="h-5 w-5 text-sky-300" /> },
+];
 
 function RefChip({ r, onClick, active }: { r: Ref; onClick: () => void; active?: boolean }) {
   return (
@@ -35,7 +67,6 @@ export function AskHero() {
   const [active, setActive] = useState<number | null>(null);
   // The answer box stays hidden until someone picks or asks a question.
   const [asked, setAsked] = useState(false);
-  const [list, setList] = useState(false);
   // The drill-down path below the answer: [] = Level 1, [a] = Level 2, [a, b] = Level 3.
   const [trail, setTrail] = useState<Ref[]>([]);
 
@@ -102,50 +133,13 @@ export function AskHero() {
         </button>
       </form>
 
-      <div className="mt-3 overflow-hidden rounded-xl border border-white/15 bg-white/[0.04]">
-        <button
-          type="button"
-          onClick={() => setList((v) => !v)}
-          aria-expanded={list}
-          className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-slate-200 hover:bg-white/[0.05]"
-        >
-          Suggested questions
-          <span className="text-xs font-medium text-slate-400">· {QUESTIONS.length}</span>
-          <ChevronDown className={`ml-auto h-4 w-4 text-slate-400 transition-transform ${list ? "rotate-180" : ""}`} />
-        </button>
-        {list && (
-          <div className="grid border-t border-white/10 sm:grid-cols-2 sm:divide-x sm:divide-white/10">
-            {(["dc", "ent"] as const).map((pk) => (
-              <div key={pk} className="py-1.5">
-                <p className="px-4 pb-1 pt-1.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-slate-400">
-                  {pk === "dc" ? "Data Center" : "Enterprise"}
-                </p>
-                <ul>
-                  {QUESTIONS.map((q, i) =>
-                    q.pack !== pk ? null : (
-                      <li key={q.q}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setText(q.q);
-                            choose(i);
-                          }}
-                          className={`group flex w-full items-center gap-2.5 px-4 py-1.5 text-left text-[13px] transition-colors ${
-                            active === i ? "bg-eaiq-cyan/15 text-white" : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
-                          }`}
-                        >
-                          <i aria-hidden="true" className={`h-1 w-1 flex-shrink-0 rounded-full ${pk === "dc" ? "bg-eaiq-cyan" : "bg-emerald-300"}`} />
-                          <span className="flex-1">{q.q}</span>
-                          <ChevronRight className="h-3.5 w-3.5 flex-shrink-0 text-slate-500 opacity-0 transition-opacity group-hover:opacity-100" />
-                        </button>
-                      </li>
-                    ),
-                  )}
-                </ul>
-              </div>
-            ))}
+      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+        {STACK.map((t) => (
+          <div key={t.name} className="flex items-center gap-3 rounded-xl border border-white/15 bg-eaiq-blue/30 px-3 py-2.5">
+            <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10">{t.icon}</span>
+            <span className="text-sm font-bold text-white">{t.name}</span>
           </div>
-        )}
+        ))}
       </div>
 
       {asked && (
@@ -248,7 +242,7 @@ export function AskHero() {
           </>
         ) : (
           <p className="pr-8 text-sm text-slate-300">
-            Each answer is computed by an engine and grounded in the knowledge graph — not guessed. Pick a question above, or try “tenant”, “battery”, “stranded”, “fix first”, “applications”, “inventory” or “compliance”.
+            Each answer is computed by an engine and grounded in the knowledge graph — not guessed. Try “tenant”, “battery”, “stranded”, “fix first”, “applications”, “inventory” or “compliance”.
           </p>
         )}
       </div>
