@@ -103,6 +103,7 @@ function Elevation({ r }: { r: ProRack }) {
 
 export function TwinDetail() {
   const [site, setSite] = useState<SiteId>("mum1");
+  const [built, setBuilt] = useState<SiteId[]>(["mum1"]);
   const L = LAYOUTS[site];
   const PRO_RACKS = L.racks;
   const [level, setLevel] = useState<Level>("hall");
@@ -158,7 +159,7 @@ export function TwinDetail() {
         <span className="h-5 w-px bg-white/15" />
         <p className="text-sm font-bold">EAiQ · Facility Digital Twin</p>
         <div className="flex rounded-full border border-white/15 bg-white/[0.04] p-0.5 text-xs font-semibold">
-          {SITE_ORDER.map((id) => (
+          {SITE_ORDER.filter((id) => built.includes(id)).map((id) => (
             <button key={id} type="button" onClick={() => { setSite(id); setSel(DEFAULT_RACK[id]); setSensor(null); setLevel("hall"); setView("hall"); setNonce((n) => n + 1); }} className={`rounded-full px-3 py-1 ${site === id ? "bg-cyan-400/20 text-white" : "text-slate-300 hover:text-white"}`}>
               {LAYOUTS[id].site}
             </button>
@@ -172,7 +173,7 @@ export function TwinDetail() {
             </button>
           ))}
         </div>
-        <IngestTwin onCreate={(id) => { setSite(id); setSel(DEFAULT_RACK[id]); setSensor(null); setLevel("hall"); setView("hall"); setNonce((n) => n + 1); }} />
+        <IngestTwin onCreate={(id) => { setBuilt((b) => (b.includes(id) ? b : [...b, id])); setSite(id); setSel(DEFAULT_RACK[id]); setSensor(null); setLevel("hall"); setView("hall"); setNonce((n) => n + 1); }} />
         <span className="flex items-center gap-1.5 text-xs text-slate-400"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> Twin synced 09:41 IST</span>
       </div>
 
