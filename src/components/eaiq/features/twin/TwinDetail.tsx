@@ -87,7 +87,7 @@ function Elevation({ r }: { r: ProRack }) {
 
 export function TwinDetail() {
   const [level, setLevel] = useState<Level>("hall");
-  const [overlay, setOverlay] = useState<ProOverlay>("thermal");
+  const [overlay, setOverlay] = useState<ProOverlay>("power");
   const [view, setView] = useState<ProView>("hall");
   const [nonce, setNonce] = useState(0);
   const [sel, setSel] = useState("C07");
@@ -119,6 +119,9 @@ export function TwinDetail() {
     return {
       it, design, coolCap, uUsed, uTotal, hot, rciHi, pue, stranded, exposure,
       daysFull, single: live.filter((x) => x.feed === "B").length,
+      near: live.filter((x) => (x.used * g) / x.budget >= 0.85).length,
+      empty: PRO_RACKS.filter((x) => !x.tenant).length,
+      budget: live.reduce((a, x) => a + x.budget, 0),
       energy: Math.round((it * pue * 24 * 8.4) / 1000), // ₹ thousand per day at ₹8.4/kWh
       carbon: +((it * pue * 24 * 0.71) / 1000).toFixed(1), // tCO2e/day, India grid
     };
@@ -189,7 +192,7 @@ export function TwinDetail() {
             {level === "hall" && (
               <div className="pointer-events-none absolute bottom-4 right-4 flex flex-wrap justify-end gap-3 rounded-md bg-black/40 px-3 py-1.5 text-[10px] text-slate-300 backdrop-blur">
                 {overlay === "tenant" ? (
-                  TENANTS.map((t) => <span key={t.name} className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm" style={{ background: t.color }} /> {t.name.split(" ")[0]} · {t.sla}</span>)
+                  TENANTS.map((t) => <span key={t.name} className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm" style={{ background: t.color }} /> {t.name.replace("Tenant ", "")} · {t.sla}</span>)
                 ) : overlay === "failure" ? (
                   <>
                     <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-red-500" /> Loses power</span>
@@ -272,6 +275,19 @@ export function TwinDetail() {
             </div>
           )}
 
+          <div className="cx-panel">
+            <p className="cx-label mb-3">Hall 3 at a glance</p>
+            <div className="mb-3">
+              <div className="mb-1 flex justify-between text-xs"><span className="text-slate-400">Power used</span><span className="font-semibold">{k.it} / {k.budget} kW</span></div>
+              <div className="h-1.5 rounded-full bg-white/10"><div className="h-full rounded-full bg-eaiq-cyan" style={{ width: `${Math.min(100, (k.it / k.budget) * 100)}%` }} /></div>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-center">
+              {[[k.near, "near budget"], [k.hot, "hot spots"], [k.empty, "empty"], [k.single, "single-feed"]].map(([v, l]) => (
+                <div key={l as string} className="rounded-lg bg-white/[0.04] py-2"><p className="text-lg font-black">{v}</p><p className="text-[0.65rem] text-slate-400">{l}</p></div>
+              ))}
+            </div>
+          </div>
+
           <div className="cx-panel space-y-3">
             <p className="cx-label">Facility health</p>
             <div className="grid grid-cols-3 gap-2 text-center">
@@ -315,7 +331,7 @@ export function TwinDetail() {
 
           <div className="cx-panel space-y-2 text-[12px]">
             <p className="cx-label flex items-center gap-1.5"><Gauge className="h-3.5 w-3.5" /> Business impact</p>
-            <div className="flex justify-between"><span className="text-slate-400">₹ at risk now</span><span className="font-semibold text-amber-200">{failed ? `₹${Math.round(k.exposure)} lakh` : "₹1,840 lakh across 4 tenants"}</span></div>
+            <div className="flex justify-between"><span className="text-slate-400">₹ at risk now</span><span className="font-semibold text-amber-200">{failed ? `₹${Math.round(k.exposure)} lakh` : `₹${Math.round(PRO_RACKS.reduce((a, x) => a + x.exposureLakh, 0)).toLocaleString("en-IN")} lakh across 4 tenants`}</span></div>
             <div className="flex justify-between"><span className="text-slate-400">Days until power full</span><span className="font-semibold">{k.daysFull} days</span></div>
             <div className="flex justify-between"><span className="text-slate-400">Energy cost today</span><span className="font-semibold">₹{k.energy.toLocaleString("en-IN")}k</span></div>
             <div className="flex justify-between"><span className="text-slate-400">Carbon today</span><span className="font-semibold">{k.carbon} tCO₂e</span></div>

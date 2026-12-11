@@ -34,10 +34,10 @@ export const U_TOTAL = 42;
 export const TILE_KG = 1360; // floor rating per cabinet footprint
 
 export const TENANTS: { name: string; sla: ProRack["sla"]; color: string; lakhPerKw: number }[] = [
-  { name: "Bharat Financial Network", sla: "Platinum", color: "#38bdf8", lakhPerKw: 2.1 },
-  { name: "Setu Payments", sla: "Platinum", color: "#a78bfa", lakhPerKw: 1.8 },
-  { name: "Aarav Cloud Services", sla: "Gold", color: "#34d399", lakhPerKw: 1.1 },
-  { name: "Nimbus Software", sla: "Silver", color: "#fbbf24", lakhPerKw: 0.7 },
+  { name: "Tenant Alpha", sla: "Platinum", color: "#38bdf8", lakhPerKw: 2.1 },
+  { name: "Tenant Delta", sla: "Gold", color: "#a78bfa", lakhPerKw: 1.8 },
+  { name: "Tenant Kappa (BFSI)", sla: "Platinum", color: "#34d399", lakhPerKw: 1.1 },
+  { name: "Tenant Beta", sla: "Silver", color: "#fbbf24", lakhPerKw: 0.7 },
 ];
 
 function seed(r: number, c: number, k = 0) {
