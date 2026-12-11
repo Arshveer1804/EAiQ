@@ -2,8 +2,8 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { ArrowLeft, Building2, Cable, Layers, Radio, Thermometer, Wind, Zap, Box, Network, Users, Weight, AlertTriangle } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Maximize2, Minimize2, ArrowLeft, Building2, Cable, Layers, Radio, Thermometer, Wind, Zap, Box, Network, Users, Weight, AlertTriangle } from "lucide-react";
 import { DEFAULT_RACK, LAYOUTS, SITE_ORDER, TENANTS, TILE_KG, U_TOTAL, growth, type Device, type Level, type ProOverlay, type ProRack, type SiteId } from "./data";
 import type { ProView } from "./TwinPro3D";
 import IngestTwin from "./IngestTwin";
@@ -148,6 +148,19 @@ export function TwinDetail() {
   }, [g, failed, L, PRO_RACKS]);
 
   const [pop, setPop] = useState<ProOverlay | null>(null);
+  const [full, setFull] = useState(false);
+  const scrollY = useRef(0);
+  useEffect(() => {
+    if (!full) {
+      const y = scrollY.current;
+      requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: y })));
+      return;
+    }
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setFull(false);
+    window.addEventListener("keydown", esc);
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", esc); document.body.style.overflow = ""; };
+  }, [full]);
   const [focusId, setFocusId] = useState<string | null>(null);
   const insight = useMemo(() => {
     if (!pop) return null;
@@ -196,8 +209,8 @@ export function TwinDetail() {
         <span className="flex items-center gap-1.5 text-xs text-slate-400"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> Twin synced 09:41 IST</span>
       </div>
 
-      <div className="grid gap-4 p-4 xl:grid-cols-[1fr_340px]">
-        <div className="space-y-3">
+      <div className="grid gap-4 p-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-3">
           {/* overlay bar */}
           {level === "hall" && (
             <div className="flex flex-wrap items-center gap-1.5">
@@ -212,7 +225,7 @@ export function TwinDetail() {
             </div>
           )}
 
-          <div className="relative h-[620px] overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#050b1c] shadow-[0_0_60px_rgba(34,211,238,0.08)]">
+          <div className={`${full ? "fixed inset-0 z-[90] h-screen rounded-none" : "relative h-[620px] w-full rounded-2xl"} min-w-0 overflow-hidden border border-cyan-400/20 bg-[#050b1c] shadow-[0_0_60px_rgba(34,211,238,0.08)]`}>
             <TwinPro3D
               layout={L} overlay={overlay} g={g} failed={failed} level={level} view={view} viewNonce={nonce}
               selected={sel} onSelect={setSel} onEnterHall={() => { setLevel("hall"); setNonce((n) => n + 1); }}
@@ -242,6 +255,9 @@ export function TwinDetail() {
                 </button>
               </div>
             )}
+            <button type="button" onClick={() => { if (!full) scrollY.current = window.scrollY; setFull((v) => !v); }} className="absolute bottom-12 right-4 z-20 flex items-center gap-1.5 rounded-full border border-cyan-300/60 bg-cyan-400/15 px-3 py-1.5 text-xs font-semibold text-cyan-50 backdrop-blur hover:bg-cyan-400/30">
+              {full ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />} {full ? "Exit full view (Esc)" : "Expand view"}
+            </button>
             {/* HUD corners */}
             <div className="pointer-events-none absolute inset-3 rounded-xl border border-cyan-400/10" />
             {level === "hall" && (
@@ -293,6 +309,50 @@ export function TwinDetail() {
             <div className="mt-1 flex justify-between text-[10px] text-slate-500">
               <span>24 h ago</span><span>Now</span><span>+30 d</span><span>+60 d</span>
               <span className={k.daysFull <= 90 ? "font-bold text-amber-300" : ""}>+90 d{k.daysFull <= 90 ? ` · power full in ${k.daysFull} d` : ""}</span>
+            </div>
+          </div>
+
+          {/* key stats */}
+          <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+            <div className="cx-panel">
+              <p className="cx-label mb-3">Efficiency</p>
+              <Tiles items={[[k.pue.toFixed(2), "PUE"], [L.cooling === "liquid" ? "0.31" : L.cooling === "inrow" ? "0.88" : "1.42", "WUE · L/kWh"], [L.cooling === "liquid" ? "0.81" : L.cooling === "inrow" ? "0.89" : "0.94", "CUE"], [`${k.carbon}`, "tCO₂e today"]]} />
+              <div className="mt-3"><Spark data={series(k.pue, 0.025)} /><p className="text-[0.65rem] text-slate-400">PUE · last 24 h</p></div>
+            </div>
+
+            <div className="cx-panel md:row-span-2">
+              <p className="cx-label mb-3">Capacity</p>
+              <div className="min-w-0 space-y-3">
+                <Meter label="IT power" used={k.it} total={k.design} unit="kW" />
+                <Meter label="Cooling" used={Math.round(k.it * 1.05)} total={k.coolCap} unit="kW" />
+                <Meter label="Space" used={k.uUsed} total={k.uTotal} unit="U" />
+              </div>
+              <Tiles items={[[k.stranded, "kW stranded"], [k.daysFull, "days to power full"]]} />
+            </div>
+
+            <div className="cx-panel">
+              <p className="cx-label mb-3">Thermal</p>
+              <Tiles items={[[`${k.rciHi}%`, "RCI-HI"], ["96%", "RTI"], [k.hot, "hot spots"], ["27 °C", "inlet limit"]]} />
+            </div>
+
+            <div className="cx-panel">
+              <p className="cx-label">Resilience</p>
+              <dl className="mt-3 space-y-2.5 text-sm">
+                <Row k="UPS" v={failed ? "N · UPS-2 down" : "2N"} tone={failed ? "text-red-300" : undefined} />
+                <Row k="Chillers" v="N+1" />
+                <Row k="Generators" v="N+1" />
+                <Row k="Generator fuel" v="38 h" />
+                <Row k="UPS-2 battery" v="7.6 min" tone="text-amber-200" />
+              </dl>
+            </div>
+
+            <div className="cx-panel">
+              <p className="cx-label">Business impact</p>
+              <dl className="mt-3 space-y-2.5 text-sm">
+                <Row k="₹ at risk" v={failed ? `₹${Math.round(k.exposure).toLocaleString("en-IN")} lakh` : `₹${Math.round(PRO_RACKS.reduce((a, x) => a + x.exposureLakh, 0)).toLocaleString("en-IN")} lakh`} />
+                <Row k="Tenants" v="4" />
+                <Row k="Energy cost today" v={`₹${k.energy.toLocaleString("en-IN")}k`} />
+              </dl>
             </div>
           </div>
         </div>
@@ -353,46 +413,6 @@ export function TwinDetail() {
             <Tiles items={[[k.near, "near budget"], [k.hot, "hot spots"], [k.empty, "empty"], [k.single, "single-feed"]]} />
           </div>
 
-          <div className="cx-panel">
-            <p className="cx-label mb-3">Efficiency</p>
-            <Tiles items={[[k.pue.toFixed(2), "PUE"], [L.cooling === "liquid" ? "0.31" : L.cooling === "inrow" ? "0.88" : "1.42", "WUE · L/kWh"], [L.cooling === "liquid" ? "0.81" : L.cooling === "inrow" ? "0.89" : "0.94", "CUE"], [`${k.carbon}`, "tCO₂e today"]]} />
-            <div className="mt-3"><Spark data={series(k.pue, 0.025)} /><p className="text-[0.65rem] text-slate-400">PUE · last 24 h</p></div>
-          </div>
-
-          <div className="cx-panel">
-            <p className="cx-label mb-3">Capacity</p>
-            <div className="space-y-3">
-              <Meter label="IT power" used={k.it} total={k.design} unit="kW" />
-              <Meter label="Cooling" used={Math.round(k.it * 1.05)} total={k.coolCap} unit="kW" />
-              <Meter label="Space" used={k.uUsed} total={k.uTotal} unit="U" />
-            </div>
-            <Tiles items={[[k.stranded, "kW stranded"], [k.daysFull, "days to power full"]]} />
-          </div>
-
-          <div className="cx-panel">
-            <p className="cx-label mb-3">Thermal</p>
-            <Tiles items={[[`${k.rciHi}%`, "RCI-HI"], ["96%", "RTI"], [k.hot, "hot spots"], ["27 °C", "inlet limit"]]} />
-          </div>
-
-          <div className="cx-panel">
-            <p className="cx-label">Resilience</p>
-            <dl className="mt-3 space-y-2.5 text-sm">
-              <Row k="UPS" v={failed ? "N · UPS-2 down" : "2N"} tone={failed ? "text-red-300" : undefined} />
-              <Row k="Chillers" v="N+1" />
-              <Row k="Generators" v="N+1" />
-              <Row k="Generator fuel" v="38 h" />
-              <Row k="UPS-2 battery" v="7.6 min" tone="text-amber-200" />
-            </dl>
-          </div>
-
-          <div className="cx-panel">
-            <p className="cx-label">Business impact</p>
-            <dl className="mt-3 space-y-2.5 text-sm">
-              <Row k="₹ at risk" v={failed ? `₹${Math.round(k.exposure).toLocaleString("en-IN")} lakh` : `₹${Math.round(PRO_RACKS.reduce((a, x) => a + x.exposureLakh, 0)).toLocaleString("en-IN")} lakh`} />
-              <Row k="Tenants" v="4" />
-              <Row k="Energy cost today" v={`₹${k.energy.toLocaleString("en-IN")}k`} />
-            </dl>
-          </div>
         </div>
       </div>
     </div>
