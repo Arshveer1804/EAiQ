@@ -38,14 +38,28 @@ export function proColor(r: ProRack, o: ProOverlay, g: number): THREE.Color | nu
   }
 }
 
+export function flagged(r: ProRack, o: ProOverlay, g: number): boolean {
+  if (!r.tenant || r.reserved) return false;
+  switch (o) {
+    case "power": return (r.used * g) / r.budget >= 0.85;
+    case "thermal":
+    case "airflow": return r.inlet >= 26.5;
+    case "space": return r.uUsed / U_TOTAL >= 0.8;
+    case "weight": return r.weight / TILE_KG >= 0.8;
+    case "ports": return r.copperFree + r.fibreFree <= 14;
+    case "tenant": return true;
+    case "failure": return r.feed === "B";
+  }
+}
+
 function rowSpans(L: Layout) {
   return L.rows.map((rd) => ({ ...rd, xa: rd.x0 - 0.4, xb: rd.x0 + (rd.count - 1) * rd.pitch + 0.4 }));
 }
 
 /* ───────────── rack ───────────── */
 
-function Rack({ r, overlay, g, liquid, selected, hovered, onHover, onSelect }: {
-  r: ProRack; overlay: ProOverlay; g: number; liquid: boolean; selected: boolean; hovered: boolean;
+function Rack({ r, overlay, g, liquid, selected, hovered, onHover, onSelect, dim }: {
+  r: ProRack; overlay: ProOverlay; g: number; liquid: boolean; selected: boolean; hovered: boolean; dim: boolean;
   onHover: (id: string | null) => void; onSelect: (id: string) => void;
 }) {
   const color = proColor(r, overlay, g);
@@ -71,10 +85,17 @@ function Rack({ r, overlay, g, liquid, selected, hovered, onHover, onSelect }: {
     <group position={[r.x, lift, r.z]} {...events}>
       <mesh position={[0, RACK_H / 2, 0]} castShadow>
         <boxGeometry args={[RACK_W, RACK_H, RACK_D]} />
-        <meshStandardMaterial color={color ? (selected ? "#33476f" : "#1c2742") : "#0f172a"} metalness={0.5} roughness={0.4} transparent={!color} opacity={color ? 1 : 0.18} />
-        <Edges color={selected ? "#ffffff" : color ? "#22d3ee" : "#334155"} threshold={15} />
+        <meshStandardMaterial color={color ? (selected ? "#33476f" : "#1c2742") : "#0f172a"} metalness={0.5} roughness={0.4} transparent={!color || dim} opacity={!color ? 0.18 : dim ? 0.28 : 1} />
+        <Edges color={selected ? "#ffffff" : dim ? "#1e3a4f" : color ? "#22d3ee" : "#334155"} threshold={15} />
       </mesh>
-      {color && (
+      {color && !dim && <Extras r={r} overlay={overlay} color={color} />}
+      {color && dim && (
+        <mesh position={[0, RACK_H + 0.006, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[RACK_W - 0.06, RACK_D - 0.06]} />
+          <meshBasicMaterial color={color} transparent opacity={0.18} />
+        </mesh>
+      )}
+      {color && !dim && (
         <>
           <mesh position={[0, RACK_H / 2, front]} rotation={rot}>
             <planeGeometry args={[RACK_W - 0.08, RACK_H - 0.12]} />
@@ -111,6 +132,82 @@ function Rack({ r, overlay, g, liquid, selected, hovered, onHover, onSelect }: {
           </div>
         </Html>
       )}
+    </group>
+  );
+}
+
+/* per-overlay visual on a rack (not dimmed) */
+function Extras({ r, overlay, color }: { r: ProRack; overlay: ProOverlay; color: THREE.Color }) {
+  const ring = useRef<THREE.MeshBasicMaterial>(null);
+  useFrame(({ clock }) => { if (ring.current) ring.current.opacity = 0.55 + Math.sin(clock.elapsedTime * 4) * 0.3; });
+  if (overlay === "space") {
+    const f = r.uUsed / U_TOTAL;
+    return (
+      <group position={[RACK_W / 2 + 0.035, 0, 0]}>
+        <mesh position={[0, RACK_H / 2, 0]}><boxGeometry args={[0.03, RACK_H, 0.3]} /><meshBasicMaterial color="#0b1a2e" transparent opacity={0.6} /></mesh>
+        <mesh position={[0, (RACK_H * f) / 2, 0]}><boxGeometry args={[0.045, RACK_H * f, 0.32]} /><meshBasicMaterial color={color} toneMapped={false} /></mesh>
+      </group>
+    );
+  }
+  if (overlay === "weight") {
+    const w = r.weight / TILE_KG;
+    if (w < 0.65) return null;
+    return (
+      <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.62, 0.74, 40]} />
+        <meshBasicMaterial ref={ring} color={w >= 0.8 ? "#ef4444" : "#f59e0b"} transparent toneMapped={false} />
+      </mesh>
+    );
+  }
+  if (overlay === "ports") {
+    const free = r.copperFree + r.fibreFree;
+    if (free > 14) return null;
+    return (
+      <group position={[0, RACK_H + 0.12, 0]}>
+        {[-0.16, 0, 0.16].map((x) => (
+          <mesh key={x} position={[x, 0, 0]}><sphereGeometry args={[0.055, 12, 12]} /><meshBasicMaterial color={free <= 8 ? "#38bdf8" : "#7dd3fc"} toneMapped={false} /></mesh>
+        ))}
+      </group>
+    );
+  }
+  if (overlay === "tenant") {
+    const h = [RACK_W / 2 + 0.04, RACK_D / 2 + 0.04];
+    return <Line points={[[-h[0], 0.03, -h[1]], [h[0], 0.03, -h[1]], [h[0], 0.03, h[1]], [-h[0], 0.03, h[1]], [-h[0], 0.03, -h[1]]]} color={color} lineWidth={2.5} />;
+  }
+  return null;
+}
+
+/* highlighted cabinet: pulsing floor ring, light beam and value tag */
+function Beacon({ r, text }: { r: ProRack; text: string }) {
+  const ring = useRef<THREE.Mesh>(null);
+  const beam = useRef<THREE.MeshBasicMaterial>(null);
+  useFrame(({ clock }) => {
+    const t = (clock.elapsedTime % 1.6) / 1.6;
+    if (ring.current) {
+      ring.current.scale.setScalar(0.8 + t * 1.4);
+      (ring.current.material as THREE.MeshBasicMaterial).opacity = 1 - t;
+    }
+    if (beam.current) beam.current.opacity = 0.22 + Math.sin(clock.elapsedTime * 3) * 0.08;
+  });
+  return (
+    <group position={[r.x, 0, r.z]}>
+      <mesh ref={ring} position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.7, 0.8, 48]} />
+        <meshBasicMaterial color="#fbbf24" transparent toneMapped={false} depthWrite={false} />
+      </mesh>
+      <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.66, 0.72, 48]} />
+        <meshBasicMaterial color="#fbbf24" toneMapped={false} />
+      </mesh>
+      <mesh position={[0, RACK_H + 1.3, 0]}>
+        <cylinderGeometry args={[0.05, 0.3, 2.6, 24, 1, true]} />
+        <meshBasicMaterial ref={beam} color="#fde68a" transparent depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
+      </mesh>
+      <Html position={[0, RACK_H + 2.75, 0]} center distanceFactor={9} zIndexRange={[30, 0]}>
+        <div className="pointer-events-none whitespace-nowrap rounded-md border border-amber-300/70 bg-[#1a1204]/90 px-2.5 py-1 text-[12px] font-bold text-amber-100 shadow-[0_0_20px_rgba(251,191,36,0.5)]">
+          ⚠ {r.id} · {text}
+        </div>
+      </Html>
     </group>
   );
 }
@@ -335,7 +432,8 @@ function FlowLine({ points, color, speed, width = 1.4, dashed = true }: { points
   return <Line ref={ref} points={points} color={color} lineWidth={width} dashed={dashed} dashSize={0.25} gapSize={0.18} transparent opacity={0.95} toneMapped={false} />;
 }
 
-function Overhead({ L, failed, cables }: { L: Layout; failed: boolean; cables: boolean }) {
+function Overhead({ L, failed, cables, boost = false }: { L: Layout; failed: boolean; cables: boolean; boost?: boolean }) {
+  const bw = boost ? 5 : 2.4;
   const [W, D] = L.floor;
   const spans = rowSpans(L);
   const zs = spans.map((s) => s.z);
@@ -381,13 +479,13 @@ function Overhead({ L, failed, cables }: { L: Layout; failed: boolean; cables: b
                 ))}
               </>
             )}
-            <FlowLine points={[[rd.xa, 2.48, rd.z - 0.32], [rd.xb, 2.48, rd.z - 0.32]]} color="#3b82f6" speed={1.4} width={2.4} />
-            <FlowLine points={[[rd.xa, 2.48, rd.z + 0.32], [rd.xb, 2.48, rd.z + 0.32]]} color={bCol} speed={failed ? 0 : 1.4} width={2.4} dashed={!failed} />
+            <FlowLine points={[[rd.xa, 2.48, rd.z - 0.32], [rd.xb, 2.48, rd.z - 0.32]]} color="#3b82f6" speed={boost ? 2.6 : 1.4} width={bw} />
+            <FlowLine points={[[rd.xa, 2.48, rd.z + 0.32], [rd.xb, 2.48, rd.z + 0.32]]} color={bCol} speed={failed ? 0 : boost ? 2.6 : 1.4} width={bw} dashed={!failed} />
           </group>
         );
       })}
-      <FlowLine points={[[aX, 1.9, L.upsZ], [aX, 2.48, L.upsZ], [aX, 2.48, zMin - 0.3]]} color="#3b82f6" speed={1.4} width={2.4} />
-      <FlowLine points={[[bX, 1.9, L.upsZ], [bX, 2.48, L.upsZ], [bX, 2.48, zMin + 0.3]]} color={bCol} speed={failed ? 0 : 1.4} width={2.4} dashed={!failed} />
+      <FlowLine points={[[aX, 1.9, L.upsZ], [aX, 2.48, L.upsZ], [aX, 2.48, zMin - 0.3]]} color="#3b82f6" speed={boost ? 2.6 : 1.4} width={bw} />
+      <FlowLine points={[[bX, 1.9, L.upsZ], [bX, 2.48, L.upsZ], [bX, 2.48, zMin + 0.3]]} color={bCol} speed={failed ? 0 : boost ? 2.6 : 1.4} width={bw} dashed={!failed} />
     </group>
   );
 }
@@ -476,14 +574,14 @@ function Sweep({ nonce, L }: { nonce: number; L: Layout }) {
     const m = ref.current;
     if (!m) return;
     if (start.current < 0) start.current = clock.elapsedTime;
-    const k = (clock.elapsedTime - start.current) / 1.4;
+    const k = (clock.elapsedTime - start.current) / 1.1;
     m.visible = k < 1;
     m.position.z = -D / 2 + k * D;
   });
   return (
     <mesh ref={ref} position={[0, 1.4, -D / 2]}>
       <boxGeometry args={[W, 2.8, 0.05]} />
-      <meshBasicMaterial color="#22d3ee" transparent opacity={0.12} depthWrite={false} toneMapped={false} />
+      <meshBasicMaterial color="#22d3ee" transparent opacity={0.28} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
     </mesh>
   );
 }
@@ -634,14 +732,14 @@ function cams(L: Layout) {
   };
 }
 
-function Rig({ L, k, nonce }: { L: Layout; k: "hall" | "top" | "aisle" | "site"; nonce: string }) {
+function Rig({ L, k, nonce, focus }: { L: Layout; k: "hall" | "top" | "aisle" | "site"; nonce: string; focus: ProRack | null }) {
   const settled = useRef(false);
   const last = useRef("");
   const C2 = useMemo(() => cams(L), [L]);
   useFrame(({ camera, controls }) => {
     if (last.current !== nonce) { settled.current = false; last.current = nonce; }
     if (settled.current) return;
-    const c = C2[k];
+    const c = focus ? { pos: new THREE.Vector3(focus.x + 3.2, 3.4, focus.z + 4.2), look: new THREE.Vector3(focus.x, 1, focus.z) } : C2[k];
     camera.position.lerp(c.pos, 0.07);
     const ctl = controls as unknown as { target?: THREE.Vector3; update?: () => void } | null;
     if (ctl?.target) { ctl.target.lerp(c.look, 0.1); ctl.update?.(); } else camera.lookAt(c.look);
@@ -653,12 +751,16 @@ function Rig({ L, k, nonce }: { L: Layout; k: "hall" | "top" | "aisle" | "site";
 /* ───────────── root ───────────── */
 
 export function TwinPro3D({
-  layout: L, overlay, g, failed, level, view, viewNonce, selected, onSelect, onEnterHall, sensors, cables, sensor, onSensor,
+  layout: L, overlay, g, failed, level, view, viewNonce, selected, onSelect, onEnterHall, sensors, cables, sensor, onSensor, watch, focusId,
 }: {
   layout: Layout; overlay: ProOverlay; g: number; failed: boolean; level: Level; view: ProView; viewNonce: number;
   selected: string; onSelect: (id: string) => void; onEnterHall: () => void;
   sensors: boolean; cables: boolean; sensor: string | null; onSensor: (id: string) => void;
+  watch: { id: string; text: string } | null; focusId: string | null;
 }) {
+  const spot = watch && overlay !== "tenant" && L.racks.some((r) => flagged(r, overlay, g));
+  const watchRack = watch ? L.racks.find((r) => r.id === watch.id) ?? null : null;
+  const focusRack = focusId ? L.racks.find((r) => r.id === focusId) ?? null : null;
   const [hover, setHover] = useState<string | null>(null);
   const heat = overlay === "thermal" || overlay === "airflow";
   const camKey = level === "site" ? "site" : view;
@@ -679,11 +781,12 @@ export function TwinPro3D({
           <Containment L={L} glow={heat} />
           <Cooling L={L} />
           <Ups L={L} failed={failed} />
-          <Overhead L={L} failed={failed} cables={cables} />
+          <Overhead L={L} failed={failed} cables={cables} boost={!!watch && overlay === "power"} />
           <RowLabels L={L} />
           {L.racks.map((r) => (
-            <Rack key={r.id} r={r} overlay={overlay} g={g} liquid={L.cooling === "liquid"} selected={r.id === selected} hovered={r.id === hover} onHover={setHover} onSelect={onSelect} />
+            <Rack key={r.id} r={r} overlay={overlay} g={g} liquid={L.cooling === "liquid"} selected={r.id === selected} hovered={r.id === hover} onHover={setHover} onSelect={onSelect} dim={!!spot && !flagged(r, overlay, g) && r.id !== watch?.id && r.id !== selected} />
           ))}
+          {watchRack && <Beacon r={watchRack} text={watch!.text} />}
           {overlay === "airflow" && <Airflow L={L} />}
           {heat && <Plumes L={L} />}
           {sensors && <Sensors L={L} active={sensor} onPick={onSensor} />}
@@ -692,7 +795,7 @@ export function TwinPro3D({
         </>
       )}
       <OrbitControls makeDefault enablePan={false} minDistance={5} maxDistance={40} maxPolarAngle={Math.PI / 2.1} autoRotate={!hover && level === "site"} autoRotateSpeed={0.3} />
-      <Rig L={L} k={camKey} nonce={`${L.id}:${camKey}:${viewNonce}`} />
+      <Rig L={L} k={camKey} nonce={`${L.id}:${camKey}:${viewNonce}:${focusId ?? ""}`} focus={level === "hall" ? focusRack : null} />
     </Canvas>
   );
 }

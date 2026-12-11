@@ -147,6 +147,25 @@ export function TwinDetail() {
     };
   }, [g, failed, L, PRO_RACKS]);
 
+  const [pop, setPop] = useState<ProOverlay | null>(null);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const insight = useMemo(() => {
+    if (!pop) return null;
+    const live = PRO_RACKS.filter((x) => x.tenant && !x.reserved);
+    const top = (f: (x: ProRack) => number) => [...live].sort((a, b) => f(b) - f(a))[0];
+    const n = (f: (x: ProRack) => boolean) => live.filter(f).length;
+    switch (pop) {
+      case "power": { const r = top((x) => (x.used * g) / x.budget); return { t: "Power vs budget", d: "Each cabinet is coloured by live draw against its contracted kW budget.", stats: [[`${k.it.toLocaleString("en-IN")} kW`, "IT load"], [k.near, "near budget"], [`${k.stranded} kW`, "stranded"]], r, why: `${(r.used * g).toFixed(1)} / ${r.budget} kW` }; }
+      case "thermal": { const r = top((x) => x.inlet); return { t: "Inlet heat map", d: "Floor and rack faces are painted from interpolated inlet temperatures.", stats: [[k.hot, "hot spots ≥ 27 °C"], [`${k.rciHi}%`, "RCI-HI"], [`${Math.max(...live.map((x) => x.inlet)).toFixed(1)} °C`, "hottest inlet"]], r, why: `${r.inlet} °C inlet` }; }
+      case "airflow": { const r = top((x) => x.inlet); return { t: "Airflow view", d: "Particles trace cold supply rising into racks and hot exhaust returning to cooling.", stats: [[L.cooling === "liquid" ? "CDU loop" : L.cooling === "inrow" ? "In-row" : "CRAH", "cooling"], [`${k.coolCap.toLocaleString("en-IN")} kW`, "cooling capacity"], [k.hot, "recirculation zones"]], r, why: `recirculation · ${r.inlet} °C` }; }
+      case "space": { const r = top((x) => x.uUsed); return { t: "Space (U)", d: "Free rack units per cabinet, out of 42U.", stats: [[`${k.uTotal - k.uUsed}U`, "free"], [`${Math.round((k.uUsed / k.uTotal) * 100)}%`, "used"], [k.empty, "empty cabinets"]], r, why: `${r.uUsed}/${U_TOTAL}U used` }; }
+      case "weight": { const r = top((x) => x.weight); return { t: "Weight vs floor rating", d: `Cabinet mass against the ${TILE_KG.toLocaleString("en-IN")} kg tile rating.`, stats: [[n((x) => x.weight / TILE_KG >= 0.85), "near floor limit"], [`${Math.round(live.reduce((a, x) => a + x.weight, 0) / 1000)} t`, "total load"], [`${TILE_KG} kg`, "tile rating"]], r, why: `${r.weight} kg` }; }
+      case "ports": { const r = top((x) => -(x.copperFree + x.fibreFree)); return { t: "Network ports", d: "Free copper and fibre ports per cabinet.", stats: [[live.reduce((a, x) => a + x.copperFree, 0), "copper free"], [live.reduce((a, x) => a + x.fibreFree, 0), "fibre free"], [n((x) => x.copperFree + x.fibreFree <= 4), "port-tight racks"]], r, why: `${r.copperFree} Cu · ${r.fibreFree} fibre free` }; }
+      case "tenant": { const r = top((x) => x.exposureLakh); return { t: "Tenant / SLA", d: "Cabinets coloured by tenant, with SLA tier and ₹ exposure if the rack drops.", stats: [[TENANTS.length, "tenants"], [n((x) => x.sla === "Platinum"), "Platinum racks"], [`₹${Math.round(live.reduce((a, x) => a + x.exposureLakh, 0)).toLocaleString("en-IN")} L`, "exposure"]], r, why: `${r.tenant} · ₹${r.exposureLakh} lakh` }; }
+      case "failure": { const r = top((x) => (x.feed === "B" ? x.exposureLakh : -1)); return { t: "UPS-2 failure simulated", d: "The B path goes dark. Single-feed racks lose power; dual-feed racks lose backup.", stats: [[k.single, "racks lose power"], [live.length - k.single, "lose backup"], [`₹${Math.round(k.exposure).toLocaleString("en-IN")} L`, "₹ at risk"]], r, why: `${r.tenant} · single feed` }; }
+    }
+  }, [pop, PRO_RACKS, g, k, L]);
+
   const label = day === 0 ? "Now" : day < 0 ? "24 h ago" : `+${day} days`;
 
   return (
@@ -160,7 +179,7 @@ export function TwinDetail() {
         <p className="text-sm font-bold">EAiQ · Facility Digital Twin</p>
         <div className="flex rounded-full border border-white/15 bg-white/[0.04] p-0.5 text-xs font-semibold">
           {SITE_ORDER.filter((id) => built.includes(id)).map((id) => (
-            <button key={id} type="button" onClick={() => { setSite(id); setSel(DEFAULT_RACK[id]); setSensor(null); setLevel("hall"); setView("hall"); setNonce((n) => n + 1); }} className={`rounded-full px-3 py-1 ${site === id ? "bg-cyan-400/20 text-white" : "text-slate-300 hover:text-white"}`}>
+            <button key={id} type="button" onClick={() => { setSite(id); setFocusId(null); setSel(DEFAULT_RACK[id]); setSensor(null); setLevel("hall"); setView("hall"); setNonce((n) => n + 1); }} className={`rounded-full px-3 py-1 ${site === id ? "bg-cyan-400/20 text-white" : "text-slate-300 hover:text-white"}`}>
               {LAYOUTS[id].site}
             </button>
           ))}
@@ -173,7 +192,7 @@ export function TwinDetail() {
             </button>
           ))}
         </div>
-        <IngestTwin onCreate={(id) => { setBuilt((b) => (b.includes(id) ? b : [...b, id])); setSite(id); setSel(DEFAULT_RACK[id]); setSensor(null); setLevel("hall"); setView("hall"); setNonce((n) => n + 1); }} />
+        <IngestTwin onCreate={(id) => { setBuilt((b) => (b.includes(id) ? b : [...b, id])); setSite(id); setFocusId(null); setSel(DEFAULT_RACK[id]); setSensor(null); setLevel("hall"); setView("hall"); setNonce((n) => n + 1); }} />
         <span className="flex items-center gap-1.5 text-xs text-slate-400"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> Twin synced 09:41 IST</span>
       </div>
 
@@ -183,7 +202,7 @@ export function TwinDetail() {
           {level === "hall" && (
             <div className="flex flex-wrap items-center gap-1.5">
               {OVERLAYS.map((o) => (
-                <button key={o.k} type="button" onClick={() => { setOverlay(o.k); setNonce((n) => n + 1); }} className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${overlay === o.k ? "border-cyan-400 bg-cyan-400/20 text-white shadow-[0_0_14px_rgba(34,211,238,0.35)]" : "border-white/15 text-slate-300 hover:bg-white/10"}`}>
+                <button key={o.k} type="button" onClick={() => { setOverlay(o.k); setPop(o.k); setFocusId(null); setNonce((n) => n + 1); }} className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${overlay === o.k ? "border-cyan-400 bg-cyan-400/20 text-white shadow-[0_0_14px_rgba(34,211,238,0.35)]" : "border-white/15 text-slate-300 hover:bg-white/10"}`}>
                   <o.icon className="h-3.5 w-3.5" /> {o.label}
                 </button>
               ))}
@@ -198,13 +217,37 @@ export function TwinDetail() {
               layout={L} overlay={overlay} g={g} failed={failed} level={level} view={view} viewNonce={nonce}
               selected={sel} onSelect={setSel} onEnterHall={() => { setLevel("hall"); setNonce((n) => n + 1); }}
               sensors={sensorsOn} cables={cables} sensor={sensor} onSensor={setSensor}
+              watch={insight && level === "hall" ? { id: insight.r.id, text: insight.why } : null} focusId={focusId}
             />
+            {insight && level === "hall" && (
+              <div key={pop} className="absolute left-1/2 top-4 z-10 w-[min(440px,80%)] -translate-x-1/2 animate-[popin_.35s_ease-out] rounded-xl border border-cyan-300/50 bg-[#061428]/90 p-4 shadow-[0_0_40px_rgba(34,211,238,0.35)] backdrop-blur">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="flex items-center gap-2 text-sm font-bold"><span className="h-2 w-2 animate-pulse rounded-full bg-cyan-300" /> {insight.t}</p>
+                    <p className="mt-0.5 text-[0.7rem] text-slate-300">{insight.d}</p>
+                  </div>
+                  <button type="button" onClick={() => { setPop(null); setFocusId(null); }} className="text-slate-400 hover:text-white">✕</button>
+                </div>
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  {insight.stats.map(([v, c]) => (
+                    <div key={String(c)} className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1.5">
+                      <p className="text-lg font-black leading-tight">{v}</p>
+                      <p className="text-[0.65rem] text-slate-400">{c}</p>
+                    </div>
+                  ))}
+                </div>
+                <button type="button" onClick={() => { setSel(insight.r.id); setFocusId(insight.r.id); }} className="mt-3 flex w-full items-center justify-between rounded-lg border border-amber-300/40 bg-amber-400/10 px-3 py-1.5 text-left text-xs hover:bg-amber-400/20">
+                  <span><b className="text-amber-200">Watch: {insight.r.id}</b> <span className="text-slate-300">· {insight.why}</span></span>
+                  <span className="font-semibold text-amber-200">Focus →</span>
+                </button>
+              </div>
+            )}
             {/* HUD corners */}
             <div className="pointer-events-none absolute inset-3 rounded-xl border border-cyan-400/10" />
             {level === "hall" && (
               <div className="absolute left-4 top-4 flex flex-col gap-1.5">
                 {VIEWS.map((v) => (
-                  <button key={v.k} type="button" onClick={() => { setView(v.k); setNonce((n) => n + 1); }} className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold backdrop-blur ${view === v.k ? "border-cyan-400/60 bg-cyan-400/15 text-white" : "border-white/10 bg-black/30 text-slate-300 hover:text-white"}`}>
+                  <button key={v.k} type="button" onClick={() => { setView(v.k); setFocusId(null); setNonce((n) => n + 1); }} className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold backdrop-blur ${view === v.k ? "border-cyan-400/60 bg-cyan-400/15 text-white" : "border-white/10 bg-black/30 text-slate-300 hover:text-white"}`}>
                     {v.label}
                   </button>
                 ))}
