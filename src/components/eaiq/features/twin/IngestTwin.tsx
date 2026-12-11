@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { CheckCircle2, FileSpreadsheet, FileUp, Layers, Sparkles, Upload, X } from "lucide-react";
 import { LAYOUTS, SITE_ORDER, type SiteId } from "./data";
 
@@ -54,6 +54,7 @@ const PACKS: Record<SiteId, { design: F[]; csv: (F & { rows: number; maps: strin
 const VIDEOS: Record<SiteId, string> = { mum1: "/videos/twin/build-1.mp4", pun2: "/videos/twin/build-2.mp4", che3: "/videos/twin/build-3.mp4" };
 const STEPS = ["Parsing design geometry", "Extracting rows, racks & aisles", "Mapping CSV columns to twin fields", "Routing power paths A/B", "Building thermal & airflow model", "Placing sensors & validating"];
 const BUILD_MS = 8000;
+const HOLDS = ["Building twin geometry…", "Creating digital twin…", "Rendering live overlays…"];
 
 const fmt = (b: number) => (b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`);
 
@@ -67,19 +68,29 @@ export default function IngestTwin({ onCreate }: { onCreate: (s: SiteId) => void
   const designRef = useRef<HTMLInputElement>(null);
   const csvRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    if (!building) return;
-    const t0 = Date.now();
-    const id = setInterval(() => {
-      const p = Math.min(100, ((Date.now() - t0) / BUILD_MS) * 100);
-      setPct(p);
-      if (p >= 100) {
-        clearInterval(id);
-        setTimeout(() => { setBuilding(false); setOpen(false); onCreate(pack); }, 600);
-      }
-    }, 100);
-    return () => clearInterval(id);
-  }, [building, pack, onCreate]);
+  const [playing, setPlaying] = useState(false);
+  const finished = useRef(false);
+  const finish = () => {
+    if (finished.current) return;
+    finished.current = true;
+    setPct(100);
+    setTimeout(() => { setBuilding(false); setOpen(false); onCreate(pack); }, 500);
+  };
+  const [hold, setHold] = useState<string | null>(null);
+  const nextStop = useRef(2);
+  const onTime = (v: HTMLVideoElement) => {
+    if (v.currentTime >= nextStop.current && v.currentTime < BUILD_MS / 1000 - 0.5) {
+      const i = Math.round(nextStop.current / 2) - 1;
+      nextStop.current += 2;
+      v.pause();
+      setHold(HOLDS[i % HOLDS.length]);
+      setTimeout(() => { setHold(null); v.play().catch(finish); }, 1400);
+    }
+    const lim = Math.min(BUILD_MS / 1000, v.duration || BUILD_MS / 1000);
+    const p = Math.min(100, (v.currentTime / lim) * 100);
+    setPct(p);
+    if (p >= 100) finish();
+  };
 
   const add = (k: "design" | "csv", list: FileList | null) => {
     if (!list) return;
@@ -87,7 +98,7 @@ export default function IngestTwin({ onCreate }: { onCreate: (s: SiteId) => void
     setExtra((e) => ({ ...e, [k]: [...e[k], ...fs] }));
   };
 
-  const start = () => { setPct(0); setBuilding(true); };
+  const start = () => { finished.current = false; nextStop.current = 2; setHold(null); setPlaying(false); setPct(0); setBuilding(true); };
   const P = PACKS[pack];
   const step = Math.min(STEPS.length - 1, Math.floor((pct / 100) * STEPS.length));
 
@@ -102,6 +113,7 @@ export default function IngestTwin({ onCreate }: { onCreate: (s: SiteId) => void
           <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#071226] shadow-2xl">
             {!building ? (
               <>
+                <video key={`pre-${pack}`} src={VIDEOS[pack]} preload="auto" muted className="hidden" />
                 <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
                   <div>
                     <p className="text-lg font-bold">Ingest design files</p>
@@ -169,7 +181,19 @@ export default function IngestTwin({ onCreate }: { onCreate: (s: SiteId) => void
               </>
             ) : (
               <div className="relative">
-                <video key={pack} src={VIDEOS[pack]} autoPlay muted playsInline className="aspect-video w-full bg-black object-cover" />
+                <video key={pack} src={VIDEOS[pack]} autoPlay muted playsInline preload="auto" onPlaying={() => setPlaying(true)} onTimeUpdate={(e) => onTime(e.currentTarget)} onEnded={finish} onError={finish} className="aspect-video w-full bg-black object-cover" />
+                {hold && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#071226]/55 backdrop-blur-[2px]">
+                    <span className="h-12 w-12 animate-spin rounded-full border-2 border-cyan-300/30 border-t-cyan-300" />
+                    <p className="text-lg font-bold tracking-wide text-cyan-100">{hold}</p>
+                  </div>
+                )}
+                {!playing && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#071226]">
+                    <span className="h-10 w-10 animate-spin rounded-full border-2 border-cyan-300/30 border-t-cyan-300" />
+                    <p className="text-sm text-cyan-100">Preparing build stream…</p>
+                  </div>
+                )}
                 <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" /> Live build · {LAYOUTS[pack].site} · {LAYOUTS[pack].hall}
                 </div>
