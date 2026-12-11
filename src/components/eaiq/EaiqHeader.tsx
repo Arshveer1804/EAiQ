@@ -31,7 +31,7 @@ function BrandLockup() {
             <path d="M12 0C12.6 6.6 17.4 11.4 24 12C17.4 12.6 12.6 17.4 12 24C11.4 17.4 6.6 12.6 0 12C6.6 11.4 11.4 6.6 12 0Z" fill="#8b5cf6" />
           </svg>
           <span className="flex flex-col">
-            <span className="whitespace-nowrap text-[0.62rem] font-bold uppercase leading-none tracking-[0.04em] text-sky-200">
+            <span className="whitespace-nowrap text-[0.7rem] font-semibold leading-none text-sky-200">
               Powered by Google Gemini Enterprise Suite
             </span>
             <span className="mt-1 flex h-[2px] w-full" aria-hidden="true">
