@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Cog, Sparkles, UserCheck, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, Cog, Sparkles, UserCheck, X } from "lucide-react";
 import { FloorView } from "./FloorView";
 
 interface Hall {
@@ -78,7 +79,7 @@ export function CapacityPlannerConsole() {
           <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> Twin synced 09:41 IST
         </span>
       </div>
-      <div className="flex gap-2 border-b border-white/[0.06] px-6 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.06] px-6 py-3">
         {([
           ["floor", "Floor view"],
           ["fit", "Where can it go?"],
@@ -94,6 +95,12 @@ export function CapacityPlannerConsole() {
             {l}
           </button>
         ))}
+        <Link
+          href="/features/digital-twin-and-capacity-planner/detail"
+          className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-eaiq-cyan px-3.5 py-1 text-xs font-bold text-eaiq-cyan shadow-[0_0_14px_rgba(34,211,238,0.25)] transition-colors hover:bg-eaiq-cyan/15 hover:text-white"
+        >
+          View in detail <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
       </div>
 
       {tab === "floor" && <FloorView />}
